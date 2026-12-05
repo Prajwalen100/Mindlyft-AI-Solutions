@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Bot,
+  Box,
   BrainCircuit,
   Code2,
   Cpu,
@@ -26,6 +27,7 @@ const DEPARTMENT_TITLES: Record<string, string> = {
   'app-development': 'AI-Powered Mobile & Cross-Platform Experiences',
   'software-development': 'Enterprise Cloud Systems & Intelligent APIs',
   prototyping: 'Rapid Proof-of-Concept & Embedded Testbeds',
+  'vr-spatial-computing': 'Immersive Simulation, Digital Twins & Spatial Interfaces',
 };
 
 export function RnDPage({ onNavigate, onOpenCollab }: RnDPageProps) {
@@ -41,6 +43,8 @@ export function RnDPage({ onNavigate, onOpenCollab }: RnDPageProps) {
         return Smartphone;
       case 'software-development':
         return Code2;
+      case 'vr-spatial-computing':
+        return Box;
       default:
         return Wrench;
     }
@@ -72,9 +76,9 @@ export function RnDPage({ onNavigate, onOpenCollab }: RnDPageProps) {
               Where Applied Research Becomes Production Systems
             </h2>
             <p className="text-base text-[#525B7A] leading-relaxed">
-              Explore six multidisciplinary divisions advancing neural intelligence, autonomous
-              robotics, aerial platforms, and enterprise cloud engineering from lab prototype to
-              live deployment.
+              Explore seven multidisciplinary divisions advancing neural intelligence, autonomous
+              robotics, aerial platforms, virtual reality, and enterprise cloud engineering from lab
+              prototype to live deployment.
             </p>
           </div>
 
@@ -228,9 +232,9 @@ export function RnDPage({ onNavigate, onOpenCollab }: RnDPageProps) {
             <div className="lg:col-span-5">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#0B0F26]/12 shadow-lg bg-[#080B1A]">
                 <SmartImage
-                  src={IMAGES.prototyping}
-                  alt="Experimental prototyping workbench"
-                  fallbackTitle="Experimental Prototypes"
+                  src={IMAGES.rndPartnership}
+                  alt="Engineers collaborating inside the MindLyft AI & Robotics R&D innovation laboratory"
+                  fallbackTitle="MindLyft AI R&D Lab"
                   className="w-full h-full object-cover"
                 />
               </div>

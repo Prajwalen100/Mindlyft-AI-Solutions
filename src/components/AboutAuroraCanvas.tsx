@@ -5,10 +5,14 @@ interface AboutAuroraCanvasProps {
   className?: string;
 }
 
-interface HexCell {
-  cx: number;
-  cy: number;
+interface DriftNode {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
   phase: number;
+  hue: 'violet' | 'blue' | 'cyan';
 }
 
 export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
@@ -29,26 +33,24 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
     let pointerX = -9999;
     let pointerY = -9999;
 
-    const hexRadius = 38;
-    const cells: HexCell[] = [];
+    const nodes: DriftNode[] = [];
 
-    const buildGrid = (w: number, h: number) => {
-      cells.length = 0;
-      const horizStep = hexRadius * 1.5;
-      const vertStep = hexRadius * Math.sqrt(3);
-      const cols = Math.ceil(w / horizStep) + 2;
-      const rows = Math.ceil(h / vertStep) + 2;
-
-      for (let col = -1; col < cols; col++) {
-        for (let row = -1; row < rows; row++) {
-          const cx = col * horizStep;
-          const cy = row * vertStep + (col % 2 !== 0 ? vertStep * 0.5 : 0);
-          cells.push({
-            cx,
-            cy,
-            phase: (col * 0.42 + row * 0.31) % (Math.PI * 2),
-          });
-        }
+    const buildNodes = (w: number, h: number) => {
+      nodes.length = 0;
+      const targetCount = Math.min(54, Math.max(26, Math.floor((w * h) / 22000)));
+      const hues: DriftNode['hue'][] = ['violet', 'blue', 'cyan'];
+      for (let i = 0; i < targetCount; i++) {
+        const angle = (i / targetCount) * Math.PI * 2 + (i % 5) * 0.4;
+        const speed = 0.22 + (i % 4) * 0.09;
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.6 + (i % 3) * 0.85,
+          phase: i * 0.65,
+          hue: hues[i % hues.length],
+        });
       }
     };
 
@@ -63,7 +65,7 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildGrid(width, height);
+      buildNodes(width, height);
     };
 
     resize();
@@ -92,96 +94,112 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
     );
     observer.observe(canvas);
 
-    const drawHex = (cx: number, cy: number, r: number) => {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI / 3) * i;
-        const x = cx + Math.cos(angle) * r;
-        const y = cy + Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-    };
-
     const drawFrame = (timeMs: number) => {
-      const t = timeMs * 0.0012;
+      const t = timeMs * 0.001;
       ctx.clearRect(0, 0, width, height);
 
-      const centerX = width * 0.5;
-      const centerY = height * 0.5;
+      // 1. Flowing Aurora Ribbon Waves across canvas
+      const waveConfigs = [
+        { amp: height * 0.14, freq: 0.0042, speed: 0.55, yBase: height * 0.34, color: 'rgba(139, 92, 246, 0.22)', width: 1.8 },
+        { amp: height * 0.17, freq: 0.0034, speed: -0.42, yBase: height * 0.52, color: 'rgba(68, 127, 231, 0.24)', width: 2.0 },
+        { amp: height * 0.11, freq: 0.0052, speed: 0.68, yBase: height * 0.68, color: 'rgba(56, 189, 248, 0.18)', width: 1.4 },
+      ];
 
-      // Orbiting dual luminous plasma pools
-      const pool1X = centerX + Math.cos(t * 0.45) * (width * 0.24);
-      const pool1Y = centerY + Math.sin(t * 0.35) * (height * 0.2);
-      const grad1 = ctx.createRadialGradient(pool1X, pool1Y, 0, pool1X, pool1Y, width * 0.38);
-      grad1.addColorStop(0, 'rgba(139, 92, 246, 0.34)');
-      grad1.addColorStop(0.5, 'rgba(95, 55, 215, 0.14)');
-      grad1.addColorStop(1, 'rgba(95, 55, 215, 0)');
-      ctx.fillStyle = grad1;
-      ctx.fillRect(0, 0, width, height);
-
-      const pool2X = centerX - Math.cos(t * 0.4) * (width * 0.26);
-      const pool2Y = centerY - Math.sin(t * 0.32) * (height * 0.22);
-      const grad2 = ctx.createRadialGradient(pool2X, pool2Y, 0, pool2X, pool2Y, width * 0.36);
-      grad2.addColorStop(0, 'rgba(56, 189, 248, 0.26)');
-      grad2.addColorStop(0.5, 'rgba(68, 127, 231, 0.12)');
-      grad2.addColorStop(1, 'rgba(68, 127, 231, 0)');
-      ctx.fillStyle = grad2;
-      ctx.fillRect(0, 0, width, height);
-
-      // Sweeping diagonal luminous pulse across hexagonal grid
-      const sweepPos = ((t * 140) % (width + height + 300)) - 150;
-
-      for (let i = 0; i < cells.length; i++) {
-        const cell = cells[i];
-        const diag = cell.cx * 0.72 + cell.cy * 0.68;
-        const distSweep = Math.abs(diag - sweepPos);
-        const sweepEnergy = Math.max(0, 1 - distSweep / 170);
-
-        const radialDist = Math.hypot(cell.cx - centerX, cell.cy - centerY);
-        const ripple = 0.5 + 0.5 * Math.sin(radialDist * 0.022 - t * 2.2 + cell.phase * 0.25);
-
-        let pointerEnergy = 0;
-        if (pointerX > -999) {
-          const dPtr = Math.hypot(cell.cx - pointerX, cell.cy - pointerY);
-          pointerEnergy = Math.max(0, 1 - dPtr / 190);
-        }
-
-        const intensity = Math.min(1, sweepEnergy * 0.75 + ripple * 0.24 + pointerEnergy * 0.9);
-        const strokeAlpha = 0.055 + intensity * 0.28;
-        const fillAlpha = intensity > 0.45 ? (intensity - 0.45) * 0.16 : 0;
-
-        drawHex(cell.cx, cell.cy, hexRadius - 2.5);
-        ctx.strokeStyle =
-          sweepEnergy > 0.35 || pointerEnergy > 0.35
-            ? `rgba(125, 211, 252, ${strokeAlpha})`
-            : `rgba(167, 139, 250, ${strokeAlpha})`;
-        ctx.lineWidth = intensity > 0.55 ? 1.25 : 0.85;
-        ctx.stroke();
-
-        if (fillAlpha > 0.005) {
-          ctx.fillStyle = `rgba(96, 165, 250, ${fillAlpha})`;
-          ctx.fill();
-        }
-      }
-
-      // Rotating dual-elliptical orbital rings behind center
-      ctx.save();
-      ctx.translate(centerX, centerY);
-      for (let k = 0; k < 2; k++) {
-        ctx.save();
-        ctx.rotate((k === 0 ? 1 : -1) * t * 0.14 + k * 0.65);
-        ctx.scale(1.65, 0.52);
+      for (let wIdx = 0; wIdx < waveConfigs.length; wIdx++) {
+        const cfg = waveConfigs[wIdx];
         ctx.beginPath();
-        ctx.arc(0, 0, Math.min(width, height) * (0.48 + k * 0.14), 0, Math.PI * 2);
-        ctx.strokeStyle =
-          k === 0 ? 'rgba(167, 139, 250, 0.24)' : 'rgba(125, 211, 252, 0.22)';
-        ctx.lineWidth = 1.4;
+        for (let x = -20; x <= width + 20; x += 18) {
+          const yOffset =
+            Math.sin(x * cfg.freq + t * cfg.speed + wIdx * 1.4) * cfg.amp +
+            Math.cos(x * cfg.freq * 0.55 - t * cfg.speed * 0.8) * (cfg.amp * 0.4);
+          const y = cfg.yBase + yOffset;
+          if (x === -20) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = cfg.color;
+        ctx.lineWidth = cfg.width;
         ctx.stroke();
-        ctx.restore();
+
+        // Soft luminous aurora fill under wave
+        ctx.lineTo(width + 20, height);
+        ctx.lineTo(-20, height);
+        ctx.closePath();
+        const ribbonGrad = ctx.createLinearGradient(0, cfg.yBase - cfg.amp, 0, height);
+        ribbonGrad.addColorStop(
+          0,
+          wIdx === 0
+            ? 'rgba(95, 55, 215, 0.08)'
+            : wIdx === 1
+              ? 'rgba(68, 127, 231, 0.08)'
+              : 'rgba(56, 189, 248, 0.06)'
+        );
+        ribbonGrad.addColorStop(1, 'rgba(8, 11, 26, 0)');
+        ctx.fillStyle = ribbonGrad;
+        ctx.fill();
       }
-      ctx.restore();
+
+      // 2. Drifting Neural Constellation Nodes & Proximity Synapses
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!prefersReduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < -10) n.x = width + 10;
+          if (n.x > width + 10) n.x = -10;
+          if (n.y < -10) n.y = height + 10;
+          if (n.y > height + 10) n.y = -10;
+
+          if (pointerX > -999) {
+            const dx = pointerX - n.x;
+            const dy = pointerY - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 170 && dist > 8) {
+              n.x += (dx / dist) * 0.35;
+              n.y += (dy / dist) * 0.35;
+            }
+          }
+        }
+      }
+
+      const maxLinkDist = 155;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxLinkDist) {
+            const alpha = (1 - d / maxLinkDist) * 0.24;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const pulse = 0.65 + 0.35 * Math.sin(t * 2.1 + n.phase);
+        const rgb =
+          n.hue === 'violet'
+            ? '167, 139, 250'
+            : n.hue === 'blue'
+              ? '96, 165, 250'
+              : '110, 231, 255';
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius * 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${0.14 * pulse})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${0.75 * pulse})`;
+        ctx.fill();
+      }
     };
 
     const renderLoop = (now: number) => {

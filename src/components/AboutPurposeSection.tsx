@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AboutAuroraCanvas } from './AboutAuroraCanvas';
 import { KineticHeadline, Reveal, SectionKicker } from './MotionPrimitives';
 
@@ -7,6 +7,12 @@ interface AboutPurposeSectionProps {
   variant?: 'home' | 'portfolio';
   id?: string;
 }
+
+const PORTFOLIO_DELIVERY_POINTS = [
+  'Agentic AI, SLMs & Private RAG',
+  'Enterprise Cloud & Automation Suites',
+  'Robotics, UAV & Spatial R&D',
+] as const;
 
 export function AboutPurposeSection({
   onNavigate,
@@ -26,7 +32,7 @@ export function AboutPurposeSection({
           : 'linear-gradient(155deg, #130B3B 0%, #1F1458 50%, #0D1940 85%, #080B1A 100%)',
       }}
     >
-      {/* Interactive Hexagonal Lattice, Traveling Pulse & Orbital Halo Canvas */}
+      {/* Interactive Aurora Ribbon & Neural Constellation Canvas */}
       <AboutAuroraCanvas className="absolute inset-0 w-full h-full z-0" />
 
       {/* Highlighted Radial Indigo / Cobalt Spotlight Glow */}
@@ -68,64 +74,91 @@ export function AboutPurposeSection({
               className="absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#6EE7FF]/85 to-transparent"
             />
 
-            <div className="relative z-10 max-w-3xl mx-auto">
-              <SectionKicker dark align="center" className="mb-4">
-                About MindLyft AI · Purpose &amp; Direction
-              </SectionKicker>
+            {isPortfolio ? (
+              <div className="relative z-10 max-w-3xl mx-auto">
+                <SectionKicker dark align="center" className="mb-4">
+                  Delivery Footprint · Case-Backed Engineering
+                </SectionKicker>
 
-              <KineticHeadline
-                as="h2"
-                text="Intelligence That Moves"
-                highlightText="Every Workflow Forward"
-                darkSurface
-                className="font-display font-extrabold text-2xl sm:text-4xl leading-[1.14] tracking-[-0.025em] text-white text-balance mb-4"
-              />
+                <KineticHeadline
+                  as="h2"
+                  text="Architecting Production AI"
+                  highlightText="Across Global Industries"
+                  darkSurface
+                  className="font-display font-extrabold text-2xl sm:text-4xl leading-[1.14] tracking-[-0.025em] text-white text-balance mb-4"
+                />
 
-              <p className="text-sm sm:text-base text-[#DCE4FF] leading-relaxed max-w-2xl mx-auto">
-                We unite enterprise AI platforms, autonomous workflow automation, and applied
-                robotics R&amp;D—transforming everyday operational friction into measurable velocity.
-              </p>
+                <p className="text-sm sm:text-base text-[#DCE4FF] leading-relaxed max-w-2xl mx-auto">
+                  Every solution in our portfolio pairs domain-specific models and multi-agent
+                  automation with hardened enterprise infrastructure—built for measurable speed,
+                  clarity, and reliability.
+                </p>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-                {isPortfolio ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/services')}
-                      className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-4px_rgba(95,55,215,0.85)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Explore Capabilities</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/rd')}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:border-[#98BAFF] hover:bg-white/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      R&amp;D Labs
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/portfolio')}
-                      className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-4px_rgba(95,55,215,0.85)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Discover Our Journey</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/services')}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:border-[#98BAFF] hover:bg-white/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      Explore Capabilities
-                    </button>
-                  </>
-                )}
+                <div className="mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[#BFD3FF]">
+                  {PORTFOLIO_DELIVERY_POINTS.map((point) => (
+                    <span key={point} className="inline-flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#6EE7FF] shrink-0" />
+                      <span>{point}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/portfolio#our-clients')}
+                    className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-4px_rgba(95,55,215,0.85)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Explore Client Case Studies</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/rd')}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:border-[#98BAFF] hover:bg-white/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Explore R&amp;D Labs
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="relative z-10 max-w-3xl mx-auto">
+                <SectionKicker dark align="center" className="mb-4">
+                  About MindLyft AI · Purpose &amp; Direction
+                </SectionKicker>
+
+                <KineticHeadline
+                  as="h2"
+                  text="Intelligence That Moves"
+                  highlightText="Every Workflow Forward"
+                  darkSurface
+                  className="font-display font-extrabold text-2xl sm:text-4xl leading-[1.14] tracking-[-0.025em] text-white text-balance mb-4"
+                />
+
+                <p className="text-sm sm:text-base text-[#DCE4FF] leading-relaxed max-w-2xl mx-auto">
+                  We unite enterprise AI platforms, autonomous workflow automation, and applied
+                  robotics R&amp;D—transforming everyday operational friction into measurable velocity.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/portfolio')}
+                    className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-4px_rgba(95,55,215,0.85)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Discover Our Journey</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/services')}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:border-[#98BAFF] hover:bg-white/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Explore Capabilities
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </Reveal>
       </div>

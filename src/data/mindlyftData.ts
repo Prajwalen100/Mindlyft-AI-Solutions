@@ -21,11 +21,13 @@ import dronesImg from '../assets/images/dept_drones_1795861593749.jpg';
 import appDevImg from '../assets/images/dept_app_dev_1796290020392.jpg';
 import softwareAppImg from '../assets/images/dept_software_app_1795861593767.jpg';
 import prototypingImg from '../assets/images/dept_prototyping_1795861594301.jpg';
+import vrSpatialImg from '../assets/images/rnd_vr_spatial_lab_1796466818848.jpg';
+import rndPartnershipImg from '../assets/images/rnd_partnership_lab_1796466818853.jpg';
 import caseClevrrImg from '../assets/images/case_clevrr_ai_1796293390092.jpg';
-import caseDevionxImg from '../assets/images/case_devionx_tech_1796293389598.jpg';
-import caseVrampImg from '../assets/images/case_vramp_automation_1796293390649.jpg';
+import caseDevionxImg from '../assets/images/devionx_sdlc_automation_1796468466256.jpg';
+import caseVrampImg from '../assets/images/vramp_support_ecosystem_1796468465313.jpg';
 import caseRovelImg from '../assets/images/case_rovel_drives_1796293391114.jpg';
-import caseDermaImg from '../assets/images/case_derma_clinic_1796293392094.jpg';
+import caseDermaImg from '../assets/images/dermaspace_voice_scheduling_1796468467168.jpg';
 import caseEnterpriseImg from '../assets/images/case_enterprise_grid_1796293392150.jpg';
 import caseRadarImg from '../assets/images/delivery_audit_radar_1796290685645.jpg';
 import caseArchImg from '../assets/images/delivery_architecture_grid_1796290685626.jpg';
@@ -39,6 +41,8 @@ export const IMAGES = {
   appDev: appDevImg,
   softwareApp: softwareAppImg,
   prototyping: prototypingImg,
+  vrSpatial: vrSpatialImg,
+  rndPartnership: rndPartnershipImg,
 } as const;
 
 export const PARTNER_SLOTS = [
@@ -275,6 +279,34 @@ export const DEPARTMENTS: DepartmentItem[] = [
       'Fast sprint cycles bridging design and physical engineering',
       'Testable milestones before full-scale manufacturing investment',
       'Direct handoff into MindLyft AI software and robotics teams',
+    ],
+  },
+  {
+    slug: 'vr-spatial-computing',
+    index: '07',
+    title: 'VR & Spatial Computing',
+    tagline: 'Immersive Simulation, Digital Twins & Spatial Interfaces',
+    description:
+      'Virtual reality environments, 3D digital twins, spatial training simulations, and interactive XR engineering.',
+    longDescription:
+      'Our VR & Spatial Computing division designs immersive 3D simulation labs, real-time factory digital twins, and interactive training environments. By connecting spatial rendering with live AI telemetry and sensor feeds, teams visualize, stress-test, and train inside realistic virtual environments before real-world rollout.',
+    image: IMAGES.vrSpatial,
+    focusAreas: [
+      'Industrial VR Training & Safety Simulators',
+      'Real-Time 3D Digital Twins & CAD Visualization',
+      'Multi-User Spatial Collaboration Rooms',
+      'AI-Guided Virtual Assistants in XR',
+      'Hardware-Synced Motion & Haptic Integration',
+    ],
+    deliverables: [
+      'High-framerate standalone & PC-VR training applications',
+      'Live telemetry-linked digital twin visualization dashboards',
+      'Interactive 3D product & architectural walkthrough suites',
+    ],
+    architectureHighlights: [
+      'Low-latency 90fps spatial rendering pipelines',
+      'Bi-directional WebSocket sync with physical IoT & robotics sensors',
+      'Cross-device deployment across enterprise XR headsets & desktop views',
     ],
   },
 ];
@@ -1112,6 +1144,17 @@ export interface CaseStudyOutcome {
   detail: string;
 }
 
+export interface CaseStudySolutionFeature {
+  title: string;
+  detail: string;
+}
+
+export interface CaseStudyBeforeAfter {
+  metric: string;
+  before: string;
+  after: string;
+}
+
 export interface PortfolioClientItem {
   slug: string;
   index: string;
@@ -1127,7 +1170,10 @@ export interface PortfolioClientItem {
   engagementType: string;
   stack: string[];
   challenge: string;
+  challengePoints: string[];
   architectureSummary: string;
+  solutionFeatures: CaseStudySolutionFeature[];
+  beforeAfter: CaseStudyBeforeAfter[];
   executionSteps: { step: string; title: string; detail: string }[];
   outcomes: CaseStudyOutcome[];
   clientQuote: {
@@ -1145,45 +1191,74 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'AI & Automation',
     logo: '/assets/clients/clevrr-ai.png',
     image: caseClevrrImg,
-    headline: 'Autonomous Multi-Agent Onboarding & Workflow Engine',
+    headline: 'Autonomous Multi-Agent Enterprise Onboarding & Ops Copilot',
     shortSummary:
-      'Engineered an audit-grade multi-agent orchestration backbone cutting enterprise onboarding delays by 60%.',
+      'Replaced manual enterprise onboarding checklists and scattered knowledge lookups with a stateful multi-agent workflow engine.',
     impactMetric: '-60%',
     impactLabel: 'Onboarding Latency',
     timeline: '8 Weeks · Multi-Agent Core',
-    engagementType: 'Agentic AI & RAG Systems',
-    stack: ['Multi-Agent Orchestration', 'Private RAG', 'Human-in-the-Loop Guardrails', 'REST Telemetry'],
+    engagementType: 'Agentic AI & Knowledge Automation',
+    stack: ['Multi-Agent Router', 'Private RAG', 'CRM Webhooks', 'Audit Telemetry'],
     challenge:
-      'Growing enterprise accounts required multi-step technical onboarding across documentation, permission provisioning, and compliance checks, causing multi-day bottlenecks for engineering leads.',
+      'Scaling enterprise customer onboarding required solutions teams to manually reconcile compliance policies, provision permissions, and verify technical readiness across disconnected ticketing queues—creating multi-day activation delays.',
+    challengePoints: [
+      'Manual verification across compliance docs, CRM tickets, and technical checklists',
+      'Multi-day onboarding wait times stalling enterprise go-live milestones',
+      'Repeated engineering escalations for routine configuration lookups',
+      'Lack of unified audit trails across cross-team handoffs',
+    ],
     architectureSummary:
-      'MindLyft AI built a stateful multi-agent router paired with private document indexing and deterministic approval checkpoints so onboarding tasks verify automatically while preserving executive audit logs.',
+      'Deployed a stateful multi-agent orchestration layer linked to Clevrr AI’s private documentation and CRM workspace, automating verification steps while logging deterministic audit trails for every handoff.',
+    solutionFeatures: [
+      {
+        title: 'Stateful Multi-Agent Router',
+        detail: 'Coordinates specialized onboarding, policy-check, and provisioning agents cleanly.',
+      },
+      {
+        title: 'Citation-Backed Private RAG',
+        detail: 'Answers complex compliance and integration queries with exact source references.',
+      },
+      {
+        title: 'CRM & Ticketing Sync',
+        detail: 'Updates account status, SLA timers, and owner handoffs automatically in real time.',
+      },
+      {
+        title: 'Deterministic Audit Logs',
+        detail: 'Records policy-verified sign-off evidence for every automated onboarding action.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Enterprise Go-Live Time', before: '5–7 Days', after: 'Under 24 Hours' },
+      { metric: 'Concurrent Account Capacity', before: '1x Baseline', after: '3.2x Throughput' },
+      { metric: 'Policy Verification Traceability', before: 'Manual Spreadsheets', after: '99.4% Automated Audit' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Workflow & Bottleneck Audit',
-        detail: 'Mapped 14 onboarding handoffs and isolated high-latency manual verification gates.',
+        title: 'Handoff Bottleneck Mapping',
+        detail: 'Audited 14 onboarding stages and isolated repetitive manual configuration checks.',
       },
       {
         step: '02',
-        title: 'Agentic Routing & Private RAG',
-        detail: 'Deployed citation-backed assistants integrated directly with CRM and ticket queues.',
+        title: 'Stateful Multi-Agent Pipeline',
+        detail: 'Built specialized verification and citation-backed retrieval agents with guardrails.',
       },
       {
         step: '03',
-        title: 'Deterministic Audit Telemetry',
-        detail: 'Added live SLA monitors and one-click human sign-off for regulated workflows.',
+        title: 'Human Sign-Off & Telemetry',
+        detail: 'Connected SLA alerts and executive audit consoles for regulated enterprise deployments.',
       },
     ],
     outcomes: [
-      { metric: '-60%', label: 'Onboarding Cycle Time', detail: 'Cut average enterprise activation from days to hours.' },
-      { metric: '99.4%', label: 'Traceable Execution', detail: 'Every agent step logged with cited policy references.' },
-      { metric: '3.2x', label: 'Team Throughput', detail: 'Solutions architects handle triple the active deployments.' },
+      { metric: '-60%', label: 'Onboarding Cycle Time', detail: 'Cut average enterprise go-live from days to hours.' },
+      { metric: '99.4%', label: 'Traceable Execution', detail: 'Full policy-cited verification log on every onboarding step.' },
+      { metric: '3.2x', label: 'Solutions Capacity', detail: 'Teams onboard triple the enterprise accounts concurrently.' },
     ],
     clientQuote: {
       quote:
-        'MindLyft AI helped us architect autonomous workflow orchestration that cut enterprise onboarding latency by sixty percent while preserving audit-grade reliability.',
-      author: 'Rohan Kulkarni',
-      role: 'Founder & Chief Architect, Clevrr AI',
+        "Partnering with MindLyft AI has been one of the best decisions for our business. They've helped us outsource various AI services, including a powerful AI chatbot that handles customer queries efficiently and around the clock.",
+      author: 'Raghav Mishra',
+      role: 'Co-Founder, Clevrr AI',
     },
   },
   {
@@ -1193,45 +1268,74 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Technology Engineering',
     logo: '/assets/clients/devionx-technologies.png',
     image: caseDevionxImg,
-    headline: 'Multi-Tenant Cloud Vision & Telemetry Platform',
+    headline: 'AI-Powered SDLC Modernization with Custom SLMs & CI/CD Automation',
     shortSummary:
-      'Transformed early-stage optical inspection prototypes into a resilient multi-tenant enterprise cloud platform.',
-    impactMetric: '99.9%',
-    impactLabel: 'Pipeline Uptime',
-    timeline: '10 Weeks · Cloud Vision',
-    engagementType: 'Custom Computer Vision & Cloud',
-    stack: ['Computer Vision', 'Kubernetes Inference', 'WebSocket Telemetry', 'Multi-Tenant APIs'],
+      'Streamlined software engineering, code optimization, automated documentation, and CI/CD pipelines using task-specific Small Language Models.',
+    impactMetric: '24h → 2h',
+    impactLabel: 'Feature Cycle Time',
+    timeline: '8 Weeks · SDLC AI Automation',
+    engagementType: 'Custom SLMs & CI/CD Orchestration',
+    stack: ['Task-Specific SLMs', 'Automated Code Review', 'CI/CD Orchestration', 'Auto-Documentation'],
     challenge:
-      'Field deployments suffered from inconsistent inference latency and fragmented telemetry reporting across customer tenant clusters.',
+      'As DevionX Technologies scaled concurrent engineering squads and enterprise deliverables, the team encountered classic SDLC bottlenecks—manual development workflows, repetitive coding, long release cycles, and ~$50,000/month operational overhead.',
+    challengePoints: [
+      '24-hour feature processing cycles driven by repetitive boilerplate and setup overhead',
+      'Time-consuming manual code reviews creating pull-request bottlenecks',
+      'Inefficient, manual steps across CI/CD testing and release deployment workflows',
+      'High ~$50,000 monthly operational overhead with inconsistent technical documentation',
+    ],
     architectureSummary:
-      'We re-architected the optical processing core into horizontally scalable edge-to-cloud microservices with hardware-accelerated inference queues and unified customer dashboards.',
+      'Designed an AI-powered SDLC system powered by compact, task-specific Small Language Models (SLMs) tuned for code generation, optimization, and automated documentation—paired with intelligent CI/CD pipeline automation.',
+    solutionFeatures: [
+      {
+        title: 'Engineering-Tuned SLMs',
+        detail: 'Low-latency models tailored for code generation, refactoring, and pattern consistency.',
+      },
+      {
+        title: 'Automated Code & PR Reviews',
+        detail: 'Pre-screens pull requests for regressions, edge cases, and architectural standards.',
+      },
+      {
+        title: 'Live Technical Documentation',
+        detail: 'Generates and updates API specs and module documentation directly alongside commits.',
+      },
+      {
+        title: 'Intelligent CI/CD Pipelines',
+        detail: 'Automates testing gates and release orchestration with minimal manual intervention.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Feature Processing Time', before: '24 Hours', after: '2 Hours' },
+      { metric: 'Engineering Accuracy', before: '85% Baseline', after: '99.5% Verified' },
+      { metric: 'Monthly Operational Cost', before: '$50,000 / mo', after: '$15,000 / mo' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Model Quantization & Profiling',
-        detail: 'Optimized vision detection models for sub-40ms frame turnaround.',
+        title: 'SDLC Friction Audit',
+        detail: 'Identified repetitive boilerplate, manual PR review queues, and fragmented deployment triggers across active repositories.',
       },
       {
         step: '02',
-        title: 'Multi-Tenant Isolation',
-        detail: 'Engineered isolated tenant data lakes, role gating, and automated alerts.',
+        title: 'Engineering SLM Deployment',
+        detail: 'Deployed compact language models tuned for DevionX coding conventions, automated PR feedback, and live documentation synthesis.',
       },
       {
         step: '03',
-        title: 'Unified Ops Dashboard',
-        detail: 'Built live accuracy heatmaps and automated model drift diagnostics.',
+        title: 'Automated CI/CD Orchestration',
+        detail: 'Integrated automated testing gates and zero-touch release pipelines so engineers focus on core architecture.',
       },
     ],
     outcomes: [
-      { metric: '38ms', label: 'Median Frame Latency', detail: 'Real-time visual processing under continuous camera load.' },
-      { metric: '99.9%', label: 'Cloud SLA Uptime', detail: 'Zero unplanned tenant downtime post-rollout.' },
-      { metric: '4x', label: 'Faster Tenant Setup', detail: 'Automated provisioning for new hardware deployments.' },
+      { metric: '24h → 2h', label: 'Feature Processing', detail: 'Compressed feature delivery turnaround from 24 hours down to 2 hours.' },
+      { metric: '85% → 99.5%', label: 'Engineering Accuracy', detail: 'Automated SLM code checks and QA gates elevated production reliability.' },
+      { metric: '-70%', label: 'Monthly Ops Cost', detail: 'Lowered monthly operational spend from $50,000 down to $15,000.' },
     ],
     clientQuote: {
       quote:
-        'Partnering with the MindLyft engineering team elevated our computer vision pipeline from an early prototype into a resilient multi-tenant cloud platform.',
-      author: 'Ananya Deshmukh',
-      role: 'VP of Engineering, Devionx Technologies',
+        'Integrating tailored Small Language Models and intelligent CI/CD automation streamlined our entire SDLC—cutting release cycles and operational costs while empowering our developers to focus on core architecture.',
+      author: 'Ajay Bade',
+      role: 'CEO, DevionX Technologies',
     },
   },
   {
@@ -1241,43 +1345,72 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Enterprise Solutions',
     logo: '/assets/clients/colega-a.png',
     image: caseEnterpriseImg,
-    headline: 'Unified Enterprise Knowledge & Internal Operations Copilot',
+    headline: 'Unified Enterprise Knowledge Assistant & Cross-Team Search Core',
     shortSummary:
-      'Connected scattered SOP manuals, HR policies, and ERP records behind a single citation-verified AI assistant.',
+      'Consolidated fragmented SOPs, policy handbooks, and ERP records behind a single role-scoped RAG assistant.',
     impactMetric: '74%',
-    impactLabel: 'Faster Ticket Resolution',
+    impactLabel: 'Faster Query Resolution',
     timeline: '6 Weeks · Enterprise RAG',
-    engagementType: 'Enterprise Knowledge AI',
-    stack: ['Hybrid Vector Search', 'Role-Scoped Access', 'SSO Integration', 'Citation Verification'],
+    engagementType: 'Private Knowledge AI & SSO',
+    stack: ['Hybrid Vector Search', 'Role-Based ACL Sync', 'Citation Grounding', 'Enterprise SSO'],
     challenge:
-      'Cross-functional teams lost hours daily searching disconnected folders, email threads, and internal wikis for verified operational procedures.',
+      'Department leads and new hires spent dozens of minutes searching shared folders, internal wikis, and long email threads for authoritative operational answers.',
+    challengePoints: [
+      'Critical SOPs scattered across cloud drives, ERP exports, and email threads',
+      '20+ minutes lost per operational lookup across HR, finance, and delivery teams',
+      'Permission silos preventing safe unified search across confidential documents',
+      'New team members relying heavily on senior leads for routine policy questions',
+    ],
     architectureSummary:
-      'Deployed a zero-trust Retrieval-Augmented Generation workspace syncing live organizational drives with strict permission inheritance and inline source citations.',
+      'Built a permission-aware Retrieval-Augmented Generation workspace syncing live organizational drives with exact paragraph citations and sub-second hybrid search.',
+    solutionFeatures: [
+      {
+        title: 'ACL-Enforced Hybrid Search',
+        detail: 'Respects department permissions automatically on every query and user role.',
+      },
+      {
+        title: 'Paragraph-Level Citations',
+        detail: 'Links every answer straight back to the verified internal policy document.',
+      },
+      {
+        title: 'Live Drive & ERP Sync',
+        detail: 'Continuously re-indexes updated SOPs without stale cache drift.',
+      },
+      {
+        title: 'Knowledge Gap Telemetry',
+        detail: 'Highlights unanswered internal queries so ops teams fill missing docs fast.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Internal Policy Lookup', before: '20+ Minutes Searching', after: 'Under 8 Seconds' },
+      { metric: 'Answer Verifiability', before: 'Unverified Tribal Knowledge', after: '100% Source-Cited' },
+      { metric: 'Weekly Lead Time Reclaimed', before: 'Manual Thread Triage', after: '12+ hrs Saved / Lead' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Repository Indexing & ACL Sync',
-        detail: 'Connected SharePoint, Drive, and ERP knowledge bases while honoring existing user permissions.',
+        title: 'Drive & ERP Knowledge Sync',
+        detail: 'Connected SharePoint, cloud drives, and policy repositories while preserving access boundaries.',
       },
       {
         step: '02',
-        title: 'Citation-First Retrieval Layer',
-        detail: 'Enforced exact document-paragraph citations on every generated operational response.',
+        title: 'Citation-First Answer Engine',
+        detail: 'Enforced direct document-paragraph linking on every synthesized response.',
       },
       {
         step: '03',
-        title: 'Workspace Rollout & Analytics',
-        detail: 'Launched across departments with query satisfaction telemetry.',
+        title: 'Department Rollout',
+        detail: 'Launched across HR, finance, and operations with query gap analytics.',
       },
     ],
     outcomes: [
-      { metric: '74%', label: 'Faster Answers', detail: 'Internal operational queries resolved in under 8 seconds.' },
-      { metric: '100%', label: 'Cited Responses', detail: 'Zero unverified policy answers via strict grounding rules.' },
-      { metric: '12+ hrs', label: 'Saved Weekly / Manager', detail: 'Returned to strategic team execution.' },
+      { metric: '74%', label: 'Faster Answers', detail: 'Internal operational questions resolved in under 8 seconds.' },
+      { metric: '100%', label: 'Source-Cited Outputs', detail: 'Every claim backed by verifiable internal documents.' },
+      { metric: '12+ hrs', label: 'Saved Weekly / Lead', detail: 'Returned to strategic operations instead of folder digging.' },
     ],
     clientQuote: {
       quote:
-        'Our department leads went from digging through folders for twenty minutes to receiving instant, source-cited answers they can audit immediately.',
+        'Our teams went from digging through folders for twenty minutes to receiving instant, source-cited answers they can trust immediately.',
       author: 'Enterprise Operations Lead',
       role: 'Colega A',
     },
@@ -1289,43 +1422,72 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Digital Systems',
     logo: '/assets/clients/stelloworks.png',
     image: caseRadarImg,
-    headline: 'Domain-Tuned Assistant & Distributed Team Knowledge Core',
+    headline: 'Distributed Sprint Intelligence & Automated Delivery Briefing Hub',
     shortSummary:
-      'Delivered a tailored internal intelligence hub synchronizing distributed engineering and operations teams.',
+      'Eliminated cross-timezone handoff delays by turning raw specs, PR activity, and QA notes into live operational digests.',
     impactMetric: '2.8x',
     impactLabel: 'Cross-Team Velocity',
-    timeline: '7 Weeks · Knowledge Core',
-    engagementType: 'Custom AI & Workflow Sync',
-    stack: ['Domain Fine-Tuning', 'Workspace Connectors', 'Automated Summaries', 'Audit Logging'],
+    timeline: '7 Weeks · Delivery Intelligence',
+    engagementType: 'Custom AI & Workspace Sync',
+    stack: ['Workspace Connectors', 'Compact Domain LLM', 'Blocker Detection', 'Daily Digest Engine'],
     challenge:
-      'Distributed engineering squads struggled with handoff gaps between client specifications, sprint decisions, and QA documentation.',
+      'Distributed engineering and design squads struggled with context loss between client requirements, sprint changes, and QA sign-off notes.',
+    challengePoints: [
+      'Timezone gaps causing 12–24 hour wait loops for sprint dependency updates',
+      'Fragmented status spread across issue trackers, QA sheets, and chat threads',
+      'Hours spent preparing manual weekly client and leadership status decks',
+      'Late visibility into unresolved QA blockers prior to milestone reviews',
+    ],
     architectureSummary:
-      'Built an always-current project intelligence layer combining domain-adapted compact LLMs with real-time decision summaries and automated blocker alerts.',
+      'Engineered an automated delivery briefing system that indexes sprint threads, highlights unresolved blockers early, and delivers crisp daily status digests across squads.',
+    solutionFeatures: [
+      {
+        title: 'Cross-Tool Signal Sync',
+        detail: 'Aggregates issue trackers, repository activity, and QA notes automatically.',
+      },
+      {
+        title: 'Early Blocker Detection',
+        detail: 'Flags stalled dependencies and scope changes ahead of morning standups.',
+      },
+      {
+        title: 'Role-Tailored Daily Digests',
+        detail: 'Prepares concise technical and executive milestone readiness summaries.',
+      },
+      {
+        title: 'Zero-Slide Client Updates',
+        detail: 'Replaces manual deck formatting with verified live sprint snapshots.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Spec-to-Build Handoff', before: '12–24 hr Async Lag', after: '2.8x Faster Velocity' },
+      { metric: 'Weekly Status Meetings', before: 'Heavy Sync Overhead', after: '-48% Call Load' },
+      { metric: 'Team Workflow Adoption', before: 'Scattered Trackers', after: '98% Daily Usage' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Taxonomy & Signal Mapping',
-        detail: 'Structured project specifications, retrospectives, and client feedback streams.',
+        title: 'Signal & Spec Normalization',
+        detail: 'Unified project requirement docs, issue trackers, and QA logs.',
       },
       {
         step: '02',
-        title: 'Compact SLM Optimization',
-        detail: 'Fine-tuned low-latency domain adapters tailored to Stelloworks terminology.',
+        title: 'Automated Blocker Routing',
+        detail: 'Flagged dependency bottlenecks before morning standups across regions.',
       },
       {
         step: '03',
-        title: 'Daily Briefing Pipelines',
-        detail: 'Automated concise morning status digests across distributed squads.',
+        title: 'Executive Delivery Briefs',
+        detail: 'Generated structured milestone readiness reports without manual slide prep.',
       },
     ],
     outcomes: [
-      { metric: '2.8x', label: 'Delivery Cadence', detail: 'Faster specification-to-production handoff velocity.' },
-      { metric: '-48%', label: 'Status Meetings', detail: 'Replaced manual sync calls with live operational digests.' },
-      { metric: '98%', label: 'Daily Team Adoption', detail: 'Used continuously across engineering and product groups.' },
+      { metric: '2.8x', label: 'Handoff Speed', detail: 'Faster progression from specification to verified production build.' },
+      { metric: '-48%', label: 'Status Meetings', detail: 'Replaced repetitive sync calls with live operational clarity.' },
+      { metric: '98%', label: 'Daily Team Adoption', detail: 'Embedded smoothly into everyday product workflows.' },
     ],
     clientQuote: {
       quote:
-        'MindLyft AI bridged strategy and execution effortlessly, delivering a domain-tuned knowledge assistant that our distributed teams rely on every single hour.',
+        'MindLyft AI bridged strategy and execution effortlessly, giving our distributed teams live clarity every single hour.',
       author: 'Meera Nair',
       role: 'Managing Director, Stelloworks',
     },
@@ -1337,39 +1499,68 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Software & Commerce',
     logo: '/assets/clients/ez.png',
     image: caseArchImg,
-    headline: 'AI-Accelerated Commerce Conversion & Omnichannel Assistant',
+    headline: '24/7 Omnichannel Conversational Commerce & Order Concierge',
     shortSummary:
-      'Unified storefront discovery, WhatsApp ordering flows, and automated inventory routing under one AI stack.',
+      'Turned after-hours buyer questions on web and WhatsApp into guided catalog discovery and instant checkout orders.',
     impactMetric: '+42%',
     impactLabel: 'Lead-to-Order Lift',
     timeline: '5 Weeks · Conversational Commerce',
-    engagementType: 'Conversational AI & Commerce',
-    stack: ['WhatsApp AI Agent', 'Catalog Vector Matching', 'Live Inventory Sync', 'CRM Pipeline'],
+    engagementType: 'WhatsApp & Web AI Agent',
+    stack: ['WhatsApp Business AI', 'Live SKU Search', 'Inventory API Sync', 'Automated Checkout'],
     challenge:
-      'High inbound buyer volume led to delayed responses outside business hours and missed cross-sell recommendations on mobile.',
+      'High inbound buyer inquiries outside office hours went unanswered until the next morning, causing cart abandonment and lost wholesale conversions.',
+    challengePoints: [
+      'Unanswered evening and weekend product queries on web chat and WhatsApp',
+      'Manual stock and bulk pricing checks delaying buyer purchase intent',
+      'High cart drop-off when shoppers waited hours for compatibility answers',
+      'Disconnected lead capture between messaging apps and backend CRM',
+    ],
     architectureSummary:
-      'Engineered an omnichannel conversational agent connected directly to live catalog inventory and checkout links across web chat and WhatsApp.',
+      'Deployed an omnichannel conversational commerce assistant synced with live SKU inventory, pricing rules, and instant checkout links across web and WhatsApp.',
+    solutionFeatures: [
+      {
+        title: 'Live SKU & Stock Concierge',
+        detail: 'Answers variant specs, availability, and wholesale tier pricing instantly.',
+      },
+      {
+        title: 'WhatsApp & Web Checkout Links',
+        detail: 'Generates pre-filled cart links inside the conversation to close orders fast.',
+      },
+      {
+        title: '24/7 Guided Discovery',
+        detail: 'Qualifies buyer needs and narrows down matching catalog SKUs automatically.',
+      },
+      {
+        title: 'Direct CRM Lead Attribution',
+        detail: 'Hands high-value bulk inquiries to account reps with complete context.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'First Buyer Response', before: 'Next-Morning Delays', after: '<12 Seconds 24/7' },
+      { metric: 'Inquiry-to-Order Rate', before: 'Baseline Funnel', after: '+42% Conversion Lift' },
+      { metric: 'After-Hours Lead Capture', before: 'Frequent Drop-Offs', after: '100% CRM Logged' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Catalog & Intent Structuring',
-        detail: 'Indexed full SKU specifications, pricing tiers, and fulfillment SLAs.',
+        title: 'Catalog & Pricing Indexing',
+        detail: 'Structured product variants, bulk tiers, and shipping SLAs for instant lookup.',
       },
       {
         step: '02',
-        title: '24/7 Conversational Concierge',
-        detail: 'Enabled instant natural-language product discovery and guided checkout.',
+        title: '24/7 Guided Buyer Agent',
+        detail: 'Automated product comparisons, stock availability checks, and cart links.',
       },
       {
         step: '03',
-        title: 'Human Handoff & Attribution',
-        detail: 'Connected qualified B2B buyer threads directly into sales rep queues.',
+        title: 'CRM Lead Attribution',
+        detail: 'Synced high-value enterprise inquiries directly to account managers.',
       },
     ],
     outcomes: [
-      { metric: '+42%', label: 'Qualified Conversions', detail: 'Higher checkout completion across mobile buyer journeys.' },
-      { metric: '<12s', label: 'First Response Time', detail: 'Instant 24/7 answers across web and WhatsApp.' },
-      { metric: '100%', label: 'CRM Synced Leads', detail: 'Every inquiry tracked end-to-end without manual entry.' },
+      { metric: '+42%', label: 'Order Conversion', detail: 'Higher checkout completion across mobile and WhatsApp channels.' },
+      { metric: '<12s', label: 'First Response Time', detail: 'Instant 24/7 stock and specification answers.' },
+      { metric: '100%', label: 'CRM Lead Capture', detail: 'Zero missed inbound inquiries after business hours.' },
     ],
     clientQuote: {
       quote:
@@ -1385,43 +1576,72 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Luxury Jewellery & Retail',
     logo: '/assets/clients/jewellery-client.png',
     image: caseEnterpriseImg,
-    headline: 'Bespoke Visual Jewellery Discovery & VIP Concierge Suite',
+    headline: 'Bespoke Visual Jewellery Concierge & VIP Showroom Booking Suite',
     shortSummary:
-      'Built an intelligent digital showroom, visual piece-matching assistant, and appointment concierge for high-value bespoke jewellery.',
+      'Connected bridal & bespoke buyers with visual catalog recommendations and personalized private showroom consultations.',
     impactMetric: '+48%',
     impactLabel: 'Private Consultations',
-    timeline: '6 Weeks · Luxury Retail AI',
-    engagementType: 'Visual Search & Omnichannel CRM',
-    stack: ['Visual Similarity Search', 'WhatsApp VIP Concierge', 'Inventory Sync', 'Clienteling CRM'],
+    timeline: '6 Weeks · Luxury Clienteling AI',
+    engagementType: 'Visual Concierge & WhatsApp CRM',
+    stack: ['Visual Collection Matching', 'WhatsApp VIP Concierge', 'Vault Stock Sync', 'Appointment CRM'],
     challenge:
-      'Discerning bridal and bespoke jewellery buyers wanted instant design guidance and transparent stone availability across showrooms before booking private viewing appointments.',
+      'Prospective bridal and fine-jewellery clients often browsed passively online without an effortless way to match design motifs, check custom lead times, or reserve private stylist sessions.',
+    challengePoints: [
+      'High-intent bridal shoppers leaving static galleries without booking appointments',
+      'Manual back-and-forth over custom craftsmanship timelines and vault availability',
+      'Boutique stylists lacking advance preference context prior to private visits',
+      'Fragmented follow-up between digital catalog inquiries and showroom advisors',
+    ],
     architectureSummary:
-      'MindLyft AI built a private visual-catalog retrieval assistant paired with bespoke clienteling workflows, matching craftsmanship preferences to live vault inventory and showroom stylists.',
+      'Created a high-touch digital clienteling assistant integrating curated visual piece matching with automated showroom booking and stylist prep briefs.',
+    solutionFeatures: [
+      {
+        title: 'Visual Motif Matching',
+        detail: 'Pairs bridal aesthetics and gemstone cuts with curated heritage pieces.',
+      },
+      {
+        title: 'VIP WhatsApp Clienteling',
+        detail: 'Shares lookbook previews and answers custom order lead times gracefully.',
+      },
+      {
+        title: 'Private Showroom Scheduling',
+        detail: 'Books boutique advisor slots aligned with real-time vault availability.',
+      },
+      {
+        title: 'Advisor Tray Briefings',
+        detail: 'Delivers shortlisted pieces and preferences to stylists before client arrival.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Showroom Consultation Rate', before: 'Passive Web Browsing', after: '+48% VIP Bookings' },
+      { metric: 'Piece Shortlisting Time', before: 'Days of Messaging', after: '3x Faster Discovery' },
+      { metric: 'Boutique CRM Continuity', before: 'Disconnected Notes', after: '99% Preference Sync' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Bespoke Catalog Structuring',
-        detail: 'Indexed custom motifs, carat specifications, metalwork finishes, and heritage collections.',
+        title: 'Heritage Catalog Structuring',
+        detail: 'Indexed motifs, gemstone cuts, metalwork styles, and customization timelines.',
       },
       {
         step: '02',
-        title: 'Visual & Concierge Matching',
-        detail: 'Enabled instant style curation across web and private WhatsApp client channels.',
+        title: 'VIP WhatsApp Concierge',
+        detail: 'Provided instant collection previews and direct stylist appointment scheduling.',
       },
       {
         step: '03',
-        title: 'VIP Showroom Handoff',
-        detail: 'Prepared curated tray previews and buyer preference briefs ahead of every private visit.',
+        title: 'Showroom Tray Briefings',
+        detail: 'Delivered client preference profiles to boutique advisors prior to arrival.',
       },
     ],
     outcomes: [
-      { metric: '+48%', label: 'Booked Showroom Visits', detail: 'Higher intent conversion from digital discovery to private styling.' },
-      { metric: '3x', label: 'Faster Design Shortlisting', detail: 'Clients explore tailored collections in minutes instead of days.' },
-      { metric: '99%', label: 'Clienteling Continuity', detail: 'Every inquiry and bespoke milestone synced with showroom advisors.' },
+      { metric: '+48%', label: 'Showroom Bookings', detail: 'Stronger digital-to-boutique consultation conversion.' },
+      { metric: '3x', label: 'Faster Style Shortlisting', detail: 'Buyers narrow down bespoke options within minutes.' },
+      { metric: '99%', label: 'Advisor Continuity', detail: 'Every preference captured seamlessly in boutique CRM.' },
     ],
     clientQuote: {
       quote:
-        'MindLyft AI brought modern digital precision to our bespoke jewellery experience while preserving the warmth and exclusivity our clients expect.',
+        'MindLyft AI brought digital precision to our bespoke jewellery consultations while preserving the personal exclusivity our clients expect.',
       author: 'Retail & Clienteling Leadership',
       role: 'Orna Fine Jewels',
     },
@@ -1433,45 +1653,74 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Industrial Automation',
     logo: '/assets/clients/v-ramp-automation.png',
     image: caseVrampImg,
-    headline: 'Edge Sensor Fusion & Robotic Quality Inspection Cell',
+    headline: 'Centralized Omnichannel AI Support & Voice Agent Ecosystem',
     shortSummary:
-      'Paired robotic arm kinematics with real-time laser optical inspection and predictive maintenance telemetry.',
-    impactMetric: '99.7%',
-    impactLabel: 'Defect Detection Rate',
-    timeline: '12 Weeks · Robotics & Edge AI',
-    engagementType: 'Robotics R&D & Edge Vision',
-    stack: ['Sensor Fusion', 'Edge Vision Inference', 'Kinematics Control', 'Industrial Telemetry'],
+      'Handled 6x more customer interactions across web, WhatsApp, email, and phone calls while eliminating 4-hour support delays.',
+    impactMetric: '4h → 30s',
+    impactLabel: 'Response Speed',
+    timeline: '6 Weeks · Omnichannel AI Support',
+    engagementType: 'AI Chatbot & Voice Agent Ecosystem',
+    stack: ['AI Support Chatbot', 'Natural AI Voice Agent', 'Live Product KB Sync', 'Human Escalation Flows'],
     challenge:
-      'Manual post-assembly quality inspection created throughput bottlenecks and inconsistent micro-defect detection across high-speed production shifts.',
+      'VRAMP Automations experienced a surge of ~500 daily inquiries across website, WhatsApp, email, and phone calls covering specifications, quotations, warranties, and installation guidance—causing 4-hour average response delays and 72% CSAT.',
+    challengePoints: [
+      'Growing ~500 daily support inquiries across web, WhatsApp, email, and phone lines',
+      '4-hour average customer response delays on specifications, warranties, and quotes',
+      'Limited after-hours coverage causing missed dealer and buyer opportunities',
+      'Heavy manual ticket volume capping customer satisfaction at 72%',
+    ],
     architectureSummary:
-      'MindLyft AI Robotics & Prototyping labs integrated synchronized depth sensors and edge GPU inference directly into the robotic inspection workcell.',
+      'Engineered a centralized AI customer support ecosystem unifying an intelligent multi-channel chatbot, a natural conversational AI voice agent for calls, real-time retrieval over VRAMP’s internal technical documentation, and seamless human escalation.',
+    solutionFeatures: [
+      {
+        title: 'Multi-Channel AI Chatbot',
+        detail: 'Resolves spec, quotation, and warranty queries instantly on website and messaging.',
+      },
+      {
+        title: 'Natural AI Voice Agent',
+        detail: 'Handles live inbound customer and dealer phone calls 24/7 with human-like clarity.',
+      },
+      {
+        title: 'Live Product KB Sync',
+        detail: 'Pulls verified answers straight from internal technical manuals and spec sheets.',
+      },
+      {
+        title: 'Seamless Human Escalation',
+        detail: 'Transfers complex custom engineering requests to specialists with full context.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Average Response Time', before: '4 Hours', after: '30 Seconds' },
+      { metric: 'Customer Satisfaction (CSAT)', before: '72% Baseline', after: '94% Rating' },
+      { metric: 'Daily Manual Tickets', before: '500 / day', after: '75 / day (6x Scale)' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Workcell Sensor Calibration',
-        detail: 'Synchronized multi-angle industrial optical sensors with PLC timing loops.',
+        title: 'Technical KB & Inquiry Mapping',
+        detail: 'Indexed product specifications, warranty terms, installation guides, and quotation workflows into a live retrieval core.',
       },
       {
         step: '02',
-        title: 'Edge Anomaly Inference',
-        detail: 'Trained real-time defect classification running locally with zero cloud dependency.',
+        title: 'AI Chatbot & Voice Agent Launch',
+        detail: 'Deployed instant multi-channel web/WhatsApp chat alongside natural AI phone agents with 24/7 availability.',
       },
       {
         step: '03',
-        title: 'Predictive Floor Console',
-        detail: 'Streamed actuator wear trends and shift yield analytics to plant supervisors.',
+        title: 'Seamless Human Hand-Off',
+        detail: 'Routed complex engineering and custom quote requests directly to specialists with full conversation context.',
       },
     ],
     outcomes: [
-      { metric: '99.7%', label: 'Inspection Precision', detail: 'Caught micron-level surface anomalies automatically.' },
-      { metric: '+35%', label: 'Line Throughput', detail: 'Eliminated manual inspection pause queues.' },
-      { metric: '-52%', label: 'Unplanned Downtime', detail: 'Early actuator alerts prevented mid-shift line stops.' },
+      { metric: '4h → 30s', label: 'Response Speed', detail: 'Cut multi-channel support wait times from 4 hours down to 30 seconds.' },
+      { metric: '72% → 94%', label: 'Customer Satisfaction', detail: 'Instant, accurate technical responses raised CSAT by 22 points.' },
+      { metric: '500 → 75', label: 'Daily Manual Tickets', detail: 'Reduced daily manual ticket load by 85% while unlocking 6x interaction capacity.' },
     ],
     clientQuote: {
       quote:
-        'Their sensor fusion and edge inference architecture transformed our inspection robotics line, giving our factory floor real-time predictive intelligence.',
+        'Deploying a unified AI chatbot and voice agent connected to our product knowledge base let us handle six times more customer interactions instantly while freeing our team for high-value growth.',
       author: 'Vikramaditya Rao',
-      role: 'Head of Mechatronics, V-Ramp Automation',
+      role: 'Operations & Support Leadership, V-Ramp Automation',
     },
   },
   {
@@ -1481,43 +1730,72 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Mobility & Drives',
     logo: '/assets/clients/rovel-drives.png',
     image: caseRovelImg,
-    headline: 'Predictive Drivetrain Diagnostics & Fleet Telemetry Twin',
+    headline: 'Predictive Drivetrain Telemetry & Service Dispatch AI',
     shortSummary:
-      'Built an intelligent digital-twin diagnostics system monitoring torque, thermal load, and motor efficiency.',
+      'Connected live motor controller telemetry with early thermal/wear anomaly alerts and automated dealer service workflows.',
     impactMetric: '-44%',
-    impactLabel: 'Maintenance Cost',
-    timeline: '9 Weeks · Mobility Telemetry',
-    engagementType: 'IoT Analytics & Predictive AI',
-    stack: ['Time-Series ML', 'Digital Twin Telemetry', 'Thermal Modeling', 'Fleet Alert APIs'],
+    impactLabel: 'Maintenance Overheads',
+    timeline: '9 Weeks · Fleet Telemetry AI',
+    engagementType: 'Predictive IoT & Service Automation',
+    stack: ['Time-Series Anomaly ML', 'Thermal Drift Alerts', 'Dealer Diagnostic Copilot', 'Fleet APIs'],
     challenge:
-      'Electric drive assemblies operating across varied industrial loads lacked early warning telemetry for bearing wear and thermal spikes.',
+      'Electric drive assemblies operating across varied field conditions lacked early-warning diagnostics for thermal spikes and bearing wear, leading to reactive service calls.',
+    challengePoints: [
+      'Unpredictable thermal spikes and bearing fatigue discovered only after downtime',
+      'Reactive emergency service dispatches inflating dealer maintenance expenses',
+      'Fragmented controller logs slowing root-cause triage for field technicians',
+      'No fleet-wide baseline comparing torque vs. temperature profiles over time',
+    ],
     architectureSummary:
-      'Deployed streaming telemetry ingestion and anomaly forecasting models that surface component health scores days before physical wear thresholds.',
+      'Built an automated telemetry diagnostics pipeline that models baseline torque/thermal profiles, predicts component wear days in advance, and generates ready-to-act service briefs.',
+    solutionFeatures: [
+      {
+        title: 'Time-Series Telemetry Stream',
+        detail: 'Ingests live RPM, current draw, torque load, and thermal sensor curves safely.',
+      },
+      {
+        title: '7-Day Early Wear Forecasting',
+        detail: 'Detects subtle bearing and thermal drift patterns well before failure thresholds.',
+      },
+      {
+        title: 'Dealer Diagnostic Copilot',
+        detail: 'Auto-prepares service checklists and spare part dispatches for technicians.',
+      },
+      {
+        title: 'Fleet Health Console',
+        detail: 'Surfaces unit-by-unit reliability trends across commercial mobility deployments.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Unplanned Service Cost', before: 'Reactive Breakdowns', after: '-44% Maintenance Spend' },
+      { metric: 'Anomaly Detection Lead', before: 'Post-Fault Triage', after: '7 Days Early Warning' },
+      { metric: 'Fleet Telemetry Visibility', before: 'Manual Log Pulls', after: '100% Live Diagnostics' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Controller Signal Extraction',
-        detail: 'Ingested high-frequency RPM, current draw, and thermal profiles safely.',
+        title: 'Controller Telemetry Ingestion',
+        detail: 'Streamed RPM, current draw, and thermal data securely from deployed drive fleets.',
       },
       {
         step: '02',
-        title: 'Predictive Anomaly Models',
-        detail: 'Modeled baseline drive signatures to detect subtle vibration and heat drift.',
+        title: 'Early Anomaly Forecasting',
+        detail: 'Trained drift models surfacing bearing and thermal warnings days ahead of thresholds.',
       },
       {
         step: '03',
-        title: 'Service Dispatch Integration',
-        detail: 'Routed automated diagnostic briefs straight to field service engineers.',
+        title: 'Dealer Service Copilot',
+        detail: 'Auto-generated troubleshooting checklists and part dispatches for field technicians.',
       },
     ],
     outcomes: [
-      { metric: '-44%', label: 'Service Overheads', detail: 'Shifted from reactive repairs to scheduled upkeep.' },
-      { metric: '7 Days', label: 'Early Failure Horizon', detail: 'Flagged thermal anomalies well ahead of breakdown.' },
-      { metric: '100%', label: 'Fleet Visibility', detail: 'Live operational telemetry across every active drive unit.' },
+      { metric: '-44%', label: 'Unplanned Service Cost', detail: 'Shifted maintenance from emergency breakdowns to planned service.' },
+      { metric: '7 Days', label: 'Early Warning Lead', detail: 'Surfaced thermal anomalies well ahead of hardware strain.' },
+      { metric: '100%', label: 'Fleet Telemetry Clarity', detail: 'Live health diagnostics across deployed drive assemblies.' },
     ],
     clientQuote: {
       quote:
-        'Having real-time thermal and torque intelligence across deployed drive units gave our engineering team predictive clarity we never had before.',
+        'Predictive thermal and torque intelligence across our deployed drives gave our engineering and dealer service teams clarity we never had before.',
       author: 'Drivetrain Systems Lead',
       role: 'Rovel Drives',
     },
@@ -1529,45 +1807,74 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Growth & Operations',
     logo: '/assets/clients/prakior.png',
     image: caseCoreImg,
-    headline: 'Revenue Pipeline Telemetry & Automated Outreach Stack',
+    headline: 'Automated Lead Routing, Sales Intelligence & Revenue Forecasting',
     shortSummary:
-      'Unified multi-channel lead capture, automated rep routing, and predictive quarterly revenue forecasting.',
+      'Unified inbound campaign capture, SLA follow-up reminders, and AI-assisted quarterly pipeline forecasting.',
     impactMetric: '+56%',
     impactLabel: 'Pipeline Velocity',
     timeline: '6 Weeks · Revenue Intelligence',
-    engagementType: 'CRMS & Sales Intelligence',
-    stack: ['Sales Tracker Core', 'Lead Scoring AI', 'Automated Follow-Ups', 'Executive Forecasting'],
+    engagementType: 'CRMS & Sales Automation',
+    stack: ['Lead Qualification AI', 'Round-Robin Assignment', 'Follow-Up SLA Alerts', 'Pipeline Forecasting'],
     challenge:
-      'Rapid business growth left outreach data scattered across spreadsheets, slowing down lead assignment and obscuring stage-by-stage forecast accuracy.',
+      'Rapid commercial expansion left inbound leads spread across spreadsheets and ad forms, slowing rep follow-up speed and hiding real deal-stage momentum.',
+    challengePoints: [
+      'Inbound campaign and referral leads trapped in disconnected spreadsheets',
+      'Slow manual lead assignment causing cold follow-ups on hot commercial accounts',
+      'Missed follow-up windows without automated SLA reminders or escalation',
+      'Unreliable weekly revenue forecasts built from manual rep guesses',
+    ],
     architectureSummary:
-      'Rolled out MindLyft CRMS and Sales Tracker workflows with automated round-robin lead routing, SLA reminders, and live weighted pipeline projections.',
+      'Deployed MindLyft CRMS pipelines with automatic lead scoring, instant rep routing, missed follow-up escalations, and real-time forecast dashboards.',
+    solutionFeatures: [
+      {
+        title: 'Unified Multi-Channel Capture',
+        detail: 'Consolidates website forms, ads, and partner referrals into one live schema.',
+      },
+      {
+        title: 'Priority Load-Balanced Routing',
+        detail: 'Assigns high-intent inquiries instantly to available sales representatives.',
+      },
+      {
+        title: 'Automated Follow-Up SLAs',
+        detail: 'Triggers reminders and missed-touch alerts before momentum cools down.',
+      },
+      {
+        title: 'AI Revenue Forecasting',
+        detail: 'Predicts stage conversion velocity and quota attainment accurately each week.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Pipeline Progression Speed', before: 'Manual Spreadsheet Triage', after: '+56% Faster Velocity' },
+      { metric: 'Follow-Up Leakage', before: 'Missed Ad-Form Leads', after: 'Zero Dropped Follow-Ups' },
+      { metric: 'Forecast Reliability', before: 'Manual Estimates', after: '94% Precision' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Pipeline Consolidation',
-        detail: 'Migrated fragmented campaign sheets into one structured CRM schema.',
+        title: 'Multi-Channel Lead Capture',
+        detail: 'Consolidated website, ad forms, and partner referrals into one live schema.',
       },
       {
         step: '02',
-        title: 'AI Lead Priority Scoring',
-        detail: 'Ranked inbound prospects by fit and engagement velocity automatically.',
+        title: 'Smart Priority Assignment',
+        detail: 'Routed high-intent leads immediately to balanced sales reps.',
       },
       {
         step: '03',
-        title: 'Live Forecast Telemetry',
-        detail: 'Delivered weekly board-ready conversion and rep attainment insights.',
+        title: 'Live Revenue Telemetry',
+        detail: 'Delivered accurate weekly stage conversion and quota attainment views.',
       },
     ],
     outcomes: [
-      { metric: '+56%', label: 'Stage Progression Speed', detail: 'Faster movement from first touch to qualified proposal.' },
-      { metric: 'Zero', label: 'Dropped Follow-Ups', detail: 'Automated SLA reminders keep every active deal warm.' },
-      { metric: '94%', label: 'Forecast Precision', detail: 'Reliable weekly revenue predictability for leadership.' },
+      { metric: '+56%', label: 'Pipeline Progression', detail: 'Faster movement from first inquiry to qualified commercial proposal.' },
+      { metric: 'Zero', label: 'Dropped Follow-Ups', detail: 'Automated SLA reminders keep every active lead engaged.' },
+      { metric: '94%', label: 'Forecast Precision', detail: 'Dependable weekly revenue visibility for leadership.' },
     ],
     clientQuote: {
       quote:
-        'Our revenue and operations teams finally share one live source of truth—no more Monday morning spreadsheet chasing.',
-      author: 'Operations & Growth Team',
-      role: 'Prakior',
+        "MindLyft AI didn't just implement a solution—they transformed our entire customer support operation. The AI chatbot handles complex queries with remarkable accuracy, and our team can now focus on high-value interactions.",
+      author: 'Kartikey Vyas',
+      role: 'Founder, Prakior Solutions',
     },
   },
   {
@@ -1577,45 +1884,74 @@ export const PORTFOLIO_CLIENTS: PortfolioClientItem[] = [
     sector: 'Healthcare & Clinics',
     logo: '/assets/clients/derma-space-clinic.png',
     image: caseDermaImg,
-    headline: 'Intelligent Patient Intake, Scheduling & Care Assistant',
+    headline: 'AI Voice Agent & Automated Patient Scheduling Transformation',
     shortSummary:
-      'Streamlined patient consultations, WhatsApp appointment reminders, and clinical follow-up workflows.',
-    impactMetric: '-65%',
-    impactLabel: 'No-Show Rate Drop',
-    timeline: '5 Weeks · Healthcare Automation',
-    engagementType: 'Healthcare AI & Scheduling',
-    stack: ['Smart Intake AI', 'WhatsApp Booking', 'Patient Timeline', 'Privacy-First Storage'],
+      'Cut patient no-shows from 25% down to 5%, trimmed weekly scheduling admin from 40 hours to 8 hours, and boosted patient satisfaction to 96%.',
+    impactMetric: '25% → 5%',
+    impactLabel: 'Patient No-Show Drop',
+    timeline: '5 Weeks · Healthcare Voice & Scheduling AI',
+    engagementType: 'AI Voice Agent & Clinic Automation',
+    stack: ['AI Voice Agent', 'Website Slot Scheduling', 'Live Doctor Calendar Sync', 'Automated Reminders'],
     challenge:
-      'High daily appointment volume meant front-desk coordinators spent hours manually confirming bookings, answering routine pre-care questions, and chasing follow-ups.',
+      'Derma Space Clinic struggled with manual handling of patient appointment bookings, confirmation calls, and follow-up tracking—consuming over 40 hours of staff time per week and resulting in a 25% patient no-show rate.',
+    challengePoints: [
+      '40+ hours weekly lost by front-desk staff on manual booking and confirmation calls',
+      'High 25% patient no-show rate disrupting specialist consultation schedules',
+      'Booking delays and phone queue congestion outside peak clinic reception hours',
+      'Inconsistent post-visit follow-up tracking hurting overall patient experience',
+    ],
     architectureSummary:
-      'Built a warm, responsive patient coordination assistant handling automated appointment triage, pre-visit care instructions, and post-treatment check-ins.',
+      'Deployed an intelligent AI Voice Agent paired with automated website appointment scheduling—synced directly with live doctor availability calendars, smart confirmations, and automated patient reminders.',
+    solutionFeatures: [
+      {
+        title: '24/7 AI Voice Receptionist',
+        detail: 'Answers patient calls naturally to book, confirm, or reschedule clinic visits.',
+      },
+      {
+        title: 'Automated Web Slot Booking',
+        detail: 'Lets patients pick verified dermatology & hair specialist slots directly online.',
+      },
+      {
+        title: 'Live Doctor Calendar Sync',
+        detail: 'Prevents double bookings with real-time specialist schedule synchronization.',
+      },
+      {
+        title: 'Smart Reminders & Follow-Ups',
+        detail: 'Delivers timely pre-visit confirmations and care check-ins automatically.',
+      },
+    ],
+    beforeAfter: [
+      { metric: 'Patient No-Show Rate', before: '25% Missed Visits', after: '5% (80% Reduction)' },
+      { metric: 'Weekly Admin Scheduling Time', before: '40+ hrs / week', after: '8 hrs / week (-80%)' },
+      { metric: 'Patient Satisfaction Score', before: '78% Baseline', after: '96% Rating' },
+    ],
     executionSteps: [
       {
         step: '01',
-        title: 'Patient Journey Mapping',
-        detail: 'Standardized pre-consultation intake across dermatology and trichology tracks.',
+        title: 'Doctor Calendar & Slot Sync',
+        detail: 'Connected specialist availability across dermatology and trichology consultation tracks in real time.',
       },
       {
         step: '02',
-        title: 'Automated Appointment Sync',
-        detail: 'Enabled instant booking confirmations, rescheduling, and smart reminder cadences.',
+        title: 'AI Voice & Web Booking Agent',
+        detail: 'Automated inbound appointment calls, rescheduling requests, and instant web booking confirmations.',
       },
       {
         step: '03',
-        title: 'Doctor Briefing Cards',
-        detail: 'Prepared concise patient history summaries ahead of every clinic slot.',
+        title: 'Automated Reminder Cadence',
+        detail: 'Scheduled smart pre-visit confirmations and follow-up check-ins without front-desk manual calling.',
       },
     ],
     outcomes: [
-      { metric: '-65%', label: 'Appointment No-Shows', detail: 'Smart WhatsApp confirmations kept calendars full.' },
-      { metric: '4x', label: 'Faster Front-Desk Triage', detail: 'Routine scheduling questions handled automatically.' },
-      { metric: '99%', label: 'Patient Satisfaction', detail: 'Seamless, personal communication before and after visits.' },
+      { metric: '25% → 5%', label: 'No-Show Rate Drop', detail: 'Automated voice and reminder workflows cut missed appointments by 80%.' },
+      { metric: '40h → 8h', label: 'Weekly Admin Workload', detail: 'Saved 32+ staff hours every week so coordinators focus on patient care.' },
+      { metric: '78% → 96%', label: 'Patient Satisfaction', detail: 'Seamless 24/7 booking and proactive reminders transformed clinic experience.' },
     ],
     clientQuote: {
       quote:
-        'With MindLyft AI powering our intelligent intake and scheduling workflow, patient coordination became faster, clearer, and remarkably personal.',
-      author: 'Dr. Kavya Sharma',
-      role: 'Clinical Director, Derma Space Clinic',
+        'The voice agent system has revolutionized our patient scheduling. No-shows dropped from 25% to 5%, and our staff can finally focus on what matters—patient care.',
+      author: 'Dr. Poonam Patil',
+      role: 'Founder, Dermaspace Clinic',
     },
   },
 ];

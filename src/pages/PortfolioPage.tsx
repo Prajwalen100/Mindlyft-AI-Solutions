@@ -400,13 +400,13 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
 
           {/* Executive Founders & Directors (Real Portrait Holographic Cards) */}
           <div>
-            <div className="flex items-center justify-between border-b border-white/12 pb-3 mb-8">
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
-                Founder &amp; Executive Directors
-              </h3>
+            <div className="flex flex-col items-center text-center border-b border-white/12 pb-4 mb-8 gap-1.5">
               <span className="font-mono-tabular text-xs font-semibold text-[#6EE7FF]">
                 01 · Leadership
               </span>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
+                Founder &amp; Executive Directors
+              </h3>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto gap-7">

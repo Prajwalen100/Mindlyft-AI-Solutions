@@ -1,4 +1,13 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Layers, Quote } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Cpu,
+  Layers,
+  Quote,
+  TrendingUp,
+} from 'lucide-react';
 import { SectionKicker, SmartImage } from '../components/MotionPrimitives';
 import { PORTFOLIO_CLIENTS } from '../data/mindlyftData';
 
@@ -19,7 +28,7 @@ export function ClientCaseStudyPage({
 
   return (
     <div className="bg-[#050713] text-white overflow-x-clip">
-      {/* 1. FUTURISTIC CASE STUDY HERO */}
+      {/* 1. CASE STUDY HERO (NO WHITE LOGO BOX) */}
       <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 bg-[#050713] border-b border-white/10 overflow-hidden">
         <div
           aria-hidden="true"
@@ -35,7 +44,7 @@ export function ClientCaseStudyPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(64% 68% at 75% 45%, rgba(68, 127, 231, 0.22) 0%, rgba(95, 55, 215, 0.16) 46%, rgba(5, 7, 19, 0) 82%)',
+              'radial-gradient(64% 68% at 76% 42%, rgba(68, 127, 231, 0.24) 0%, rgba(95, 55, 215, 0.16) 46%, rgba(5, 7, 19, 0) 82%)',
           }}
         />
 
@@ -50,25 +59,17 @@ export function ClientCaseStudyPage({
           </button>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Overview & Outcomes */}
+            {/* Left Title, Narrative & CTAs */}
             <div className="lg:col-span-6">
               <SectionKicker dark className="mb-4">
                 Case Study {client.index} · {client.sector}
               </SectionKicker>
 
-              <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 mb-5 shadow-md">
-                <img
-                  src={client.logo}
-                  alt={`${client.name} logo`}
-                  className="h-9 sm:h-11 w-auto max-w-[180px] object-contain"
-                />
-              </div>
-
-              <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-white mb-4">
+              <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.06] tracking-tight text-white mb-4">
                 {client.name}
               </h1>
 
-              <p className="font-display font-bold text-lg sm:text-xl text-[#98BAFF] leading-snug mb-4">
+              <p className="font-display font-bold text-lg sm:text-2xl text-[#98BAFF] leading-snug mb-4">
                 {client.headline}
               </p>
 
@@ -76,24 +77,10 @@ export function ClientCaseStudyPage({
                 {client.shortSummary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#8F9BB8] mb-7">
-                <span>{client.timeline}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#8F9BB8] mb-8">
+                <span className="font-medium text-white/85">{client.timeline}</span>
                 <span aria-hidden="true">·</span>
                 <span>{client.engagementType}</span>
-              </div>
-
-              {/* 3-Metric Quantified Outcome Telemetry Strip */}
-              <div className="grid grid-cols-3 gap-3 py-4 px-4 rounded-2xl bg-white/[0.04] border border-white/12 mb-8">
-                {client.outcomes.map((item) => (
-                  <div key={item.label} className="min-w-0">
-                    <div className="font-mono-tabular font-extrabold text-xl sm:text-2xl text-[#6EE7FF]">
-                      {item.metric}
-                    </div>
-                    <div className="text-xs font-semibold text-white mt-0.5 truncate">
-                      {item.label}
-                    </div>
-                  </div>
-                ))}
               </div>
 
               <div className="flex flex-wrap items-center gap-3.5">
@@ -110,148 +97,239 @@ export function ClientCaseStudyPage({
                   onClick={() => onNavigate('/services')}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white border border-white/20 bg-white/[0.06] hover:bg-white/12 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  Explore Services
+                  Explore Capabilities
                 </button>
               </div>
             </div>
 
             {/* Right Bespoke Futuristic Case Visual */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden border border-[#63A2FF]/35 bg-[#080C20] aspect-[4/3] shadow-[0_28px_80px_-20px_rgba(68,127,231,0.4)]">
+              <div className="group relative rounded-3xl overflow-hidden border border-[#63A2FF]/35 bg-[#080C20] aspect-[4/3] shadow-[0_28px_80px_-20px_rgba(68,127,231,0.42)]">
                 <SmartImage
                   src={client.image}
                   alt={`${client.name} — ${client.headline}`}
                   fallbackTitle={client.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050713]/85 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050713]/90 via-[#050713]/15 to-transparent"
                 />
                 <div className="absolute inset-x-5 bottom-4 flex items-center justify-between gap-4 text-xs text-white/90">
-                  <span className="font-semibold">{client.engagementType}</span>
+                  <span className="font-semibold text-[#C8D6F8]">{client.engagementType}</span>
                   <span className="font-mono-tabular font-bold text-[#6EE7FF]">
-                    {client.impactMetric} {client.impactLabel}
+                    {client.impactMetric} · {client.impactLabel}
                   </span>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Quantified Hero KPI Banner */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {client.outcomes.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-white/[0.05] hover:border-[#447FE7]/45 transition-all px-6 py-5"
+              >
+                <div className="font-mono-tabular font-extrabold text-2xl sm:text-3xl text-[#6EE7FF] tracking-tight">
+                  {item.metric}
+                </div>
+                <div className="font-display font-bold text-base text-white mt-1">
+                  {item.label}
+                </div>
+                <p className="text-xs sm:text-sm text-[#9CA8C7] mt-1.5 leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 2. CHALLENGE VS DEPLOYED ARCHITECTURE */}
+      {/* 2. THE CHALLENGE VS. ENGINEERED AI SOLUTION */}
       <section className="py-16 sm:py-24 bg-[#070914] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-            <div className="lg:col-span-6 rounded-3xl border border-white/10 bg-[#0B1024] p-7 sm:p-9">
-              <SectionKicker dark className="mb-4">
-                Operational Challenge
-              </SectionKicker>
-              <h2 className="font-display font-bold text-2xl text-white mb-4">
-                Bottlenecks Before Deployment
-              </h2>
-              <p className="text-sm sm:text-base text-[#BCC5DF] leading-relaxed">
-                {client.challenge}
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+            {/* Challenge Breakdown */}
+            <div className="lg:col-span-5 rounded-3xl border border-white/12 bg-[#0B1024] p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#FBBF24] mb-3">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>The Challenge</span>
+                </div>
+                <h2 className="font-display font-bold text-2xl sm:text-[1.65rem] text-white mb-4">
+                  Operational Bottlenecks Before AI
+                </h2>
+                <p className="text-sm sm:text-base text-[#BCC5DF] leading-relaxed mb-7">
+                  {client.challenge}
+                </p>
+
+                <div className="space-y-3.5 pt-5 border-t border-white/10">
+                  {client.challengePoints.map((point, idx) => (
+                    <div key={point} className="flex items-start gap-3">
+                      <span className="font-mono-tabular text-xs font-bold text-[#98BAFF] mt-0.5 shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-sm text-[#D1D8EC] leading-relaxed">{point}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-3xl border border-[#447FE7]/35 bg-gradient-to-br from-[#0F1638] to-[#090D20] p-7 sm:p-9 shadow-[0_20px_50px_-24px_rgba(68,127,231,0.35)]">
-              <SectionKicker dark className="mb-4">
-                MindLyft AI Architecture
-              </SectionKicker>
-              <h2 className="font-display font-bold text-2xl text-white mb-4">
-                Engineered Production Solution
-              </h2>
-              <p className="text-sm sm:text-base text-[#D6DDF0] leading-relaxed mb-6">
-                {client.architectureSummary}
-              </p>
+            {/* Engineered AI Solution & Modules */}
+            <div className="lg:col-span-7 rounded-3xl border border-[#447FE7]/40 bg-gradient-to-br from-[#0F1638] to-[#080C20] p-7 sm:p-9 shadow-[0_24px_60px_-24px_rgba(68,127,231,0.38)] flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#6EE7FF] mb-3">
+                  <Cpu className="w-4 h-4 shrink-0" />
+                  <span>MindLyft AI Architecture</span>
+                </div>
+                <h2 className="font-display font-bold text-2xl sm:text-[1.65rem] text-white mb-4">
+                  Engineered Production Solution
+                </h2>
+                <p className="text-sm sm:text-base text-[#D6DDF0] leading-relaxed mb-7">
+                  {client.architectureSummary}
+                </p>
 
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                  {client.solutionFeatures.map((feat) => (
+                    <div
+                      key={feat.title}
+                      className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 hover:border-[#6EE7FF]/45 transition-colors"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#6EE7FF] shrink-0 mt-0.5" />
+                        <div>
+                          <h3 className="font-display font-bold text-sm text-white">
+                            {feat.title}
+                          </h3>
+                          <p className="text-xs text-[#AEB9D8] mt-1 leading-relaxed">
+                            {feat.detail}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/12 flex flex-wrap items-center gap-2 text-xs text-[#7DD3FC]">
                 <Layers className="w-4 h-4 shrink-0" />
-                <span className="font-semibold text-white/90 mr-1">Stack:</span>
+                <span className="font-semibold text-white/90 mr-1">Deployed Stack:</span>
                 <span>{client.stack.join(' · ')}</span>
               </div>
             </div>
           </div>
 
-          {/* 3-Step Execution Cadence */}
-          <div className="mb-14">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <SectionKicker dark align="center" className="mb-3">
-                Execution Blueprint
-              </SectionKicker>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-                How We Delivered {client.name}
-              </h2>
+          {/* 3. BEFORE VS. AFTER TRANSFORMATION MATRIX */}
+          <div className="mb-16 rounded-3xl border border-[#447FE7]/30 bg-gradient-to-r from-[#0B1024] via-[#10183A] to-[#0B1024] p-7 sm:p-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#7DD3FC] mb-2">
+                  <TrendingUp className="w-4 h-4 shrink-0" />
+                  <span>Before &amp; After Impact</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+                  Measurable Operational Shift for {client.name}
+                </h2>
+              </div>
+              <span className="text-xs font-medium text-[#9BA7C7]">
+                Verified production benchmarks
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {client.executionSteps.map((step) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {client.beforeAfter.map((row) => (
                 <div
-                  key={step.step}
-                  className="rounded-2xl border border-white/10 bg-[#0B1024] p-7"
+                  key={row.metric}
+                  className="rounded-2xl border border-white/12 bg-[#060916]/85 p-5 sm:p-6 flex flex-col justify-between"
                 >
-                  <div className="font-mono-tabular text-xs font-bold text-[#7DD3FC] mb-2">
-                    Phase {step.step}
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#98BAFF] mb-4">
+                    {row.metric}
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-[#A9B5D6] leading-relaxed">{step.detail}</p>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3 text-sm pb-2.5 border-b border-white/10">
+                      <span className="text-[#8E99B8]">Before</span>
+                      <span className="font-mono-tabular font-medium text-[#C2CAE0]">
+                        {row.before}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 text-sm pt-0.5">
+                      <span className="font-semibold text-[#6EE7FF]">With AI</span>
+                      <span className="font-mono-tabular font-extrabold text-base sm:text-lg text-white">
+                        {row.after}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Detailed Measurable Outcomes + Client Quote */}
+          {/* 4. EXECUTION BLUEPRINT + CLIENT QUOTE */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0B1024] p-7 sm:p-9">
-              <h3 className="font-display font-bold text-xl text-white mb-6">
-                Measured Business Impact
-              </h3>
-              <div className="space-y-4">
-                {client.outcomes.map((outcome) => (
+            <div className="lg:col-span-7 rounded-3xl border border-white/12 bg-[#0B1024] p-7 sm:p-9">
+              <SectionKicker dark className="mb-3">
+                Execution Blueprint
+              </SectionKicker>
+              <h2 className="font-display font-bold text-2xl text-white mb-6">
+                How We Delivered in {client.timeline.split('·')[0].trim()}
+              </h2>
+
+              <div className="space-y-5">
+                {client.executionSteps.map((step) => (
                   <div
-                    key={outcome.label}
-                    className="flex items-start gap-4 pb-4 border-b border-white/[0.08] last:border-b-0 last:pb-0"
+                    key={step.step}
+                    className="flex items-start gap-4 pb-5 border-b border-white/[0.08] last:border-b-0 last:pb-0"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-[#6EE7FF] shrink-0 mt-0.5" />
+                    <div className="font-mono-tabular text-xs font-bold text-[#6EE7FF] bg-[#447FE7]/15 border border-[#447FE7]/35 rounded-xl px-3 py-2 shrink-0">
+                      {step.step}
+                    </div>
                     <div>
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="font-mono-tabular font-bold text-lg text-[#6EE7FF]">
-                          {outcome.metric}
-                        </span>
-                        <span className="font-display font-bold text-base text-white">
-                          {outcome.label}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#A3AAB8] mt-1">{outcome.detail}</p>
+                      <h3 className="font-display font-bold text-base sm:text-lg text-white">
+                        {step.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#A9B5D6] mt-1 leading-relaxed">
+                        {step.detail}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-3xl border border-[#5F37D7]/45 bg-gradient-to-br from-[#16124A] via-[#10163B] to-[#080C22] p-7 sm:p-9 flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-3xl border border-[#5F37D7]/45 bg-gradient-to-br from-[#16124A] via-[#10163B] to-[#080C22] p-7 sm:p-9 flex flex-col justify-between shadow-[0_24px_60px_-24px_rgba(95,55,215,0.45)]">
               <div>
-                <Quote className="w-8 h-8 text-[#7DD3FC]/70 mb-4" />
-                <p className="text-base sm:text-lg text-white leading-relaxed font-medium mb-6">
+                <Quote className="w-8 h-8 text-[#7DD3FC]/75 mb-5" />
+                <p className="text-base sm:text-lg text-white leading-relaxed font-medium mb-7">
                   &ldquo;{client.clientQuote.quote}&rdquo;
                 </p>
               </div>
-              <div className="pt-4 border-t border-white/12">
-                <div className="font-display font-bold text-base text-white">
-                  {client.clientQuote.author}
+
+              <div>
+                <div className="pt-5 border-t border-white/12 mb-6">
+                  <div className="font-display font-bold text-base text-white">
+                    {client.clientQuote.author}
+                  </div>
+                  <div className="text-xs text-[#98BAFF] mt-0.5">{client.clientQuote.role}</div>
                 </div>
-                <div className="text-xs text-[#98BAFF] mt-0.5">{client.clientQuote.role}</div>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenCollab(`Consult on ${client.sector} AI`)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white border border-white/25 bg-white/[0.08] hover:bg-white/[0.15] transition-all whitespace-nowrap cursor-pointer"
+                >
+                  <span>Discuss a Similar Deployment</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. EXPLORE MORE CASE STUDIES */}
+      {/* 5. EXPLORE MORE CASE STUDIES */}
       <section className="py-16 bg-[#050713]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -278,7 +356,7 @@ export function ClientCaseStudyPage({
                 key={other.slug}
                 type="button"
                 onClick={() => onNavigate(`/case-studies/${other.slug}`)}
-                className="group text-left rounded-2xl border border-white/10 bg-[#0B1024] hover:border-[#447FE7]/55 overflow-hidden transition-all cursor-pointer flex flex-col"
+                className="group text-left rounded-2xl border border-white/10 bg-[#0B1024] hover:border-[#447FE7]/55 hover:-translate-y-1 overflow-hidden transition-all cursor-pointer flex flex-col"
               >
                 <div className="aspect-[16/9] w-full overflow-hidden bg-[#080B1A] relative">
                   <SmartImage
@@ -303,8 +381,10 @@ export function ClientCaseStudyPage({
                     <p className="text-xs text-[#98A4C4] line-clamp-2">{other.headline}</p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#98BAFF] group-hover:text-white">
-                    <span>{other.impactMetric} {other.impactLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span className="font-mono-tabular">
+                      {other.impactMetric} · {other.impactLabel}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </div>
               </button>

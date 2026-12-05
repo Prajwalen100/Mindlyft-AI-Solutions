@@ -45,19 +45,19 @@ interface ClientReviewItem {
 
 const CLIENT_REVIEWS: ClientReviewItem[] = [
   {
-    id: 'clevrr-ai',
-    name: 'Rohan Kulkarni',
-    role: 'Founder & Chief Architect',
-    company: 'Clevrr AI',
-    initials: 'RK',
-    outcomeHighlight: '60% Lower Onboarding Latency',
+    id: 'prakior-solutions',
+    name: 'Kartikey Vyas',
+    role: 'Founder',
+    company: 'Prakior Solutions',
+    initials: 'KV',
+    outcomeHighlight: 'AI Support Transformation',
     durationLabel: '00:14',
     durationSeconds: 14,
     quote:
-      'MindLyft AI helped us architect autonomous workflow orchestration that cut enterprise onboarding latency by sixty percent while preserving audit-grade reliability.',
+      "MindLyft AI didn't just implement a solution—they transformed our entire customer support operation. The AI chatbot handles complex queries with remarkable accuracy, and our team can now focus on high-value interactions.",
     avatar: {
       voiceGender: 'male',
-      voicePitch: 0.92,
+      voicePitch: 0.94,
       voiceRate: 0.97,
       skinBase: '#C88D68',
       skinHighlight: '#DFA580',
@@ -75,102 +75,44 @@ const CLIENT_REVIEWS: ClientReviewItem[] = [
   },
   {
     id: 'devionx-tech',
-    name: 'Ananya Deshmukh',
-    role: 'VP of Engineering',
+    name: 'Ajay Bade',
+    role: 'Founder',
     company: 'DevionX Technologies',
-    initials: 'AD',
-    outcomeHighlight: 'Multi-Tenant Vision Cloud',
+    initials: 'AB',
+    outcomeHighlight: 'SLMs & Workflow Efficiency',
     durationLabel: '00:13',
     durationSeconds: 13,
     quote:
-      'Partnering with the MindLyft engineering team elevated our computer vision pipeline from an early prototype into a resilient multi-tenant cloud platform.',
+      'MindLyft AI expertise in Small Language Models and automation helped us deliver next-generation AI solutions with significantly higher efficiency and lower operational costs. Their strategic approach transformed our workflow capabilities.',
     avatar: {
-      voiceGender: 'female',
-      voicePitch: 1.07,
-      voiceRate: 0.99,
-      skinBase: '#D59C76',
-      skinHighlight: '#EAB591',
-      skinShadow: '#A66E4D',
-      hairColor: '#1C1624',
-      hairStyle: 'parted-waves',
-      facialHair: false,
+      voiceGender: 'male',
+      voicePitch: 0.91,
+      voiceRate: 0.98,
+      skinBase: '#C58A65',
+      skinHighlight: '#DDA37D',
+      skinShadow: '#955E3E',
+      hairColor: '#1C1D2A',
+      hairStyle: 'short-textured',
+      facialHair: true,
       glasses: true,
       suitColor: '#231D46',
       suitLapel: '#342A68',
       shirtColor: '#F5F3FF',
-      lipColor: '#9C4D58',
+      lipColor: '#8D4F45',
       studioAccent: '#7C5CFF',
     },
   },
   {
-    id: 'vramp-automation',
-    name: 'Vikramaditya Rao',
-    role: 'Head of Mechatronics',
-    company: 'V-Ramp Automation',
-    initials: 'VR',
-    outcomeHighlight: 'Real-Time Factory Edge AI',
-    durationLabel: '00:14',
-    durationSeconds: 14,
-    quote:
-      'Their sensor fusion and edge inference architecture transformed our inspection robotics line, giving our factory floor real-time predictive intelligence.',
-    avatar: {
-      voiceGender: 'male',
-      voicePitch: 0.88,
-      voiceRate: 0.95,
-      skinBase: '#B57B56',
-      skinHighlight: '#CE936E',
-      skinShadow: '#855234',
-      hairColor: '#252938',
-      hairStyle: 'swept-silver',
-      facialHair: true,
-      glasses: true,
-      suitColor: '#16283D',
-      suitLapel: '#223B59',
-      shirtColor: '#E8F2FF',
-      lipColor: '#82493F',
-      studioAccent: '#38BDF8',
-    },
-  },
-  {
-    id: 'stelloworks',
-    name: 'Meera Nair',
-    role: 'Managing Director',
-    company: 'Stelloworks',
-    initials: 'MN',
-    outcomeHighlight: 'Domain Knowledge Copilot',
-    durationLabel: '00:13',
-    durationSeconds: 13,
-    quote:
-      'MindLyft AI bridged strategy and execution effortlessly, delivering a domain-tuned knowledge assistant that our distributed teams rely on every single hour.',
-    avatar: {
-      voiceGender: 'female',
-      voicePitch: 1.04,
-      voiceRate: 0.98,
-      skinBase: '#DFAA84',
-      skinHighlight: '#F1C19F',
-      skinShadow: '#B27C59',
-      hairColor: '#201926',
-      hairStyle: 'sleek-bob',
-      facialHair: false,
-      glasses: false,
-      suitColor: '#281F4A',
-      suitLapel: '#3D2E73',
-      shirtColor: '#FFFFFF',
-      lipColor: '#A4535E',
-      studioAccent: '#818CF8',
-    },
-  },
-  {
     id: 'derma-space',
-    name: 'Dr. Kavya Sharma',
-    role: 'Clinical Director',
-    company: 'Derma Space Clinic',
-    initials: 'KS',
-    outcomeHighlight: 'Automated Clinical Intake',
+    name: 'Dr. Poonam Patil',
+    role: 'Founder',
+    company: 'Dermaspace Clinic',
+    initials: 'DPP',
+    outcomeHighlight: 'No-Shows Dropped 25% → 5%',
     durationLabel: '00:12',
     durationSeconds: 12,
     quote:
-      'With MindLyft AI powering our intelligent intake and scheduling workflow, patient coordination became faster, clearer, and remarkably personal.',
+      'The voice agent system has revolutionized our patient scheduling. No-shows dropped from 25% to 5%, and our staff can finally focus on what matters—patient care.',
     avatar: {
       voiceGender: 'female',
       voicePitch: 1.09,
@@ -187,6 +129,64 @@ const CLIENT_REVIEWS: ClientReviewItem[] = [
       shirtColor: '#2C2358',
       lipColor: '#A14E5C',
       studioAccent: '#6EE7FF',
+    },
+  },
+  {
+    id: 'clevrr-ai',
+    name: 'Raghav Mishra',
+    role: 'Co-Founder',
+    company: 'Clevrr AI',
+    initials: 'RM',
+    outcomeHighlight: '24/7 AI Customer Support',
+    durationLabel: '00:16',
+    durationSeconds: 16,
+    quote:
+      "Partnering with MindLyft AI has been one of the best decisions for our business. They've helped us outsource various AI services, including a powerful AI chatbot that now handles customer queries efficiently and around the clock. Their solutions have significantly reduced our support team's workload while improving response times and overall customer satisfaction.",
+    avatar: {
+      voiceGender: 'male',
+      voicePitch: 0.95,
+      voiceRate: 0.99,
+      skinBase: '#D09671',
+      skinHighlight: '#E6AE89',
+      skinShadow: '#9F6947',
+      hairColor: '#1B1C28',
+      hairStyle: 'short-textured',
+      facialHair: false,
+      glasses: false,
+      suitColor: '#192242',
+      suitLapel: '#293563',
+      shirtColor: '#F3F6FF',
+      lipColor: '#915248',
+      studioAccent: '#818CF8',
+    },
+  },
+  {
+    id: 'vramp-automation',
+    name: 'Vikramaditya Rao',
+    role: 'Operations & Support Lead',
+    company: 'V-Ramp Automation',
+    initials: 'VR',
+    outcomeHighlight: '4h → 30s Support Scale',
+    durationLabel: '00:14',
+    durationSeconds: 14,
+    quote:
+      'Deploying a unified AI chatbot and voice agent connected to our product knowledge base let us handle six times more customer interactions instantly while freeing our team for high-value growth.',
+    avatar: {
+      voiceGender: 'male',
+      voicePitch: 0.88,
+      voiceRate: 0.95,
+      skinBase: '#B57B56',
+      skinHighlight: '#CE936E',
+      skinShadow: '#855234',
+      hairColor: '#252938',
+      hairStyle: 'swept-silver',
+      facialHair: true,
+      glasses: true,
+      suitColor: '#16283D',
+      suitLapel: '#223B59',
+      shirtColor: '#E8F2FF',
+      lipColor: '#82493F',
+      studioAccent: '#38BDF8',
     },
   },
 ];
@@ -1065,32 +1065,15 @@ export function ClientTestimonialsCarousel() {
       }}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col items-center text-center mb-12">
           <SectionHeading
             kicker="Client Testimonials"
             title="Real Experiences."
             highlight="Real Impact."
             description="Hover over any partner review card to flip it open and watch an AI-generated talking executive video testimonial."
+            align="center"
+            className="max-w-2xl"
           />
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              aria-label="Scroll testimonials left"
-              onClick={() => handleStep(-1)}
-              className="w-11 h-11 rounded-xl bg-white border border-[#0B0F26]/15 flex items-center justify-center text-[#0B0F26] hover:border-[#5F37D7] hover:text-[#5F37D7] shadow-xs transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Scroll testimonials right"
-              onClick={() => handleStep(1)}
-              className="w-11 h-11 rounded-xl bg-white border border-[#0B0F26]/15 flex items-center justify-center text-[#0B0F26] hover:border-[#5F37D7] hover:text-[#5F37D7] shadow-xs transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
         </div>
 
         {/* Simultaneous 3-Card Scrolling Track */}
@@ -1133,7 +1116,7 @@ export function ClientTestimonialsCarousel() {
                   }}
                   onMouseEnter={() => handleCardHoverEnter(instanceKey, review)}
                   onMouseLeave={() => handleCardHoverLeave(instanceKey)}
-                  className="shrink-0 h-[385px] sm:h-[395px]"
+                  className="shrink-0 h-[415px] sm:h-[425px]"
                 >
                   <motion.div
                     role="button"
@@ -1191,7 +1174,7 @@ export function ClientTestimonialsCarousel() {
                           {review.outcomeHighlight}
                         </div>
 
-                        <p className="text-sm sm:text-[15px] text-[#222842] leading-relaxed font-medium line-clamp-4">
+                        <p className="text-[13.5px] sm:text-sm text-[#222842] leading-relaxed font-medium line-clamp-6">
                           &ldquo;{review.quote}&rdquo;
                         </p>
                       </div>
@@ -1388,6 +1371,26 @@ export function ClientTestimonialsCarousel() {
               );
             })}
           </div>
+        </div>
+
+        {/* Carousel Arrow Controls After Review Cards */}
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            aria-label="Scroll testimonials left"
+            onClick={() => handleStep(-1)}
+            className="w-11 h-11 rounded-xl bg-white border border-[#0B0F26]/15 flex items-center justify-center text-[#0B0F26] hover:border-[#5F37D7] hover:text-[#5F37D7] shadow-xs transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Scroll testimonials right"
+            onClick={() => handleStep(1)}
+            className="w-11 h-11 rounded-xl bg-white border border-[#0B0F26]/15 flex items-center justify-center text-[#0B0F26] hover:border-[#5F37D7] hover:text-[#5F37D7] shadow-xs transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
       </div>
     </section>

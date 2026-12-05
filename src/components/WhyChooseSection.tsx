@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Compass, Lightbulb, ShieldCheck, Users } from 'lucide-react';
 import { CascadeWaveItem } from './EurekaAnimations';
 import { SectionHeading, SpotlightCard } from './MotionPrimitives';
@@ -35,8 +35,6 @@ const CYCLE_DURATION_MS = 3200;
 
 export function WhyChooseSection() {
   const prefersReduced = useReducedMotion();
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const trackInView = useInView(trackRef, { once: true, amount: 0.01 });
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [paused, setPaused] = useState<boolean>(false);
@@ -99,51 +97,10 @@ export function WhyChooseSection() {
           />
 
           <div
-            ref={trackRef}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             className="relative"
           >
-            {/* Desktop Animated Horizontal Conduit Line Centered Across Pillars */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute top-1/2 -translate-y-1/2 left-12 right-12 h-6 pointer-events-none z-0"
-            >
-              <svg viewBox="0 0 1000 24" preserveAspectRatio="none" className="w-full h-full">
-                <defs>
-                  <linearGradient id="whyTraceGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#5F37D7" />
-                    <stop offset="50%" stopColor="#447FE7" />
-                    <stop offset="100%" stopColor="#5F37D7" />
-                  </linearGradient>
-                </defs>
-                <line
-                  x1="0"
-                  y1="12"
-                  x2="1000"
-                  y2="12"
-                  stroke="rgba(11,15,38,0.08)"
-                  strokeWidth="2"
-                />
-                <motion.line
-                  x1="0"
-                  y1="12"
-                  x2="1000"
-                  y2="12"
-                  stroke="url(#whyTraceGrad)"
-                  strokeWidth="2.2"
-                  initial={prefersReduced ? false : { pathLength: 0 }}
-                  animate={trackInView || prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
-                  transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-                />
-                {!prefersReduced && (
-                  <circle r="4" fill="#5F37D7">
-                    <animateMotion dur="3.8s" repeatCount="indefinite" path="M0,12 L1000,12" />
-                  </circle>
-                )}
-              </svg>
-            </div>
-
             <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {DIFFERENTIATORS.map((item, idx) => {
                 const Icon = item.icon;

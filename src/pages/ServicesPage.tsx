@@ -299,7 +299,7 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
                     )}
                   </div>
 
-                  <div className="relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center justify-start">
                     <button
                       type="button"
                       onClick={() => onOpenCollab(service.title)}
@@ -307,13 +307,6 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
                     >
                       <span>Start Project</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/departments/${service.departmentSlug}`)}
-                      className="text-xs font-semibold text-[#9EB0DB] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      Explore Lab →
                     </button>
                   </div>
                 </div>
@@ -414,12 +407,18 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
               {DELIVERY_STANDARDS.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-[#0E1222] p-7 sm:p-8"
+                  className="group relative rounded-2xl border border-white/10 bg-[#0E1222] hover:bg-gradient-to-br hover:from-[#151B3A] hover:to-[#0B1024] hover:border-[#63A2FF]/60 hover:-translate-y-1.5 hover:shadow-[0_22px_48px_-16px_rgba(68,127,231,0.42)] transition-all duration-300 p-7 sm:p-8 overflow-hidden"
                 >
-                  <h4 className="font-display font-bold text-lg text-white mb-2.5">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[#7DD3FC]/0 group-hover:via-[#7DD3FC]/80 to-transparent transition-all duration-300"
+                  />
+                  <h4 className="font-display font-bold text-lg text-white group-hover:text-[#98BAFF] transition-colors mb-2.5">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-[#A9B4D0] leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-[#A9B4D0] group-hover:text-[#DCE4FF] transition-colors leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -434,18 +433,24 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
               {PROVEN_VERTICALS.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-[#0E1222] p-6 sm:p-7"
+                  className="group relative rounded-2xl border border-white/10 bg-[#0E1222] hover:bg-gradient-to-br hover:from-[#151B3A] hover:to-[#0B1024] hover:border-[#8D6BFF]/60 hover:-translate-y-1.5 hover:shadow-[0_22px_48px_-16px_rgba(95,55,215,0.45)] transition-all duration-300 p-6 sm:p-7 overflow-hidden"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 inset-x-6 h-[1px] bg-gradient-to-r from-transparent via-[#A78BFA]/0 group-hover:via-[#A78BFA]/85 to-transparent transition-all duration-300"
+                  />
                   <div className="flex items-start gap-3 mb-3">
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 w-2.5 h-2.5 rounded-[2px] bg-[#8D6BFF] shrink-0"
+                      className="mt-1.5 w-2.5 h-2.5 rounded-[2px] bg-[#8D6BFF] group-hover:bg-[#6EE7FF] group-hover:shadow-[0_0_10px_rgba(110,231,255,0.8)] transition-all shrink-0"
                     />
-                    <h4 className="font-display font-bold text-lg text-white leading-snug">
+                    <h4 className="font-display font-bold text-lg text-white group-hover:text-[#C4B5FD] transition-colors leading-snug">
                       {item.title}
                     </h4>
                   </div>
-                  <p className="text-sm text-[#A9B4D0] leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-[#A9B4D0] group-hover:text-[#DCE4FF] transition-colors leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
