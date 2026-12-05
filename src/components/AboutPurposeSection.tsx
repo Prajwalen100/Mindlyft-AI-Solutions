@@ -1,0 +1,134 @@
+import { ArrowRight } from 'lucide-react';
+import { AboutAuroraCanvas } from './AboutAuroraCanvas';
+import { KineticHeadline, Reveal, SectionKicker } from './MotionPrimitives';
+
+interface AboutPurposeSectionProps {
+  onNavigate: (path: string) => void;
+  variant?: 'home' | 'portfolio';
+  id?: string;
+}
+
+export function AboutPurposeSection({
+  onNavigate,
+  variant = 'home',
+  id,
+}: AboutPurposeSectionProps) {
+  const isPortfolio = variant === 'portfolio';
+  const bottomBoundaryColor = isPortfolio ? '#06091E' : '#080B1A';
+
+  return (
+    <section
+      id={id}
+      className="relative py-14 sm:py-16 text-white overflow-hidden"
+      style={{
+        background: isPortfolio
+          ? 'linear-gradient(160deg, #070A24 0%, #151048 46%, #0C173E 82%, #06091E 100%)'
+          : 'linear-gradient(155deg, #130B3B 0%, #1F1458 50%, #0D1940 85%, #080B1A 100%)',
+      }}
+    >
+      {/* Interactive Hexagonal Lattice, Traveling Pulse & Orbital Halo Canvas */}
+      <AboutAuroraCanvas className="absolute inset-0 w-full h-full z-0" />
+
+      {/* Highlighted Radial Indigo / Cobalt Spotlight Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            'radial-gradient(66% 58% at 50% 44%, rgba(95, 55, 215, 0.34) 0%, rgba(68, 127, 231, 0.16) 46%, rgba(8, 11, 26, 0.45) 100%)',
+        }}
+      />
+
+      {/* Top Boundary Feathering */}
+      {isPortfolio && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 z-[2]"
+          style={{
+            background: 'linear-gradient(180deg, #040614 0%, rgba(4, 6, 20, 0) 100%)',
+          }}
+        />
+      )}
+
+      {/* Seamless Bottom Boundary Dissolve into Next Dark Section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 z-[2]"
+        style={{
+          background: `linear-gradient(180deg, rgba(8, 11, 26, 0) 0%, ${bottomBoundaryColor} 100%)`,
+        }}
+      />
+
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+        <Reveal>
+          <div className="relative rounded-3xl border border-[#63A2FF]/35 bg-gradient-to-br from-[#141046]/85 via-[#0E1338]/92 to-[#090D28]/95 backdrop-blur-xl px-6 py-8 sm:px-10 sm:py-10 text-center shadow-[0_24px_90px_-18px_rgba(95,55,215,0.55)] overflow-hidden">
+            {/* Top Luminous Light-Bar */}
+            <div
+              aria-hidden="true"
+              className="absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#6EE7FF]/85 to-transparent"
+            />
+
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <SectionKicker dark align="center" className="mb-4">
+                About MindLyft AI · Purpose &amp; Direction
+              </SectionKicker>
+
+              <KineticHeadline
+                as="h2"
+                text="Intelligence That Moves"
+                highlightText="Every Workflow Forward"
+                darkSurface
+                className="font-display font-extrabold text-2xl sm:text-4xl leading-[1.14] tracking-[-0.025em] text-white text-balance mb-4"
+              />
+
+              <p className="text-sm sm:text-base text-[#DCE4FF] leading-relaxed max-w-2xl mx-auto">
+                We unite enterprise AI platforms, autonomous workflow automation, and applied
+                robotics R&amp;D—transforming everyday operational friction into measurable velocity.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+                {isPortfolio ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/services')}
+                      className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-4px_rgba(95,55,215,0.85)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <span>Explore Capabilities</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/rd')}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:border-[#98BAFF] hover:bg-white/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      R&amp;D Labs
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/portfolio')}
+                      className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-4px_rgba(95,55,215,0.85)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <span>Discover Our Journey</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/services')}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-white/10 border border-white/25 hover:border-[#98BAFF] hover:bg-white/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Explore Capabilities
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clean wave hero | Product development and industry solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--mut:#b4b6d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#070716;color:#fff;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(70% 80% at 75% 55%,#141048 0%,#0a0924 50%,#070716 85%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:absolute;z-index:2;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-52%);max-width:min(640px,88vw)}
+h1{margin:0 0 24px;font-family:"Plus Jakarta Sans",Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,78px);line-height:1.04;letter-spacing:-.035em}
+h1 span{display:block;background:linear-gradient(90deg,#9a6bff 0%,#5b8cff 55%,#38c6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 34px;color:var(--mut);font-size:clamp(16px,1.45vw,19px);line-height:1.65;max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;padding:15px 28px;border-radius:999px;font:600 16px "Plus Jakarta Sans",Manrope,sans-serif;text-decoration:none;color:#fff;transition:box-shadow .3s,transform .3s,border-color .3s}
+.btn.p{background:linear-gradient(90deg,#6d3fe0,#3a8bf0);box-shadow:0 0 32px rgba(110,80,255,.4)}
+.btn.p:hover{box-shadow:0 0 48px rgba(80,150,255,.65);transform:translateY(-2px)}
+.btn.s{border:1px solid rgba(255,255,255,.22)}
+.btn.s:hover{border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+a:focus-visible{outline:2px solid #9bbcff;outline-offset:4px}
+@media(max-width:860px){.copy{top:clamp(48px,11vh,110px);transform:none}h1{font-size:clamp(32px,9vw,46px)}p{font-size:15px;margin-bottom:22px}.btn{padding:13px 22px;font-size:14px}}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="Introduction">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1>Intelligent products. <span>Built for your industry.</span></h1>
+    <p>We design and build AI products, deliver solutions shaped around your industry, and run the IT services behind them.</p>
+    <div class="row">
+      <a class="btn p" href="#">Start a project</a>
+      <a class="btn s" href="#">Book a consultation</a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const V3=THREE.Vector3,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);
+const PU=new THREE.Color(0x8b5cf6),BL=new THREE.Color(0x38b6ff);
+
+// a field of fine light lines that forms one flowing surface
+const NL=70,NP=260,W=30,D=15,g=new THREE.Group();S.add(g);g.rotation.y=-.32;
+const mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+const lines=[];
+for(let l=0;l<NL;l++){
+  const z=(l/(NL-1)-.5)*D,pos=new Float32Array(NP*3),col=new Float32Array(NP*3);
+  for(let p=0;p<NP;p++){pos[p*3]=(p/(NP-1)-.5)*W;pos[p*3+2]=z}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  g.add(new THREE.Line(geo,mat));lines.push({geo,pos,col,z,df:.3+.7*(l/(NL-1))});
+}
+
+// pointer ripple, projected onto the surface plane
+const ray=new THREE.Raycaster(),plane=new THREE.Plane(new V3(0,1,0),0),hit=new V3(),ndc=new THREE.Vector2(9,9),rp=new V3(99,0,99),tmp=new V3();
+addEventListener('pointermove',e=>{ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)});
+addEventListener('pointerleave',()=>ndc.set(9,9));
+
+let look=new V3(2,.4,0),lookT=new V3();
+function size(){const w=cv.clientWidth,h=cv.clientHeight,a=w/h;R.setSize(w,h,false);C.aspect=a;
+  if(a>1.1){C.position.set(0,5.4,14);lookT.set(2.5,.2,0)}else{C.position.set(0,6.5,19);lookT.set(0,3.6,0)}
+  look.copy(lookT);C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+const clock=new THREE.Clock();let T=0,intro=0;const c1=new THREE.Color();
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05);T+=dt*(still?.2:1);
+  intro=Math.min(1,intro+dt/2.6);const I=1-Math.pow(1-intro,3);
+  mat.opacity=I;
+  C.lookAt(lookT);C.updateMatrixWorld();
+  g.updateMatrixWorld();ray.setFromCamera(ndc,C);
+  if(ray.ray.intersectPlane(plane,hit)){tmp.copy(hit);g.worldToLocal(tmp);rp.lerp(tmp,.12)}else rp.lerp(tmp.set(99,0,99),.04);
+  const pulse=((T*.1)%1.5)-.25;
+  for(let l=0;l<NL;l++){
+    const L=lines[l],z=L.z;
+    for(let p=0;p<NP;p++){
+      const x=(p/(NP-1)-.5)*W,u=p/(NP-1);
+      const edge=sm(W/2,W/2-5,Math.abs(x));
+      let y=(Math.sin(x*.42+T*.55+z*.28)*.95+Math.sin(x*.85-T*.4+z*.62)*.42+Math.sin(z*.5+T*.33)*.55)*edge;
+      const dx=x-rp.x,dz=z-rp.z,d=Math.sqrt(dx*dx+dz*dz);
+      y+=Math.exp(-d*d*.07)*Math.sin(d*2.1-T*4)*.55;
+      y*=.25+.75*I;
+      const j=p*3;L.pos[j+1]=y;
+      // colour: purple to blue across, dim on the text side, brighter on crests and along a slow light sweep
+      c1.copy(PU).lerp(BL,u);
+      const b=(.12+.88*sm(.18,.78,u))*L.df*(.55+cl(y*.3,-.2,.6))+Math.exp(-(u-pulse)*(u-pulse)*55)*.55*L.df;
+      L.col[j]=c1.r*b;L.col[j+1]=c1.g*b;L.col[j+2]=c1.b*b;
+    }
+    L.geo.attributes.position.needsUpdate=true;L.geo.attributes.color.needsUpdate=true;
+  }
+  R.render(S,C);requestAnimationFrame(frame);
+}
+frame();
+})();
+</script>
+</body>
+</html>

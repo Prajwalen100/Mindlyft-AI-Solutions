@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MindLyft AI | AI &amp; IT Solutions</title>
+<meta name="description" content="MindLyft AI delivers AI and IT solutions: products, software, robotics and drones.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--surface:#fff;--ink:#0d1b2e;--muted:#56657a;--line:#dde3ec;--accent:#2f5bea;--accent2:#14b8a6;--hero:#ffffff;--herotxt:var(--ink);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1222;--surface:#111c33;--ink:#eaf0ff;--muted:#9aabc4;--line:#22304d;--accent:#6c8cff;--hero:#0a1222}}
+:root[data-theme="dark"]{--bg:#0a1222;--surface:#111c33;--ink:#eaf0ff;--muted:#9aabc4;--line:#22304d;--accent:#6c8cff;--hero:#0a1222}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-right:8px}
+.links{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:14.5px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+@media(max-width:820px){.links{display:none}}
+.hero{position:relative;background:radial-gradient(900px 420px at 85% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),var(--hero);color:var(--herotxt);overflow:hidden;min-height:540px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#net{display:none}
+.hero .wrap{position:relative;padding-top:80px;padding-bottom:80px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.035em;margin:0 0 22px;max-width:760px;font-weight:800}
+.hero p{max-width:540px;font-size:18px;color:var(--muted);margin:0 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+
+section{padding:96px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.lead{color:var(--muted);max-width:600px;margin:0 0 48px}
+.partners{padding:44px 0;border-bottom:1px solid var(--line);background:var(--surface)}
+.partners .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between}
+.partners small{color:var(--muted);font-weight:600;max-width:180px}
+.pl{display:flex;gap:44px;flex-wrap:wrap;font-weight:700;font-size:18px;color:var(--muted);opacity:.85}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:16px;background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2)}
+.tag.soon{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:stretch;margin-bottom:20px}
+.feature .big{background:var(--bg);color:var(--ink);padding:40px}
+
+.sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sub span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px}
+@media(max-width:820px){.feature{grid-template-columns:1fr}}
+.rd .card{display:flex;gap:16px}
+.rd b{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:14px}
+.lab{width:100%;height:auto;display:block;font-family:inherit}
+.fl{animation:fl 3.5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-10px)}}
+.pn{animation:pn 1.8s ease-in-out infinite alternate}@keyframes pn{from{opacity:.3}}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:32px}}
+.ph{aspect-ratio:4/3;border-radius:20px;border:1px dashed var(--line);background:repeating-linear-gradient(135deg,var(--surface),var(--surface) 12px,var(--bg) 12px,var(--bg) 24px);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:16px}
+.stats{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--muted)}
+.stats strong{display:block;font-size:30px;color:var(--ink);letter-spacing:-.03em}
+.future{background:var(--bg);color:var(--ink)}
+.future h2{max-width:640px}
+
+
+
+.q{font-size:16.5px;color:var(--ink);margin:0 0 20px!important}
+.who{font-size:14px;color:var(--muted)}
+.who strong{color:var(--ink);display:block}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin:12px 0 0}
+.contact{text-align:center}
+.contact .lead{margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:44px 0 36px;background:var(--surface)}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+.foot div{display:flex;flex-direction:column;gap:8px}
+.foot b{color:var(--ink)}
+.foot a:hover{color:var(--ink)}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left}
+header{transition:box-shadow .3s}header.s{box-shadow:0 8px 24px -16px rgba(13,27,46,.45)}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}.links a:hover::after{transform:scaleX(1)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{box-shadow:0 10px 24px -10px var(--accent)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);animation:drift 14s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:var(--accent);right:-80px;top:-70px;opacity:.2}
+.o2{width:300px;height:300px;background:var(--accent2);right:260px;bottom:-130px;opacity:.18;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-50px,40px) scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero h1{animation:up .8s .1s both}.hero p{animation:up .8s .3s both}.hero .cta{animation:up .8s .5s both}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.card.rv{transition:opacity .7s ease,transform .7s ease,translate .25s ease,border-color .25s,box-shadow .25s}
+.card:hover{translate:0 -5px;border-color:var(--accent);box-shadow:0 18px 34px -22px var(--accent)}
+.tag:not(.soon)::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent2);margin-right:8px;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent2) 60%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.faq details{transition:border-color .25s}.faq details[open]{border-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+section{padding:104px 0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.btn{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));padding:13px 26px}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.card{border-radius:20px;box-shadow:0 1px 2px rgba(13,27,46,.04),0 14px 32px -22px rgba(13,27,46,.25)}
+.hero{min-height:auto}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:80px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:13.5px;font-weight:600;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:pulse 1.8s infinite}
+h1{font-size:clamp(38px,5.2vw,62px);background:linear-gradient(120deg,var(--ink) 45%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.trust{display:flex;gap:36px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.trust strong{display:block;font-size:26px;letter-spacing:-.03em}.trust div{font-size:13.5px;color:var(--muted)}
+.hv{position:relative;height:420px}
+.core{position:absolute;inset:30px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent));filter:blur(46px);opacity:.28;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fc{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 28px 50px -26px rgba(20,40,120,.45);animation:fl 4s ease-in-out infinite alternate}
+.fc small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}.fc b{font-size:24px;letter-spacing:-.02em}
+.f1{top:10px;left:0;width:240px}.f1 svg{width:100%;height:42px;margin:8px 0 4px;display:block}.f1 svg path{stroke:var(--accent)}
+.f2{top:160px;right:0;display:flex;gap:14px;align-items:center;animation-delay:-1.5s}
+.f2 .dot{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.f3{bottom:10px;left:50px;animation-delay:-3s}
+.chips{display:flex;gap:6px;margin-top:8px}.chips span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.hv{height:320px}.f1{width:200px}.f3{left:10px}}
+.feature .big{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 11%,var(--surface)),var(--surface))}
+.feature .big h3{font-size:30px;letter-spacing:-.02em}
+.stats strong{background:linear-gradient(120deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab{border-radius:24px;box-shadow:0 40px 80px -40px rgba(30,60,160,.6)}
+.cbox{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1730,#1d2f7a);color:#fff;border-radius:28px;padding:76px 24px}
+.cbox::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--accent2);filter:blur(90px);opacity:.25;right:-100px;top:-160px}
+.cbox>*{position:relative;z-index:1}.cbox .lead{color:#b6c4e2}.cbox .btn{background:#fff;color:#0b1730}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><div class="wrap"><nav>
+<a class="logo" href="#home"><i></i>MindLyft AI</a>
+<div class="links"><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#products">Products</a><a href="#rd">R&amp;D</a><a href="#team">Team</a><a href="#faq">FAQ</a></div>
+<a class="btn" href="#contact">Contact us</a>
+</nav></div></header>
+
+<main>
+<div class="hero" id="home">
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap hgrid">
+<div>
+<span class="pill"><i></i>Emellos is live now</span>
+<h1>AI &amp; IT solutions built for how your business works next.</h1>
+<p>MindLyft AI designs AI products, software and connected systems that help teams run smarter, from first prototype to daily use.</p>
+<div class="cta"><a class="btn" href="#products">Explore our products</a><a class="btn ghost" href="#rd">See our R&amp;D</a></div>
+<div class="trust"><div><strong>7</strong>R&amp;D labs</div><div><strong>5</strong>products</div><div><strong>24/7</strong>live monitoring</div></div>
+</div>
+<div class="hv" aria-hidden="true">
+<div class="core"></div>
+<div class="fc f1"><small>Sales tracker</small><svg viewBox="0 0 120 40"><path d="M2 34L22 24L42 28L64 12L84 18L118 4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>+28%</b></div>
+<div class="fc f2"><div class="dot"></div><div><small>Model accuracy</small><b>98.4%</b></div></div>
+<div class="fc f3"><small>Active labs</small><div class="chips"><span>AI</span><span>Robotics</span><span>Drones</span></div></div>
+</div>
+</div></div>
+
+<div class="partners"><div class="wrap">
+<small>Collaboration and partners</small>
+<div class="pl"><span>Partner One</span><span>Partner Two</span><span>Partner Three</span><span>Partner Four</span></div>
+</div></div>
+
+<section id="portfolio"><div class="wrap about">
+<div>
+<h2>A product company with a lab at its core.</h2>
+<p class="lead" style="margin-bottom:0">MindLyft AI builds its own software products while its labs explore AI, robotics and drones. Ideas move from research to prototype to shipped product inside one team.</p>
+<div class="stats"><div><strong>7</strong>R&amp;D disciplines</div><div><strong>5</strong>products in the pipeline</div><div><strong>1</strong>product live today</div></div>
+</div>
+<svg class="lab" viewBox="0 0 560 460" role="img" aria-label="MindLyft AI illustration: a glowing neural core with live dashboards for monitoring, sales tracking and model accuracy">
+<defs>
+<linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1730"/><stop offset="1" stop-color="#1d2f7a"/></linearGradient>
+<radialGradient id="lgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6c8cff" stop-opacity=".55"/><stop offset="1" stop-color="#6c8cff" stop-opacity="0"/></radialGradient>
+<radialGradient id="lor" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8aa6ff"/><stop offset="1" stop-color="#2f4bd0"/></radialGradient>
+<linearGradient id="lgl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c8cff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+</defs>
+<rect width="560" height="460" rx="24" fill="url(#lbg)"/>
+<g stroke="#8aa6ff" stroke-opacity=".16" fill="none"><path d="M280 300L-70 460M280 300L-10 460M280 300L70 460M280 300L170 460M280 300L280 460M280 300L390 460M280 300L490 460M280 300L570 460M280 300L630 460M280 300L690 460"/><path d="M0 320H560M0 345H560M0 378H560M0 418H560"/></g>
+<circle cx="280" cy="190" r="170" fill="url(#lgl)"/>
+<g transform="rotate(-18 280 190)"><ellipse cx="280" cy="190" rx="135" ry="46" fill="none" stroke="#6c8cff" stroke-opacity=".5"/><circle r="6" fill="#2dd4bf"><animateMotion dur="8s" repeatCount="indefinite" path="M145,190 a135,46 0 1,0 270,0 a135,46 0 1,0 -270,0"/></circle></g>
+<g transform="rotate(24 280 190)"><ellipse cx="280" cy="190" rx="118" ry="38" fill="none" stroke="#2dd4bf" stroke-opacity=".35"/><circle r="5" fill="#fff"><animateMotion dur="11s" repeatCount="indefinite" path="M162,190 a118,38 0 1,1 236,0 a118,38 0 1,1 -236,0"/></circle></g>
+<circle cx="280" cy="190" r="72" fill="url(#lor)"/>
+<g stroke="#fff" stroke-opacity=".55" fill="none"><path d="M280 190L280 136M280 190L322 152M280 190L338 190M280 190L322 228M280 190L280 244M280 190L238 228M280 190L222 190M280 190L238 152"/><path d="M280 136L322 152L338 190L322 228L280 244L238 228L222 190L238 152Z"/></g>
+<g fill="#fff"><circle cx="280" cy="190" r="6"/><circle cx="280" cy="136" r="4"/><circle cx="322" cy="152" r="4"/><circle cx="338" cy="190" r="4"/><circle cx="322" cy="228" r="4"/><circle cx="280" cy="244" r="4"/><circle cx="238" cy="228" r="4"/><circle cx="222" cy="190" r="4"/><circle cx="238" cy="152" r="4"/></g>
+<text x="32" y="46" font-size="15" font-weight="800" fill="#fff">MindLyft AI</text>
+<text x="528" y="46" font-size="12" font-weight="600" fill="#b6c4e2" text-anchor="end">AI &amp; IT Solutions</text>
+<g class="fl"><rect x="28" y="88" width="142" height="122" rx="14" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/><text x="44" y="112" font-size="11" font-weight="600" fill="#fff" fill-opacity=".85">Dept. monitor</text><g fill="url(#lgl2)"><rect x="46" y="160" width="14" height="30" rx="3"/><rect x="68" y="140" width="14" height="50" rx="3"/><rect x="90" y="150" width="14" height="40" rx="3"/><rect x="112" y="128" width="14" height="62" rx="3"/><rect x="134" y="144" width="14" height="46" rx="3"/></g></g>
+<g class="fl" style="animation-delay:-1.6s"><rect x="390" y="66" width="142" height="116" rx="14" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/><text x="406" y="90" font-size="11" font-weight="600" fill="#fff" fill-opacity=".85">Model accuracy</text><circle cx="436" cy="136" r="26" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="7"/><circle cx="436" cy="136" r="26" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round" stroke-dasharray="160 163" transform="rotate(-90 436 136)"/><text x="492" y="141" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">98.4%</text></g>
+<g class="fl" style="animation-delay:-.8s"><rect x="40" y="244" width="150" height="76" rx="14" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/><text x="56" y="266" font-size="11" font-weight="600" fill="#fff" fill-opacity=".85">Sales tracker</text><path d="M56 304L84 290L108 298L136 276L160 282L176 270" fill="none" stroke="url(#lgl2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="fl" style="animation-delay:-2.4s"><rect x="372" y="226" width="150" height="76" rx="14" fill="#0b1730" fill-opacity=".7" stroke="#fff" stroke-opacity=".2"/><circle cx="388" cy="242" r="3" fill="#2dd4bf"/><text x="388" y="268" font-size="10.5" font-family="monospace" fill="#2dd4bf">&gt; train model --live</text><text x="388" y="286" font-size="10.5" font-family="monospace" fill="#b6c4e2">deployed in 42s</text></g>
+<g font-size="12" font-weight="600" fill="#fff" text-anchor="middle"><g fill-opacity=".1"><rect x="44" y="398" width="108" height="32" rx="16" fill="#fff"/><rect x="164" y="398" width="108" height="32" rx="16" fill="#fff"/><rect x="288" y="398" width="108" height="32" rx="16" fill="#fff"/><rect x="408" y="398" width="108" height="32" rx="16" fill="#fff"/></g><text x="98" y="418">AI Labs</text><text x="218" y="418">Robotics</text><text x="342" y="418">Drones</text><text x="462" y="418">Software</text></g>
+</svg>
+</div></section>
+
+<section id="products" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Products</h2>
+<p class="lead">Our first product is live. More business platforms are on the way.</p>
+<div class="feature">
+<div class="card big"><span class="tag">Live now</span><h3 style="font-size:26px">Emellos</h3><p>Our current product, built to give teams a clear view of how the business is running.</p>
+<div class="sub"><span>Company department monitor</span><span>Sales tracker</span><span>Placement assistance</span></div></div>
+<div class="card"><span class="tag soon">Coming next</span><h3>Business platforms</h3><p>A suite of connected tools for managing people, customers, operations and careers, all designed to work together.</p></div>
+</div>
+<div class="grid g3">
+<div class="card"><span class="tag soon">In development</span><h3>HRMS</h3><p>Hiring, attendance, payroll and people records in one place.</p></div>
+<div class="card"><span class="tag soon">In development</span><h3>CRM</h3><p>Track leads, customers and conversations from first contact to renewal.</p></div>
+<div class="card"><span class="tag soon">In development</span><h3>ERP</h3><p>Connect finance, inventory and operations for a single source of truth.</p></div>
+<div class="card"><span class="tag soon">In development</span><h3>Placement assessment</h3><p>Skill tests and readiness scoring for students and candidates, paired with placement assistance.</p></div>
+</div></div></section>
+
+<section id="rd"><div class="wrap">
+<h2>Research and development</h2>
+<p class="lead">Seven focus areas where we build, test and ship.</p>
+<div class="grid g3 rd">
+<div class="card"><b>1</b><div><h3>AI labs</h3><p>Machine learning and applied AI for real business problems.</p></div></div>
+<div class="card"><b>2</b><div><h3>Robotics</h3><p>Automation hardware and software that works in the field.</p></div></div>
+<div class="card"><b>3</b><div><h3>Drones</h3><p>Aerial systems for inspection, mapping and monitoring.</p></div></div>
+<div class="card"><b>4</b><div><h3>App development</h3><p>Fast, polished mobile apps for iOS and Android.</p></div></div>
+<div class="card"><b>5</b><div><h3>Web development</h3><p>Websites and web platforms that scale with you.</p></div></div>
+<div class="card"><b>6</b><div><h3>Software development</h3><p>Custom software built around your workflow.</p></div></div>
+<div class="card"><b>7</b><div><h3>Prototyping</h3><p>Turn an idea into something testable in weeks.</p></div></div>
+</div></div></section>
+
+<section class="future"><div class="wrap">
+<h2>This is how MindLyft AI sees the future.</h2>
+<p class="lead">Early concepts from our labs. Each one starts as a sketch and a question.</p>
+<div class="grid g3">
+<div class="card"><h3>Autonomous workplaces</h3><p>Robots and software that handle routine tasks so people focus on decisions.</p></div>
+<div class="card"><h3>Self-monitoring operations</h3><p>Dashboards that spot problems and suggest the fix before you ask.</p></div>
+<div class="card"><h3>Connected aerial systems</h3><p>Drones feeding live data straight into business tools.</p></div>
+</div></div></section>
+
+<section id="team"><div class="wrap">
+<h2>Client reviews</h2>
+<p class="lead">What teams say after working with us.</p>
+<div class="grid g3">
+<div class="card"><p class="q">“Add your first client review here.”</p><div class="who"><strong>Client name</strong>Role, Company</div></div>
+<div class="card"><p class="q">“Add your second client review here.”</p><div class="who"><strong>Client name</strong>Role, Company</div></div>
+<div class="card"><p class="q">“Add your third client review here.”</p><div class="who"><strong>Client name</strong>Role, Company</div></div>
+</div></div></section>
+
+<section id="faq" class="faq" style="padding-top:0"><div class="wrap" style="max-width:780px">
+<h2>FAQ</h2>
+<details><summary>What does MindLyft AI do?</summary><p>We build AI-powered software products and run R&amp;D labs in AI, robotics, drones and software development.</p></details>
+<details><summary>Do you build custom projects for clients?</summary><p>Yes. Our web, app and software teams take on custom work, and our prototyping team can validate an idea quickly.</p></details>
+<details><summary>What is Emellos?</summary><p>Emellos is our current product, with tools like a company department monitor and a sales tracker.</p></details>
+<details><summary>Which products are coming next?</summary><p>HRMS, CRM, ERP and placement assessment with placement assistance.</p></details>
+</div></section>
+
+<section id="contact" class="contact" style="padding-top:40px"><div class="wrap"><div class="cbox">
+<h2>Let’s build something intelligent.</h2>
+<p class="lead">Tell us what you want to build or improve. We’ll reply within two working days.</p>
+<a class="btn" href="mailto:hello@mindlyft.ai">hello@mindlyft.ai</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><b>Follow us</b><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">X</a></div>
+<div><b>MindLyft AI</b><span>AI &amp; IT solutions. Pune, India.</span><span>© 2026 MindLyft AI</span></div>
+<div><b>Company</b><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a><a href="#">Careers</a></div>
+</div></footer>
+
+<script>
+(function(){
+if(!document.getElementById('net'))return;
+var c=document.getElementById('net'),x=c.getContext('2d'),P=[],W,H,N=60;
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+size();addEventListener('resize',size);
+for(var i=0;i<N;i++)P.push({x:Math.random()*2000,y:Math.random()*700,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){
+x.clearRect(0,0,W,H);
+for(var i=0;i<N;i++){var p=P[i];
+if(!still){p.x+=p.vx;p.y+=p.vy;}
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+for(var j=i+1;j<N;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+if(d<140){x.strokeStyle='rgba(108,140,255,'+(1-d/140)*.35+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+x.fillStyle='rgba(20,184,166,.85)';x.beginPath();x.arc(p.x,p.y,2,0,6.3);x.fill();}
+if(!still)requestAnimationFrame(draw);}
+draw();
+})();
+</script>
+<script>
+(function(){
+var h=document.querySelector('header'),b=document.getElementById('bar');
+function s(){var y=scrollY,m=document.documentElement.scrollHeight-innerHeight;h.classList.toggle('s',y>10);b.style.transform='scaleX('+(m>0?y/m:0)+')';}
+addEventListener('scroll',s,{passive:true});s();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+var els=document.querySelectorAll('section h2,.lead,.card,.stats,.ph,details,.pl span');
+els.forEach(function(e){e.classList.add('rv')});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target,i=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(i,5)*90+'ms';e.classList.add('in');setTimeout(function(){e.style.transitionDelay=''},1400);io.unobserve(e);});},{threshold:.15});
+els.forEach(function(e){io.observe(e)});
+document.querySelectorAll('.stats strong').forEach(function(el){var n=+el.textContent,t0=null,o=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;o.disconnect();el.textContent='0';(function f(t){t0=t0||t;var p=Math.min((t-t0)/1300,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);})(performance.now());});o.observe(el);});
+})();
+</script>
+</body>
+</html>

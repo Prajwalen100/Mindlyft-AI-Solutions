@@ -1,0 +1,6 @@
+{
+  "name": "MindLyft AI",
+  "description": "MindLyft AI — Intelligence That Inspires. Innovation That Transforms. Artificial Intelligence, Robotics, Drones, R&D, and Enterprise Software Solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

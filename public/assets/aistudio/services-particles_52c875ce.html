@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our services | Particle Morph Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fg:#f2f6fb;--mut:#aab4c2;--g:#b06bff;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;height:100%;background:#050309;color:var(--fg);font-family:Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+.hero{position:relative;height:100%;min-height:620px;overflow:hidden;background:#050309;touch-action:pan-y;text-align:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* soft colour bloom behind the particles + faint perspective grid floor */
+.bloom{position:absolute;left:50%;top:44%;width:min(80vmin,760px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--g) 30%,transparent) 0%,transparent 62%);filter:blur(30px);transition:background .8s}
+.bloom.kick{animation:kick .5s ease-out}
+@keyframes kick{0%{scale:.7;opacity:1}100%{scale:1.5;opacity:.0}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(color-mix(in srgb,var(--g) 35%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--g) 35%,transparent) 1px,transparent 1px);
+  background-size:64px 64px;transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(0deg,#000 5%,transparent 80%);mask-image:linear-gradient(0deg,#000 5%,transparent 80%)}
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 60% at 50% 45%,transparent 50%,rgba(0,0,0,.75) 100%)}
+
+/* ---------- top ---------- */
+.top{position:absolute;z-index:3;top:clamp(24px,5vh,56px);left:0;right:0;padding:0 20px;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--g);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:color .6s}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.top h2{margin:12px 0 0;font-weight:300;font-size:clamp(26px,3.3vw,48px);letter-spacing:-.03em;line-height:1.1}
+.top h2 .l{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+.top h2 .l>span{display:inline-block;transform:translateY(110%);animation:up 1s both cubic-bezier(.2,.8,.2,1)}
+.top h2 b{font-weight:600;background:linear-gradient(90deg,var(--g),#fff 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{transform:none}}
+
+/* ---------- bottom info ---------- */
+.copy{position:absolute;z-index:3;left:50%;translate:-50% 0;bottom:clamp(36px,7vh,70px);width:min(640px,calc(100% - 40px))}
+h1{margin:0;font-weight:300;font-size:clamp(24px,2.7vw,40px);letter-spacing:-.03em;line-height:1.1;transition:opacity .18s,filter .18s,transform .18s}
+.sub{margin:12px auto 0;color:var(--mut);font-size:clamp(13px,1.05vw,15px);line-height:1.6;max-width:50ch;transition:opacity .18s,filter .18s,transform .18s}
+.out{opacity:0;filter:blur(7px);transform:translateY(8px)}
+.row{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
+.go{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--g);color:#07040f;font-weight:600;font-size:14px;text-decoration:none;transition:background .8s,box-shadow .3s,transform .3s;box-shadow:0 0 30px color-mix(in srgb,var(--g) 45%,transparent)}
+.go:hover{box-shadow:0 0 48px color-mix(in srgb,var(--g) 80%,transparent);transform:translateY(-1px)}
+
+
+@media (min-aspect-ratio:11/10){
+  .copy{left:auto;right:clamp(24px,7vw,110px);bottom:auto;top:50%;translate:0 -50%;width:min(440px,38vw);text-align:left}
+  .row{justify-content:flex-start}
+  .sub{margin-left:0}
+  .bloom{left:29%;top:50%}
+}
+a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.top h2 .l>span{animation:none;transform:none}.bloom.kick{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero" aria-label="Our services">
+  <div class="bloom" id="bloom"></div>
+  <div class="floor"></div>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="veil"></div>
+
+
+  <div class="copy" aria-live="polite">
+    <h1 id="h"></h1>
+    <p class="sub" id="s"></p>
+    <div class="row">
+      <a class="go" id="go" href="#contact">Explore this service</a>
+    </div>
+  </div>
+
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const TAU = Math.PI*2, AUTO = 2200, COUNT = 7000;
+
+/* ================= your 12 services =================
+   d = icon outline (SVG path, 24x24 grid) — the particles form this shape
+   c = accent colour,  href = where the button goes */
+const P = [
+ {k:'AI Strategy & Consulting',       s:'AI readiness audits, use-case discovery, ROI roadmaps and AI governance.',                       c:0xb06bff, href:'#strategy',
+  d:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M15.5 8.5l-2 5-5 2 2-5z'},
+ {k:'Agentic AI & AI Agents',         s:'Autonomous and multi-agent systems that plan, use tools and act, with human approvals.',         c:0x5b8cff, href:'#agents',
+  d:'M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M12 8V4 M12 2.5a1.2 1.2 0 1 0 0 .01 M8.5 13.5v1.5 M15.5 13.5v1.5 M9.5 18h5 M2 12v4 M22 12v4'},
+ {k:'AI Automation & RPA',            s:'Workflow automation and robotic process automation that remove repetitive manual work.',         c:0x2de3b0, href:'#automation',
+  d:'M4 3h5v5H4z M15 16h5v5h-5z M6.5 8v4a3 3 0 0 0 3 3H15 M17.5 3v5 M15 5.5h5'},
+ {k:'AI Chatbots & Conversational AI',s:'Website, WhatsApp and voice agents for sales, support and appointment booking.',                 c:0xff5c9a, href:'#chatbots',
+  d:'M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M7.5 9h9 M7.5 12.5h5'},
+ {k:'Custom AI Development',          s:'Bespoke machine-learning, NLP and computer-vision models built on your data.',                   c:0x8d7bff, href:'#custom',
+  d:'M8 6l-6 6 6 6 M16 6l6 6-6 6 M13.5 4l-3 16'},
+ {k:'SLM / LLM Solutions',            s:'Model selection, fine-tuning and private deployment of small and large language models.',        c:0xd36bff, href:'#llm',
+  d:'M10 3l2 5.5L17.5 10.5 12 12.5 10 18l-2-5.5L2.5 10.5 8 8.5z M18.5 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z M18 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z'},
+ {k:'RAG & Enterprise Knowledge AI',  s:'Secure assistants that answer from your documents and systems, with citations.',                 c:0x38d9ff, href:'#rag',
+  d:'M12 2.5c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'},
+ {k:'AI-Powered Analytics',           s:'Dashboards, forecasting and natural-language insights from your business data.',                 c:0xffb23c, href:'#analytics',
+  d:'M3 3v18h18 M6.5 11h3.5v7H6.5z M12.2 7h3.5v11h-3.5z M17.8 4h3v14h-3z'},
+ {k:'AI Integration & Software Engineering', s:'Production-grade APIs, cloud deployment and integration with your CRM, ERP and systems.', c:0x6f8cff, href:'#integration',
+  d:'M12 2a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M5 15a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M19 15a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M12 8v4 M12 12l-5.5 3.5 M12 12l5.5 3.5'},
+ {k:'AI Outsourcing & Dedicated Teams', s:'Dedicated AI/ML engineers and delivery teams that work in your time zone.',                    c:0x3be08a, href:'#teams',
+  d:'M9 4a3.8 3.8 0 1 0 0 7.6A3.8 3.8 0 0 0 9 4z M2 21c0-4 3.1-6.5 7-6.5s7 2.500 7 6.500 M16 4.2a3.8 3.8 0 0 1 0 7 M18.5 14.800c2.100.9 3.500 2.900 3.500 6.200'},
+ {k:'Website Development',            s:'Fast, SEO-ready corporate websites, landing pages and e-commerce stores.',                       c:0x4db8ff, href:'#websites',
+  d:'M12 2.500a9.500 9.500 0 1 0 0 19a9.500 9.500 0 0 0 0-19z M2.500 12h19 M12 2.500c2.800 2.700 4.200 5.900 4.200 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z'},
+ {k:'App Development',                s:'iOS, Android and cross-platform mobile apps with AI features built in.',                         c:0xff6bd0, href:'#apps',
+  d:'M9 1.500h6a2.500 2.500 0 0 1 2.500 2.500v16a2.500 2.500 0 0 1-2.500 2.500H9A2.500 2.500 0 0 1 6.500 20V4A2.500 2.500 0 0 1 9 1.500z M10.500 19h3 M9.500 5h5'}
+];
+const N = P.length;
+
+/* ---------- turn each icon path into a cloud of points ---------- */
+const SZ = 240;
+function sample(d){
+  const k = document.createElement('canvas'); k.width = k.height = SZ;
+  const c = k.getContext('2d'); c.translate(SZ/2, SZ/2); c.scale(SZ/26, SZ/26); c.translate(-12,-12);
+  c.lineWidth = 1.55; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.stroke(new Path2D(d));
+  const img = c.getImageData(0,0,SZ,SZ).data, pts = [];
+  for(let y=0;y<SZ;y+=2) for(let x=0;x<SZ;x+=2) if(img[(y*SZ+x)*4+3] > 128) pts.push([(x-SZ/2)/SZ, -(y-SZ/2)/SZ]);
+  return pts;
+}
+const SHAPES = P.map(p => sample(p.d));
+
+/* ---------- three.js ---------- */
+const hero = document.getElementById('hero'), cv = document.getElementById('c');
+const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1, 2)); R.setClearColor(0,0);
+const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(42, 1, .1, 100);
+const CAMZ = 9, HALF = Math.tan(THREE.MathUtils.degToRad(21)) * CAMZ;   // half visible height at z=0
+
+const dk = document.createElement('canvas'); dk.width = dk.height = 64;
+const dx = dk.getContext('2d'), dg = dx.createRadialGradient(32,32,0,32,32,32);
+dg.addColorStop(0,'rgba(255,255,255,1)'); dg.addColorStop(.35,'rgba(255,255,255,.55)'); dg.addColorStop(1,'rgba(255,255,255,0)');
+dx.fillStyle = dg; dx.fillRect(0,0,64,64);
+const DT = new THREE.CanvasTexture(dk);
+
+const pos = new Float32Array(COUNT*3), vel = new Float32Array(COUNT*3), tgt = new Float32Array(COUNT*3), col = new Float32Array(COUNT*3), seed = new Float32Array(COUNT);
+for(let i=0;i<COUNT;i++){
+  // start scattered in a big swirling cloud
+  const a = Math.random()*TAU, r = 3 + Math.random()*8;
+  pos[i*3] = Math.cos(a)*r; pos[i*3+1] = (Math.random()-.5)*8; pos[i*3+2] = Math.sin(a)*r*.6 - 4;
+  const b = .45 + Math.random()*.55; col[i*3] = col[i*3+1] = col[i*3+2] = b; seed[i] = Math.random();
+}
+const kArr = new Float32Array(COUNT), cArr = new Float32Array(COUNT);
+for(let i=0;i<COUNT;i++){ kArr[i] = 110 + seed[i]*150; cArr[i] = 2*Math.sqrt(kArr[i]); }
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos,3)); geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+const mat = new THREE.PointsMaterial({map:DT, size:.085, sizeAttenuation:true, vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, color:P[0].c});
+const pts = new THREE.Points(geo, mat); S.add(pts);
+
+/* ambient dust that slowly orbits */
+const DN = 900, dpos = new Float32Array(DN*3);
+for(let i=0;i<DN;i++){ const a=Math.random()*TAU, r=4+Math.random()*9; dpos[i*3]=Math.cos(a)*r; dpos[i*3+1]=(Math.random()-.5)*10; dpos[i*3+2]=Math.sin(a)*r-3; }
+const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos,3));
+const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({map:DT, size:.07, transparent:true, opacity:.35, depthWrite:false, blending:THREE.AdditiveBlending, color:0xffffff}));
+S.add(dust);
+
+/* ---------- UI ---------- */
+const $ = id => document.getElementById(id);
+const H=$('h'), Sb=$('s'), Go=$('go'), bloom=$('bloom'), els=[H,Sb];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let smx = 0, smy = 0, msx = 1e3, msy = 1e3;
+let shown = -1, timer, mx = 0, my = 0, mw = {x:1e3,y:1e3}, wide = true, shapeScale = 1;
+const pal = new THREE.Color(P[0].c), tc = new THREE.Color();
+
+function setTargets(a, burst){
+  const sh = SHAPES[a], S0 = 3.6 * shapeScale, cy = wide ? .1 : .85, cx = wide ? -HALF*C.aspect*.42 : 0;
+  for(let i=0;i<COUNT;i++){
+    const p = sh[(Math.random()*sh.length)|0];
+    tgt[i*3]   = cx + p[0]*S0 + (Math.random()-.5)*.05;
+    tgt[i*3+1] = p[1]*S0 + cy + (Math.random()-.5)*.05;
+    tgt[i*3+2] = (Math.random()-.5)*.55 * shapeScale;
+    if(burst){ // explode outward, then the spring pulls everything into the new shape
+      const dx = pos[i*3]-cx, dy = pos[i*3+1]-cy, L = Math.hypot(dx,dy)+.001, f = .6 + Math.random()*1.4;
+      vel[i*3] += dx/L*f + (Math.random()-.5)*3; vel[i*3+1] += dy/L*f + (Math.random()-.5)*1.5; vel[i*3+2] += (Math.random()-.5)*4;
+    }
+  }
+}
+function setText(a, instant){
+  const apply=()=>{ H.textContent=P[a].k; Sb.textContent=P[a].s; Go.href=P[a].href; els.forEach(e=>e.classList.remove('out')); };
+  if(instant) return apply(); els.forEach(e=>e.classList.add('out')); setTimeout(apply, 120);
+}
+function select(a, instant){
+  if(a===shown) return; shown=a;
+  setTargets(a, !instant); setText(a, instant);
+  bloom.classList.remove('kick'); void bloom.offsetWidth; bloom.classList.add('kick');
+}
+function jump(a){ select(((a%N)+N)%N); }
+function step(d){ jump(shown+d); }
+function restart(){ clearInterval(timer); if(!still) timer=setInterval(()=>step(1), AUTO); }
+addEventListener('keydown', e=>{ if(e.key==='ArrowRight'){step(1);restart();} if(e.key==='ArrowLeft'){step(-1);restart();} });
+let sx=null; hero.addEventListener('pointerdown',e=>{sx=e.clientX});
+addEventListener('pointerup',e=>{ if(sx!==null&&Math.abs(e.clientX-sx)>50){ step(e.clientX<sx?1:-1); restart(); } sx=null; });
+addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;
+  const r=cv.getBoundingClientRect(); mw.x=((e.clientX-r.left)/r.width-.5)*2*HALF*C.aspect; mw.y=-((e.clientY-r.top)/r.height-.5)*2*HALF; });
+hero.addEventListener('pointerleave',()=>{ mw.x=mw.y=1e3; });
+
+function size(){
+  const w=cv.clientWidth, h=cv.clientHeight; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix();
+  wide = C.aspect > 1.1; shapeScale = Math.min(1, Math.max(.5, C.aspect/1.25));
+  if(shown>=0) setTargets(shown,false);
+}
+addEventListener('resize', size); size();
+
+/* ---------- loop ---------- */
+const clk = new THREE.Clock(); let T = 0;
+function frame(){
+  const dt = Math.min(clk.getDelta(), .033); T += dt;
+  tc.set(P[Math.max(shown,0)].c); pal.lerp(tc, 1-Math.exp(-dt*5));
+  mat.color.copy(pal); hero.style.setProperty('--g','#'+pal.getHexString());
+
+  smx += (mx-smx)*(1-Math.exp(-dt*5)); smy += (my-smy)*(1-Math.exp(-dt*5));
+  if(mw.x>500){ msx=mw.x; msy=mw.y; } else { msx += (mw.x-msx)*(1-Math.exp(-dt*14)); msy += (mw.y-msy)*(1-Math.exp(-dt*14)); }
+  const rr = 1.5, mxw = msx, myw = msy;
+  for(let i=0;i<COUNT;i++){
+    const ix=i*3, iy=ix+1, iz=ix+2, k=kArr[i], damp=Math.exp(-dt*cArr[i]);
+    // gentle living shimmer on the target so the icon breathes
+    const sh = Math.sin(T*1.4 + seed[i]*TAU)*.015;
+    vel[ix] += (tgt[ix]-pos[ix] + sh)*k*dt; vel[iy] += (tgt[iy]-pos[iy] + Math.cos(T*1.2+seed[i]*TAU)*.015)*k*dt; vel[iz] += (tgt[iz]-pos[iz])*k*dt;
+    // cursor repulsion
+    const dx = pos[ix]-mxw, dy = pos[iy]-myw, d2 = dx*dx+dy*dy;
+    if(d2 < rr*rr){ const d = Math.sqrt(d2)+.001, f = (1-d/rr)*70*dt; vel[ix]+=dx/d*f; vel[iy]+=dy/d*f; vel[iz]+=f*.6*(seed[i]-.5); }
+    vel[ix]*=damp; vel[iy]*=damp; vel[iz]*=damp;
+    pos[ix]+=vel[ix]*dt; pos[iy]+=vel[iy]*dt; pos[iz]+=vel[iz]*dt;
+  }
+  geo.attributes.position.needsUpdate = true;
+
+  // slow float + parallax
+  pts.rotation.y = Math.sin(T*.35)*.18 + smx*.3; pts.rotation.x = -smy*.18;
+  dust.rotation.y += dt*.03;
+  C.position.set(smx*1.2, -smy*.8, CAMZ); C.lookAt(0,0,0);
+  R.render(S,C); requestAnimationFrame(frame);
+}
+select(0,true); restart(); frame();
+})();
+</script>
+</body>
+</html>
