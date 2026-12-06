@@ -9,6 +9,7 @@ interface RnDHologramHeroProps {
 
 interface LabMode {
   code: string;
+  slug: string;
   label: string;
   headline: string;
   spec: string;
@@ -17,33 +18,58 @@ interface LabMode {
 const LAB_MODES: LabMode[] = [
   {
     code: '01',
+    slug: 'ai-lab',
     label: 'AI Lab',
     headline: 'Applied Neural Intelligence & Agentic Reasoning',
-    spec: 'SYNAPTIC LATTICE · MULTIMODAL CORES',
+    spec: 'Synaptic Lattice · Multimodal Cores',
   },
   {
     code: '02',
+    slug: 'robotics',
     label: 'Robotics',
     headline: 'Autonomous Kinematics & Precision Actuation',
-    spec: '6-DOF ARTICULATION · SENSOR FUSION',
+    spec: '6-DOF Articulation · Sensor Fusion',
   },
   {
     code: '03',
+    slug: 'drones',
     label: 'Drones',
     headline: 'Aerial Autonomy & Edge Vision Payloads',
-    spec: 'QUAD-ROTOR TELEMETRY · LIDAR SLAM',
+    spec: 'Quad-Rotor Telemetry · LiDAR SLAM',
   },
   {
     code: '04',
+    slug: 'app-development',
+    label: 'App Dev',
+    headline: 'AI-Powered Mobile & Cross-Platform Systems',
+    spec: 'Native Touch UX · Edge Inference',
+  },
+  {
+    code: '05',
+    slug: 'software-development',
+    label: 'Software',
+    headline: 'Enterprise Cloud Systems & Intelligent APIs',
+    spec: 'Distributed Compute · Zero-Trust APIs',
+  },
+  {
+    code: '06',
+    slug: 'prototyping',
     label: 'Prototyping',
     headline: 'Rapid CAD, PCB & Embedded Testbeds',
-    spec: 'SILICON HARDWARE · DIGITAL TWINS',
+    spec: 'Silicon Hardware · Embedded PoCs',
+  },
+  {
+    code: '07',
+    slug: 'vr-spatial-computing',
+    label: 'VR & Spatial',
+    headline: 'Immersive Simulation & Real-Time Digital Twins',
+    spec: 'Spatial Optics · 90fps XR Mesh',
   },
 ];
 
 const TAU = Math.PI * 2;
 const PARTICLE_COUNT = 5400;
-const CYCLE_MS = 4400;
+const CYCLE_MS = 4000;
 
 type Vec3 = [number, number, number];
 
@@ -106,30 +132,22 @@ function buildLabPointClouds(): {
       const pType = Math.random();
       let p: Vec3;
       if (pType < 0.52) {
-        // Dual brain hemisphere cortical folds
         const side = i % 2 === 0 ? -1 : 1;
         const u = Math.random() * 2 - 1;
         const theta = Math.random() * TAU;
         const s = Math.sqrt(Math.max(0, 1 - u * u));
         const fold =
-          1 +
-          0.09 * Math.sin(theta * 6 + u * 5) +
-          0.06 * Math.cos(theta * 9 - u * 4);
-        const rx = 1.18 * fold;
-        const ry = 1.38 * fold;
-        const rz = 1.68 * fold;
+          1 + 0.09 * Math.sin(theta * 6 + u * 5) + 0.06 * Math.cos(theta * 9 - u * 4);
         p = [
-          side * (0.28 + Math.abs(s * Math.cos(theta)) * rx),
-          u * ry,
-          s * Math.sin(theta) * rz,
+          side * (0.28 + Math.abs(s * Math.cos(theta)) * 1.18 * fold),
+          u * 1.38 * fold,
+          s * Math.sin(theta) * 1.68 * fold,
         ];
       } else if (pType < 0.78) {
-        // Inner glowing synaptic filaments between anchor hubs
         const a = anchors[(Math.random() * anchors.length) | 0];
         const b = anchors[(Math.random() * anchors.length) | 0];
         p = sampleSegment(a, b, 0.045);
       } else {
-        // Orbital neural containment rings
         const ringIdx = i % 3;
         const tilt = ringIdx === 0 ? 1.15 : ringIdx === 1 ? -0.85 : 0.35;
         p = sampleRing(0, 0, 0, 2.55, 2.55, 0, tilt, 0.05);
@@ -141,7 +159,7 @@ function buildLabPointClouds(): {
     clouds.push(arr);
   }
 
-  // 02: ROBOTICS — 6-DOF Articulated Precision Robotic Arm + Telemetry Base
+  // 02: ROBOTICS — 6-DOF Articulated Precision Robotic Arm
   {
     const arr = new Float32Array(PARTICLE_COUNT * 3);
     const joints: Vec3[] = [
@@ -155,70 +173,18 @@ function buildLabPointClouds(): {
     hubs.push(joints);
 
     const edges: Array<[Vec3, Vec3, number]> = [
-      // Base cylinder struts
-      [
-        [-1.3, -2.05, -0.7],
-        [1.3, -2.05, -0.7],
-        0.04,
-      ],
-      [
-        [-1.3, -2.05, 0.7],
-        [1.3, -2.05, 0.7],
-        0.04,
-      ],
-      // Shoulder & upper arm truss
-      [
-        [-0.18, -1.25, 0.2],
-        [-1.02, 0.15, 0.4],
-        0.05,
-      ],
-      [
-        [0.18, -1.25, -0.2],
-        [-0.68, 0.15, 0.08],
-        0.05,
-      ],
-      [
-        [-0.18, -1.25, -0.2],
-        [-1.02, 0.15, -0.05],
-        0.05,
-      ],
-      [
-        [0.18, -1.25, 0.2],
-        [-0.68, 0.15, 0.42],
-        0.05,
-      ],
-      // Forearm dual actuator bars
-      [
-        [-0.95, 0.28, 0.35],
-        [0.58, 1.48, 0.0],
-        0.045,
-      ],
-      [
-        [-0.75, 0.02, 0.12],
-        [0.72, 1.22, -0.28],
-        0.045,
-      ],
-      // Wrist & precision gripper
-      [
-        [0.65, 1.35, -0.15],
-        [1.45, 0.85, 0.1],
-        0.04,
-      ],
-      [
-        [1.45, 0.85, 0.1],
-        [1.92, 0.62, 0.38],
-        0.03,
-      ],
-      [
-        [1.45, 0.85, 0.1],
-        [1.95, 0.18, 0.22],
-        0.03,
-      ],
-      [
-        [1.45, 0.85, 0.1],
-        [1.82, 0.42, -0.28],
-        0.03,
-      ],
+      [[-1.3, -2.05, -0.7], [1.3, -2.05, -0.7], 0.04],
+      [[-1.3, -2.05, 0.7], [1.3, -2.05, 0.7], 0.04],
+      [[-0.18, -1.25, 0.2], [-1.02, 0.15, 0.4], 0.05],
+      [[0.18, -1.25, -0.2], [-0.68, 0.15, 0.08], 0.05],
+      [[-0.18, -1.25, -0.2], [-1.02, 0.15, -0.05], 0.05],
+      [[0.18, -1.25, 0.2], [-0.68, 0.15, 0.42], 0.05],
+      [[-0.95, 0.28, 0.35], [0.58, 1.48, 0.0], 0.045],
+      [[-0.75, 0.02, 0.12], [0.72, 1.22, -0.28], 0.045],
+      [[0.65, 1.35, -0.15], [1.45, 0.85, 0.1], 0.04],
+      [[1.45, 0.85, 0.1], [1.92, 0.62, 0.38], 0.03],
+      [[1.45, 0.85, 0.1], [1.95, 0.18, 0.22], 0.03],
+      [[1.45, 0.85, 0.1], [1.82, 0.42, -0.28], 0.03],
     ];
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -226,7 +192,6 @@ function buildLabPointClouds(): {
       const r = Math.random();
       let p: Vec3;
       if (r < 0.24) {
-        // Rotating turret pedestal rings
         const y = -2.05 + Math.random() * 0.78;
         const rad = y < -1.7 ? 1.45 : 0.92;
         p = sampleRing(0, y, 0, rad, 0.01, rad, Math.PI / 2, 0.04);
@@ -234,7 +199,6 @@ function buildLabPointClouds(): {
         const seg = edges[(Math.random() * edges.length) | 0];
         p = sampleSegment(seg[0], seg[1], seg[2]);
       } else if (r < 0.9) {
-        // Glowing servo joint spheres
         const j = joints[(Math.random() * joints.length) | 0];
         const a = Math.random() * TAU;
         const b = Math.random() * 2 - 1;
@@ -242,7 +206,6 @@ function buildLabPointClouds(): {
         const rad = 0.28 + Math.random() * 0.1;
         p = [j[0] + s * Math.cos(a) * rad, j[1] + b * rad, j[2] + s * Math.sin(a) * rad];
       } else {
-        // Kinematic work envelope arc
         p = sampleRing(0.1, 0.2, 0, 2.55, 2.1, 0, 0.4, 0.04);
       }
       arr[ix] = p[0];
@@ -252,7 +215,7 @@ function buildLabPointClouds(): {
     clouds.push(arr);
   }
 
-  // 03: AUTONOMOUS DRONES — Tactical Quad-Rotor Aerial UAV + LiDAR Cone
+  // 03: AUTONOMOUS DRONES — Quad-Rotor Aerial UAV + LiDAR Scan Cone
   {
     const arr = new Float32Array(PARTICLE_COUNT * 3);
     const motors: Vec3[] = [
@@ -268,7 +231,6 @@ function buildLabPointClouds(): {
       const r = Math.random();
       let p: Vec3;
       if (r < 0.36) {
-        // 4 high-RPM spinning rotor discs + motor shrouds
         const m = motors[i % 4];
         const a = Math.random() * TAU;
         const ringBand = Math.random() < 0.55 ? 0.78 + Math.random() * 0.08 : Math.random() * 0.75;
@@ -278,7 +240,6 @@ function buildLabPointClouds(): {
           m[2] + ringBand * Math.sin(a),
         ];
       } else if (r < 0.58) {
-        // Carbon X-frame arms & landing skids
         const m = motors[i % 4];
         if (Math.random() < 0.72) {
           p = sampleSegment([0, 0.05, 0], m, 0.06);
@@ -287,21 +248,15 @@ function buildLabPointClouds(): {
           p = sampleSegment([sx, -0.82, -1.1], [sx, -0.82, 1.1], 0.03);
         }
       } else if (r < 0.8) {
-        // Aerodynamic central fuselage & EO-IR gimbal
         const a = Math.random() * TAU;
         const u = Math.random() * 2 - 1;
         const s = Math.sqrt(1 - u * u);
         p = [s * Math.cos(a) * 0.65, u * 0.32 + 0.06, s * Math.sin(a) * 1.15];
       } else {
-        // Downward LiDAR volumetric scan cone
         const depth = Math.random();
         const rad = 0.22 + depth * 1.7;
         const a = Math.random() * TAU;
-        p = [
-          rad * Math.cos(a),
-          -0.35 - depth * 1.85,
-          0.25 + rad * Math.sin(a),
-        ];
+        p = [rad * Math.cos(a), -0.35 - depth * 1.85, 0.25 + rad * Math.sin(a)];
       }
       arr[ix] = p[0];
       arr[ix + 1] = p[1];
@@ -310,7 +265,93 @@ function buildLabPointClouds(): {
     clouds.push(arr);
   }
 
-  // 04: PROTOTYPING — Quantum Torus Silicon Wafer & Levitating Gyro Core
+  // 04: APP DEVELOPMENT — Dual Floating Holographic Mobile Planes & Orbital UI Rings
+  {
+    const arr = new Float32Array(PARTICLE_COUNT * 3);
+    const uiNodes: Vec3[] = [
+      [-0.7, 1.1, 0.45],
+      [0.7, 1.1, 0.45],
+      [-0.7, -1.1, 0.45],
+      [0.7, -1.1, 0.45],
+      [0, 0.2, 0.95],
+      [0, -0.2, -0.75],
+    ];
+    hubs.push(uiNodes);
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const ix = i * 3;
+      const r = Math.random();
+      let p: Vec3;
+      if (r < 0.48) {
+        // Primary sleek mobile slab
+        const bx = (Math.random() - 0.5) * 1.75;
+        const by = (Math.random() - 0.5) * 3.1;
+        const edge = Math.abs(bx) > 0.78 || Math.abs(by) > 1.42;
+        const bz = edge ? 0.35 + (Math.random() - 0.5) * 0.14 : 0.35 + (Math.random() - 0.5) * 0.04;
+        p = [bx, by, bz];
+      } else if (r < 0.78) {
+        // Floating holographic interface layers in front & behind
+        const layerZ = Math.random() < 0.5 ? 0.92 : -0.52;
+        p = [
+          (Math.random() - 0.5) * 1.45,
+          (Math.random() - 0.5) * 2.2,
+          layerZ + (Math.random() - 0.5) * 0.03,
+        ];
+      } else {
+        // Sync signal orbital halo
+        p = sampleRing(0, 0, 0.2, 2.35, 2.35, 0, 0.85, 0.04);
+      }
+      arr[ix] = p[0];
+      arr[ix + 1] = p[1];
+      arr[ix + 2] = p[2];
+    }
+    clouds.push(arr);
+  }
+
+  // 05: SOFTWARE DEVELOPMENT — Distributed Cloud Server Monoliths & API Mesh
+  {
+    const arr = new Float32Array(PARTICLE_COUNT * 3);
+    const blades: Vec3[] = [
+      [-1.35, 0, -0.7],
+      [-0.45, 0, -0.2],
+      [0.45, 0, 0.2],
+      [1.35, 0, 0.7],
+    ];
+    hubs.push([
+      [-1.35, 1.35, -0.7],
+      [-0.45, 1.35, -0.2],
+      [0.45, 1.35, 0.2],
+      [1.35, 1.35, 0.7],
+      [0, -1.25, 0],
+    ]);
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const ix = i * 3;
+      const r = Math.random();
+      let p: Vec3;
+      if (r < 0.62) {
+        const b = blades[i % 4];
+        p = [
+          b[0] + (Math.random() - 0.5) * 0.42,
+          (Math.random() - 0.5) * 2.7,
+          b[2] + (Math.random() - 0.5) * 1.65,
+        ];
+      } else if (r < 0.86) {
+        const a = blades[(Math.random() * 4) | 0];
+        const b = blades[(Math.random() * 4) | 0];
+        const y = (Math.random() - 0.5) * 2.4;
+        p = sampleSegment([a[0], y, a[2]], [b[0], y + 0.25, b[2]], 0.035);
+      } else {
+        p = sampleRing(0, 0, 0, 2.6, 2.6, 0, 1.35, 0.045);
+      }
+      arr[ix] = p[0];
+      arr[ix + 1] = p[1];
+      arr[ix + 2] = p[2];
+    }
+    clouds.push(arr);
+  }
+
+  // 06: PROTOTYPING — Quantum Torus Silicon Wafer & Levitating Gyro Core
   {
     const arr = new Float32Array(PARTICLE_COUNT * 3);
     const pinHubs: Vec3[] = [];
@@ -327,7 +368,6 @@ function buildLabPointClouds(): {
       const r = Math.random();
       let p: Vec3;
       if (r < 0.45) {
-        // Levitating parametric torus quantum core
         const u = Math.random() * TAU;
         const v = Math.random() * TAU;
         const R = 1.25;
@@ -338,7 +378,6 @@ function buildLabPointClouds(): {
           (R + tube * Math.cos(v)) * Math.sin(u),
         ];
       } else if (r < 0.78) {
-        // Precision multi-layer PCB silicon wafer & circuit traces underneath
         const layer = Math.random() < 0.5 ? -1.05 : -1.45;
         const gx = ((Math.random() * 14) | 0) / 13 - 0.5;
         const gz = ((Math.random() * 14) | 0) / 13 - 0.5;
@@ -348,11 +387,63 @@ function buildLabPointClouds(): {
           p = [(Math.random() - 0.5) * 3.2, layer + (Math.random() - 0.5) * 0.03, gz * 3.2];
         }
       } else {
-        // Vertical holographic data pillars connecting PCB to torus core
         const side = i % 4;
         const px = side < 2 ? -1.45 : 1.45;
         const pz = side % 2 === 0 ? -1.45 : 1.45;
         p = sampleSegment([px, -1.45, pz], [px * 0.8, 1.35, pz * 0.8], 0.04);
+      }
+      arr[ix] = p[0];
+      arr[ix + 1] = p[1];
+      arr[ix + 2] = p[2];
+    }
+    clouds.push(arr);
+  }
+
+  // 07: VR & SPATIAL COMPUTING — XR Optical Visor + Volumetric Wireframe Digital Twin
+  {
+    const arr = new Float32Array(PARTICLE_COUNT * 3);
+    const twinNodes: Vec3[] = [
+      [-1.1, 0.9, 0],
+      [0, 1.55, 0.4],
+      [1.1, 0.9, 0],
+      [-0.85, -0.35, 0.7],
+      [0.85, -0.35, 0.7],
+    ];
+    hubs.push(twinNodes);
+
+    const cubeCorners: Vec3[] = [
+      [-1.05, 0.2, -1.05],
+      [1.05, 0.2, -1.05],
+      [1.05, 0.2, 1.05],
+      [-1.05, 0.2, 1.05],
+      [-1.05, 1.9, -1.05],
+      [1.05, 1.9, -1.05],
+      [1.05, 1.9, 1.05],
+      [-1.05, 1.9, 1.05],
+    ];
+    const cubeEdges: Array<[number, number]> = [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7],
+    ];
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const ix = i * 3;
+      const r = Math.random();
+      let p: Vec3;
+      if (r < 0.44) {
+        // Curved Spatial Visor Arc
+        const theta = (Math.random() - 0.5) * 1.9;
+        const y = -0.85 + (Math.random() - 0.5) * 0.78;
+        const rad = 1.65;
+        p = [Math.sin(theta) * rad, y, Math.cos(theta) * rad - 0.55];
+      } else if (r < 0.78) {
+        // Holographic Digital Twin Wireframe Cube projected above visor
+        const [a, b] = cubeEdges[(Math.random() * cubeEdges.length) | 0];
+        p = sampleSegment(cubeCorners[a], cubeCorners[b], 0.035);
+      } else {
+        // Spatial tracking rings
+        p = sampleRing(0, 0.1, 0, 2.45, 1.55, 0, 1.05, 0.04);
       }
       arr[ix] = p[0];
       arr[ix + 1] = p[1];
@@ -420,12 +511,12 @@ export function RnDHologramHero({
     container.appendChild(canvasEl);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x040713, 0.045);
+    scene.fog = new THREE.FogExp2(0x0e0b1d, 0.045);
 
     const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
     camera.position.set(0, 0.45, 9.2);
 
-    // Glow disc sprite texture
+    // Glow disc sprite texture in #FFFFFF -> #C9C2E3 -> #5A3B8C
     const spriteCanvas = document.createElement('canvas');
     spriteCanvas.width = 64;
     spriteCanvas.height = 64;
@@ -433,28 +524,27 @@ export function RnDHologramHero({
     if (sCtx) {
       const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
       grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.28, 'rgba(130,195,255,0.75)');
-      grad.addColorStop(0.65, 'rgba(0,118,255,0.18)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.28, 'rgba(201,194,227,0.82)');
+      grad.addColorStop(0.65, 'rgba(90,59,140,0.28)');
+      grad.addColorStop(1, 'rgba(14,11,29,0)');
       sCtx.fillStyle = grad;
       sCtx.fillRect(0, 0, 64, 64);
     }
     const discTex = new THREE.CanvasTexture(spriteCanvas);
 
-    // Root holographic assembly group
     const rig = new THREE.Group();
     scene.add(rig);
 
-    // 1. Morphing Particle Assembly
     const positions = new Float32Array(PARTICLE_COUNT * 3);
     const velocities = new Float32Array(PARTICLE_COUNT * 3);
     const colors = new Float32Array(PARTICLE_COUNT * 3);
     const seeds = new Float32Array(PARTICLE_COUNT);
 
-    const colBlue = new THREE.Color().setHex(0x0076ff, THREE.LinearSRGBColorSpace);
-    const colCyan = new THREE.Color().setHex(0x38bdf8, THREE.LinearSRGBColorSpace);
-    const colViolet = new THREE.Color().setHex(0x7c5cff, THREE.LinearSRGBColorSpace);
-    const colWhite = new THREE.Color().setHex(0xe8f3ff, THREE.LinearSRGBColorSpace);
+    // Strict 6-Color Palette Mapping (#5A3B8C, #8B7CC7, #C9C2E3, #FFFFFF highlight)
+    const colRoyal = new THREE.Color().setHex(0x5a3b8c, THREE.LinearSRGBColorSpace);
+    const colLavender = new THREE.Color().setHex(0x8b7cc7, THREE.LinearSRGBColorSpace);
+    const colSoft = new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace);
+    const colWhite = new THREE.Color().setHex(0xffffff, THREE.LinearSRGBColorSpace);
     const tempCol = new THREE.Color();
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -464,9 +554,9 @@ export function RnDHologramHero({
       positions[ix + 2] = clouds[0][ix + 2];
       seeds[i] = Math.random();
 
-      if (seeds[i] > 0.92) tempCol.copy(colWhite);
-      else if (seeds[i] > 0.52) tempCol.copy(colCyan).lerp(colBlue, Math.random());
-      else tempCol.copy(colBlue).lerp(colViolet, Math.random() * 0.7);
+      if (seeds[i] > 0.9) tempCol.copy(colWhite);
+      else if (seeds[i] > 0.52) tempCol.copy(colSoft).lerp(colLavender, Math.random());
+      else tempCol.copy(colLavender).lerp(colRoyal, Math.random() * 0.85);
 
       colors[ix] = tempCol.r;
       colors[ix + 1] = tempCol.g;
@@ -492,12 +582,12 @@ export function RnDHologramHero({
     const pointsMesh = new THREE.Points(particleGeo, particleMat);
     rig.add(pointsMesh);
 
-    // 2. Physical Holographic Gyroscope Rings & Containment Arcs
+    // Gyroscope Rings in #8B7CC7 & #C9C2E3
     const ringGeo1 = new THREE.TorusGeometry(2.85, 0.014, 12, 128);
     const ringMat1 = new THREE.MeshBasicMaterial({
-      color: new THREE.Color().setHex(0x2b7fff, THREE.LinearSRGBColorSpace),
+      color: new THREE.Color().setHex(0x8b7cc7, THREE.LinearSRGBColorSpace),
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.5,
       blending: THREE.AdditiveBlending,
     });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
@@ -506,16 +596,15 @@ export function RnDHologramHero({
 
     const ringGeo2 = new THREE.TorusGeometry(3.25, 0.012, 12, 128);
     const ringMat2 = new THREE.MeshBasicMaterial({
-      color: new THREE.Color().setHex(0x38bdf8, THREE.LinearSRGBColorSpace),
+      color: new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace),
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.32,
       blending: THREE.AdditiveBlending,
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     ring2.rotation.set(-Math.PI * 0.28, -0.45, 0.35);
     rig.add(ring2);
 
-    // Precision tick circle on the base plane
     const tickPts: THREE.Vector3[] = [];
     for (let t = 0; t < 72; t++) {
       const a = (t / 72) * TAU;
@@ -528,32 +617,32 @@ export function RnDHologramHero({
     }
     const tickGeo = new THREE.BufferGeometry().setFromPoints(tickPts);
     const tickMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color().setHex(0x38bdf8, THREE.LinearSRGBColorSpace),
+      color: new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace),
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.36,
       blending: THREE.AdditiveBlending,
     });
     const tickRing = new THREE.LineSegments(tickGeo, tickMat);
     rig.add(tickRing);
 
-    // 3. Perspective Cyber Floor Grid
-    const floorGrid = new THREE.GridHelper(32, 36, 0x2b7fff, 0x101c42);
+    // Perspective Cyber Floor Grid (#5A3B8C & #3A3A52)
+    const floorGrid = new THREE.GridHelper(34, 38, 0x5a3b8c, 0x3a3a52);
     floorGrid.position.set(0, -3.05, 0);
     const gridMaterials = Array.isArray(floorGrid.material)
       ? floorGrid.material
       : [floorGrid.material];
     gridMaterials.forEach((m) => {
       m.transparent = true;
-      m.opacity = 0.26;
+      m.opacity = 0.35;
     });
     scene.add(floorGrid);
 
-    // 4. Ambient Floating Telemetry Nodes around Lab Core
-    const dustCount = 240;
+    // Floating Ambient Stardust (#C9C2E3)
+    const dustCount = 260;
     const dustPos = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
       const a = Math.random() * TAU;
-      const rad = 3.4 + Math.random() * 4.5;
+      const rad = 3.4 + Math.random() * 4.6;
       dustPos[i * 3] = Math.cos(a) * rad;
       dustPos[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
       dustPos[i * 3 + 2] = Math.sin(a) * rad - 1.5;
@@ -563,22 +652,22 @@ export function RnDHologramHero({
     const dustMat = new THREE.PointsMaterial({
       map: discTex,
       size: 0.065,
-      color: new THREE.Color().setHex(0x7cc4ff, THREE.LinearSRGBColorSpace),
+      color: new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace),
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.58,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
     const dustField = new THREE.Points(dustGeo, dustMat);
     scene.add(dustField);
 
-    // Dynamic glowing hub mesh inside the active hologram
+    // Active Hologram Hub Nodes
     const hubGroup = new THREE.Group();
     const hubGeo = new THREE.SphereGeometry(0.06, 12, 12);
     const hubMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color().setHex(0x9be2ff, THREE.LinearSRGBColorSpace),
+      color: new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace),
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
       blending: THREE.AdditiveBlending,
     });
     const hubMeshes: THREE.Mesh[] = [];
@@ -622,7 +711,7 @@ export function RnDHologramHero({
           const y = positions[ix + 1];
           const z = positions[ix + 2];
           const dist = Math.hypot(x, y, z) + 0.001;
-          const boost = 0.6 + Math.random() * 1.1;
+          const boost = 0.65 + Math.random() * 1.15;
           velocities[ix] += (x / dist) * boost - z * 0.25;
           velocities[ix + 1] += (y / dist) * boost * 0.8;
           velocities[ix + 2] += (z / dist) * boost + x * 0.25;
@@ -655,8 +744,8 @@ export function RnDHologramHero({
       camera.updateProjectionMatrix();
 
       const wide = camera.aspect > 1.08;
-      rig.position.set(wide ? 2.25 : 0, wide ? 0.15 : 1.05, 0);
-      rig.scale.setScalar(wide ? Math.min(1.02, camera.aspect * 0.56) : 0.68);
+      rig.position.set(wide ? 2.25 : 0, wide ? 0.25 : 1.05, 0);
+      rig.scale.setScalar(wide ? Math.min(1.02, camera.aspect * 0.56) : 0.66);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -804,45 +893,49 @@ export function RnDHologramHero({
     <section
       ref={heroRef}
       aria-label="Research and Development Holographic Showcase"
-      className="relative w-full min-h-[680px] h-[100dvh] bg-[#040713] text-white overflow-hidden border-b border-white/10"
+      className="relative w-full min-h-[700px] h-[100dvh] bg-[#0E0B1D] text-white overflow-hidden border-b border-[#3A3A52]/70"
       style={{
         background:
-          'radial-gradient(62% 58% at 72% 48%, rgba(0, 118, 255, 0.22), transparent 72%), radial-gradient(50% 45% at 22% 85%, rgba(95, 55, 215, 0.2), transparent 72%), #040713',
+          'radial-gradient(60% 56% at 74% 48%, rgba(90, 59, 140, 0.32), transparent 72%), radial-gradient(50% 45% at 18% 85%, rgba(42, 30, 77, 0.45), transparent 72%), #0E0B1D',
       }}
     >
-      {/* Interactive 3D WebGL Hologram Canvas */}
+      {/* Interactive 7-Lab 3D WebGL Hologram Canvas */}
       <div ref={mountRef} aria-hidden="true" className="absolute inset-0 w-full h-full z-0" />
 
-      {/* Readability Vignette & Cinematic Depth */}
+      {/* Readability Vignette */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(to right, rgba(4, 7, 19, 0.92) 0%, rgba(4, 7, 19, 0.72) 42%, rgba(4, 7, 19, 0.16) 76%, transparent 100%), linear-gradient(to top, rgba(4, 7, 19, 0.9) 0%, transparent 32%)',
+            'linear-gradient(to right, rgba(14, 11, 29, 0.94) 0%, rgba(14, 11, 29, 0.72) 44%, rgba(14, 11, 29, 0.18) 78%, transparent 100%), linear-gradient(to top, rgba(14, 11, 29, 0.96) 0%, transparent 32%)',
         }}
       />
 
-      {/* Editorial Foreground */}
-      <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 pt-24 pb-12 flex flex-col justify-end lg:justify-center">
-        <div className="max-w-xl">
+      {/* Foreground Copy + Interactive 7-Lab 3D Morph Controls */}
+      <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 pt-24 pb-10 flex flex-col justify-between">
+        <div className="my-auto max-w-xl">
+          <div className="text-xs font-medium text-[#C9C2E3] mb-3 tracking-wide">
+            {currentMode.code} · {currentMode.label} — {currentMode.spec}
+          </div>
+
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-tight text-white text-balance mb-5">
             Research Today.{' '}
-            <span className="bg-gradient-to-r from-[#38BDF8] via-[#2B7FFF] to-[#8D6BFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
               Innovate Tomorrow.
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#C7D3F2] leading-relaxed mb-8">
-            {currentMode.headline} — uniting six engineering laboratories across applied AI,
-            autonomous robotics, aerial UAV platforms, and rapid hardware prototyping.
+          <p className="text-base sm:text-lg text-[#C9C2E3]/90 leading-relaxed mb-7">
+            {currentMode.headline} — uniting all seven MindLyft AI engineering laboratories across
+            applied neural systems, robotics, UAV flight, prototyping, and spatial computing.
           </p>
 
           <div className="flex flex-wrap gap-3.5">
             <button
               type="button"
               onClick={() => onOpenCollab('R&D Collaboration')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-[#0076FF] hover:bg-[#1984FF] shadow-[0_0_28px_-4px_rgba(0,118,255,0.75)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.75)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Collaborate With Our Labs</span>
               <ArrowRight className="w-4 h-4" />
@@ -850,11 +943,41 @@ export function RnDHologramHero({
             <button
               type="button"
               onClick={onScrollToDepartments}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white border border-white/20 bg-white/[0.06] hover:bg-white/12 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white border border-[#3A3A52] bg-[#2A1E4D]/60 hover:border-[#8B7CC7] hover:bg-[#5A3B8C]/40 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Explore All Departments</span>
+              <span>Explore All 7 Labs</span>
               <ArrowDown className="w-4 h-4" />
             </button>
+          </div>
+        </div>
+
+        {/* Interactive 7-Lab 3D Hologram Switcher Bar */}
+        <div className="pt-4">
+          <div
+            role="tablist"
+            aria-label="Select 3D R&D Lab Model"
+            className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none"
+          >
+            {LAB_MODES.map((lab, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={lab.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => selectModeRef.current?.(idx)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#5A3B8C]/90 to-[#8B7CC7]/80 text-white border-[#C9C2E3]/60 shadow-[0_0_20px_-4px_rgba(139,124,199,0.65)]'
+                      : 'bg-[#2A1E4D]/45 text-[#C9C2E3]/80 border-[#3A3A52]/80 hover:border-[#8B7CC7]/70 hover:text-white'
+                  }`}
+                >
+                  <span className="font-mono-tabular opacity-80 mr-1.5">{lab.code}</span>
+                  <span>{lab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

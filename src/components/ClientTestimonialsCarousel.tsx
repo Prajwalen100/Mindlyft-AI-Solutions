@@ -1055,7 +1055,7 @@ export function ClientTestimonialsCarousel() {
 
   return (
     <section
-      className="py-24 bg-[#F7F8FC] overflow-hidden"
+      className="py-12 sm:py-14 bg-[#0E0B1D] text-white overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
@@ -1065,12 +1065,13 @@ export function ClientTestimonialsCarousel() {
       }}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col items-center text-center mb-12">
+        <div className="flex flex-col items-center text-center mb-9">
           <SectionHeading
             kicker="Client Testimonials"
             title="Real Experiences."
             highlight="Real Impact."
             description="Hover over any partner review card to flip it open and watch an AI-generated talking executive video testimonial."
+            dark
             align="center"
             className="max-w-2xl"
           />
@@ -1080,11 +1081,11 @@ export function ClientTestimonialsCarousel() {
         <div ref={viewportRef} className="relative overflow-hidden py-3 -mx-1 px-1">
           <div
             aria-hidden="true"
-            className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-8 z-20 bg-gradient-to-r from-[#F7F8FC] to-transparent"
+            className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-10 z-20 bg-gradient-to-r from-[#0E0B1D] to-transparent"
           />
           <div
             aria-hidden="true"
-            className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-8 z-20 bg-gradient-to-l from-[#F7F8FC] to-transparent"
+            className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-10 z-20 bg-gradient-to-l from-[#0E0B1D] to-transparent"
           />
 
           <div
@@ -1138,56 +1139,56 @@ export function ClientTestimonialsCarousel() {
                     style={{ transformStyle: 'preserve-3d' }}
                     className="relative w-full h-full cursor-pointer select-none focus:outline-none"
                   >
-                    {/* FRONT FACE: Photo-Free Futuristic Partner Identity & Quote */}
+                    {/* FRONT FACE: Dark Obsidian & Violet Partner Identity & Quote */}
                     <div
                       style={{
                         backfaceVisibility: 'hidden',
                         WebkitBackfaceVisibility: 'hidden',
                       }}
-                      className="group absolute inset-0 rounded-2xl bg-white border border-[#0B0F26]/10 hover:border-[#5F37D7]/45 hover:shadow-xl hover:shadow-[#5F37D7]/12 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between shadow-sm"
+                      className="group absolute inset-0 rounded-2xl bg-gradient-to-br from-[#16122B] via-[#0E0B1D] to-[#2A1E4D]/70 border border-[#3A3A52] hover:border-[#8B7CC7] hover:shadow-2xl hover:shadow-[#5A3B8C]/35 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center gap-4 mb-4">
                           <div
-                            className="w-14 h-14 rounded-2xl text-white font-display font-bold text-base flex items-center justify-center shrink-0 shadow-md relative overflow-hidden"
+                            className="w-14 h-14 rounded-2xl text-white font-display font-bold text-base flex items-center justify-center shrink-0 shadow-md border border-[#8B7CC7]/40 relative overflow-hidden"
                             style={{
-                              background: `linear-gradient(135deg, #0B0F26 0%, #5F37D7 65%, ${review.avatar.studioAccent} 100%)`,
+                              background: `linear-gradient(135deg, #2A1E4D 0%, #5A3B8C 65%, ${review.avatar.studioAccent} 100%)`,
                             }}
                           >
                             <span className="relative z-10">{review.initials}</span>
                           </div>
 
                           <div className="min-w-0">
-                            <div className="font-display font-bold text-base sm:text-lg text-[#0B0F26] truncate">
+                            <div className="font-display font-bold text-base sm:text-lg text-white truncate">
                               {review.name}
                             </div>
-                            <div className="text-xs sm:text-sm text-[#525B7A] truncate">
+                            <div className="text-xs sm:text-sm text-[#C9C2E3]/80 truncate">
                               {review.role}
                             </div>
-                            <div className="text-xs font-semibold text-[#5F37D7] truncate mt-0.5">
+                            <div className="text-xs font-semibold text-[#8B7CC7] truncate mt-0.5">
                               {review.company}
                             </div>
                           </div>
                         </div>
 
-                        <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#447FE7] mb-3">
+                        <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-3">
                           {review.outcomeHighlight}
                         </div>
 
-                        <p className="text-[13.5px] sm:text-sm text-[#222842] leading-relaxed font-medium line-clamp-6">
+                        <p className="text-[13.5px] sm:text-sm text-white/90 leading-relaxed font-medium line-clamp-6">
                           &ldquo;{review.quote}&rdquo;
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-[#0B0F26]/8 flex items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#5F37D7] group-hover:text-[#447FE7] transition-colors">
-                          <span className="w-7 h-7 rounded-full bg-gradient-to-r from-[#5F37D7] to-[#447FE7] text-white inline-flex items-center justify-center shadow-sm">
+                      <div className="pt-4 border-t border-[#3A3A52]/75 flex items-center justify-between gap-3">
+                        <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9C2E3] group-hover:text-white transition-colors">
+                          <span className="w-7 h-7 rounded-full bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] text-white inline-flex items-center justify-center shadow-sm">
                             <Video className="w-3.5 h-3.5" />
                           </span>
                           Hover for AI talking video
                         </span>
 
-                        <span className="text-[11px] font-mono-tabular font-semibold uppercase tracking-wider text-[#525B7A]">
+                        <span className="text-[11px] font-mono-tabular font-semibold uppercase tracking-wider text-[#8B7CC7]">
                           {review.durationLabel}
                         </span>
                       </div>
@@ -1379,7 +1380,7 @@ export function ClientTestimonialsCarousel() {
             type="button"
             aria-label="Scroll testimonials left"
             onClick={() => handleStep(-1)}
-            className="w-11 h-11 rounded-xl bg-white border border-[#0B0F26]/15 flex items-center justify-center text-[#0B0F26] hover:border-[#5F37D7] hover:text-[#5F37D7] shadow-xs transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-xl bg-[#2A1E4D]/60 border border-[#3A3A52] flex items-center justify-center text-[#C9C2E3] hover:border-[#8B7CC7] hover:bg-[#5A3B8C]/60 hover:text-white transition-all cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -1387,7 +1388,7 @@ export function ClientTestimonialsCarousel() {
             type="button"
             aria-label="Scroll testimonials right"
             onClick={() => handleStep(1)}
-            className="w-11 h-11 rounded-xl bg-white border border-[#0B0F26]/15 flex items-center justify-center text-[#0B0F26] hover:border-[#5F37D7] hover:text-[#5F37D7] shadow-xs transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-xl bg-[#2A1E4D]/60 border border-[#3A3A52] flex items-center justify-center text-[#C9C2E3] hover:border-[#8B7CC7] hover:bg-[#5A3B8C]/60 hover:text-white transition-all cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

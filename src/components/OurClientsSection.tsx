@@ -1,5 +1,5 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { SectionHeading } from './MotionPrimitives';
 import { PORTFOLIO_CLIENTS } from '../data/mindlyftData';
 
 interface OurClientsSectionProps {
@@ -8,37 +8,45 @@ interface OurClientsSectionProps {
 }
 
 export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectionProps) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="our-clients"
-      className="scroll-mt-20 relative py-20 bg-[#06091E] text-white border-t border-white/10 overflow-hidden"
+      className="scroll-mt-20 relative py-20 bg-[#0E0B1D] text-white border-t border-[#3A3A52]/65 overflow-hidden"
     >
-      {/* Ambient Radial Aura */}
+      {/* Ambient Radial Violet Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[820px] h-[320px] rounded-full blur-3xl opacity-25"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[820px] h-[340px] rounded-full blur-3xl opacity-35"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(68, 127, 231, 0.35) 0%, rgba(95, 55, 215, 0.18) 50%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(139, 124, 199, 0.35) 0%, rgba(90, 59, 140, 0.22) 50%, transparent 80%)',
         }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col items-center text-center gap-6 pb-8 mb-10 border-b border-white/10">
-          <SectionHeading
-            kicker="Our Clients · Case Studies"
-            title="Organisations We"
-            highlight="Build With"
-            description="Delivering tailored AI platforms, intelligent automation, and enterprise engineering across industries. Click any client to open its case study."
-            dark
-            align="center"
-            className="max-w-2xl"
-          />
+        <div className="flex flex-col items-center text-center gap-6 pb-8 mb-10 border-b border-[#3A3A52]/65">
+          <div className="max-w-2xl">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9C2E3]/80 mb-3">
+              Our Clients · Case Studies
+            </div>
+            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white mb-4">
+              Organisations We{' '}
+              <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
+                Build With
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed">
+              Delivering tailored AI platforms, intelligent automation, and enterprise engineering
+              across industries. Click any client to open its case study.
+            </p>
+          </div>
 
           <button
             type="button"
             onClick={() => onOpenCollab('Client Project Inquiry')}
-            className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] shadow-[0_0_24px_-6px_rgba(68,127,231,0.7)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] border border-[#C9C2E3]/30 shadow-[0_0_24px_-6px_rgba(139,124,199,0.75)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Work With Us</span>
             <ArrowRight className="w-4 h-4" />
@@ -47,12 +55,17 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
 
         {/* Client Cards with Official Logos (2x5 Desktop Grid) — Click Opens Case Study */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-          {PORTFOLIO_CLIENTS.map((client) => (
-            <button
+          {PORTFOLIO_CLIENTS.map((client, idx) => (
+            <motion.button
               key={client.slug}
               type="button"
+              initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={prefersReduced ? undefined : { y: -4 }}
               onClick={() => onNavigate(`/case-studies/${client.slug}`)}
-              className="group relative text-center rounded-2xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.08] hover:border-[#63A2FF]/60 hover:shadow-[0_14px_36px_-14px_rgba(68,127,231,0.45)] transition-all duration-250 p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer"
+              className="group relative text-center rounded-2xl border border-[#3A3A52]/80 bg-[#2A1E4D]/35 hover:bg-[#5A3B8C]/40 hover:border-[#8B7CC7] hover:shadow-[0_14px_38px_-14px_rgba(139,124,199,0.55)] transition-all duration-250 p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer"
             >
               <div className="h-24 w-full rounded-xl bg-white px-4 py-3 flex items-center justify-center overflow-hidden shadow-sm">
                 <img
@@ -63,10 +76,10 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
                 />
               </div>
 
-              <h3 className="font-display font-bold text-sm sm:text-base text-white group-hover:text-[#98BAFF] transition-colors leading-snug text-center w-full">
+              <h3 className="font-display font-bold text-sm sm:text-base text-white group-hover:text-[#C9C2E3] transition-colors leading-snug text-center w-full">
                 {client.name}
               </h3>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>

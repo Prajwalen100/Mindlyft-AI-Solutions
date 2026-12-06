@@ -550,10 +550,10 @@ export function ServicesParticleHero({
       map: discTex,
       size: 0.07,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.65,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      color: new THREE.Color().setHex(0xe7e4f5, THREE.LinearSRGBColorSpace),
+      color: new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace),
     });
     const halo = new THREE.Points(rgeo, haloMat);
     const haloGroup = new THREE.Group();
@@ -561,9 +561,9 @@ export function ServicesParticleHero({
     haloGroup.add(halo);
     group.add(haloGroup);
 
-    const c1 = new THREE.Color().setHex(0x403a82, THREE.LinearSRGBColorSpace);
-    const c2 = new THREE.Color().setHex(0x544c9f, THREE.LinearSRGBColorSpace);
-    const c3 = new THREE.Color().setHex(0xe7e4f5, THREE.LinearSRGBColorSpace);
+    const c1 = new THREE.Color().setHex(0x5a3b8c, THREE.LinearSRGBColorSpace);
+    const c2 = new THREE.Color().setHex(0x8b7cc7, THREE.LinearSRGBColorSpace);
+    const c3 = new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace);
     const tc = new THREE.Color();
     const lv = new THREE.Vector3();
 
@@ -886,16 +886,16 @@ export function ServicesParticleHero({
     <section
       ref={heroRef}
       aria-label="Our services"
-      className="sh-hero relative w-full h-[100dvh] min-h-[640px] overflow-hidden text-white border-b border-white/10"
+      className="sh-hero relative w-full h-[100dvh] min-h-[640px] overflow-hidden text-white border-b border-[#3A3A52]/70"
       style={
         {
-          '--c1': '#403a82',
-          '--c2': '#544c9f',
-          '--c3': '#312c62',
-          '--c4': '#e7e4f5',
+          '--c1': '#5A3B8C',
+          '--c2': '#8B7CC7',
+          '--c3': '#2A1E4D',
+          '--c4': '#C9C2E3',
           fontFamily: 'Sora, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
           background:
-            'radial-gradient(80% 60% at 70% 45%, rgba(64, 58, 130, 0.35), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(49, 44, 98, 0.7), transparent 70%), #07051a',
+            'radial-gradient(80% 60% at 70% 45%, rgba(90, 59, 140, 0.35), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(42, 30, 77, 0.72), transparent 70%), #0E0B1D',
         } as React.CSSProperties
       }
     >
@@ -941,7 +941,7 @@ export function ServicesParticleHero({
           pointer-events: none;
         }
         .sh-bloom {
-          background: radial-gradient(circle, rgba(84, 76, 159, 0.55), transparent 65%);
+          background: radial-gradient(circle, rgba(139, 124, 199, 0.5), transparent 65%);
           filter: blur(28px);
         }
         .sh-bloom.sh-kick {
@@ -967,8 +967,8 @@ export function ServicesParticleHero({
           inset: 0;
           pointer-events: none;
           background:
-            linear-gradient(to top, rgba(7, 5, 26, 0.96) 0%, rgba(7, 5, 26, 0.8) 34%, transparent 62%),
-            radial-gradient(80% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+            linear-gradient(to top, rgba(14, 11, 29, 0.96) 0%, rgba(14, 11, 29, 0.8) 34%, transparent 62%),
+            radial-gradient(80% 70% at 50% 45%, transparent 55%, rgba(14, 11, 29, 0.75) 100%);
         }
         .sh-big {
           position: absolute;
@@ -1057,22 +1057,23 @@ export function ServicesParticleHero({
           transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
         }
         .sh-go {
-          background: var(--c2);
+          background: linear-gradient(90deg, #5A3B8C, #8B7CC7);
           color: #fff;
-          border: 1px solid rgba(231, 228, 245, 0.35);
-          box-shadow: 0 0 30px rgba(84, 76, 159, 0.7);
+          border: 1px solid rgba(201, 194, 227, 0.45);
+          box-shadow: 0 0 30px rgba(90, 59, 140, 0.65);
         }
         .sh-go:hover {
-          box-shadow: 0 0 50px rgba(231, 228, 245, 0.5);
+          box-shadow: 0 0 46px rgba(139, 124, 199, 0.65);
           transform: translateY(-1px);
         }
         .sh-ghost {
           color: #fff;
-          background: rgba(7, 5, 26, 0.4);
-          border: 1px solid rgba(231, 228, 245, 0.35);
+          background: rgba(42, 30, 77, 0.45);
+          border: 1px solid rgba(58, 58, 82, 0.9);
         }
         .sh-ghost:hover {
-          background: rgba(231, 228, 245, 0.1);
+          background: rgba(90, 59, 140, 0.35);
+          border-color: #8B7CC7;
         }
         @media (min-aspect-ratio: 11/10) {
           .sh-copy {
@@ -1095,8 +1096,8 @@ export function ServicesParticleHero({
           }
           .sh-veil {
             background:
-              linear-gradient(to right, rgba(7, 5, 26, 0.94) 0%, rgba(7, 5, 26, 0.82) 30%, rgba(7, 5, 26, 0.35) 52%, transparent 66%),
-              radial-gradient(80% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+              linear-gradient(to right, rgba(14, 11, 29, 0.95) 0%, rgba(14, 11, 29, 0.82) 30%, rgba(14, 11, 29, 0.35) 52%, transparent 66%),
+              radial-gradient(80% 70% at 50% 45%, transparent 55%, rgba(14, 11, 29, 0.75) 100%);
           }
         }
         @media (prefers-reduced-motion: reduce) {

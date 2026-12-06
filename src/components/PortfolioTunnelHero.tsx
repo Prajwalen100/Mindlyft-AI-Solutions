@@ -1,810 +1,497 @@
 import { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
-import aiLabImg from '../assets/images/dept_ai_lab_1795861592932.jpg';
-import appDevImg from '../assets/images/dept_app_dev_1796290020392.jpg';
-import devionxOpticsImg from '../assets/images/case_devionx_tech_1796293389598.jpg';
-import enterpriseGridImg from '../assets/images/case_enterprise_grid_1796293392150.jpg';
-import vrampAutoImg from '../assets/images/case_vramp_automation_1796293390649.jpg';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import humanHandImg from '../assets/images/human_hand_cutout.png';
+import roboticHandImg from '../assets/images/robotic_hand_cutout.png';
 
-interface PortfolioSlide {
-  num: string;
-  k: string;
-  h: string;
-  s: string;
-  c: number;
-  image: string;
+const KINETIC_PHRASES = [
+  { lead: 'Human intuition', tail: 'meets machine precision' },
+  { lead: 'Bold engineering', tail: 'built for tomorrow' },
+  { lead: 'Intelligent systems', tail: 'crafted at scale' },
+] as const;
+
+interface VortexParticle {
+  angle: number;
+  radius: number;
+  speed: number;
+  size: number;
+  alpha: number;
+  layer: number;
+  phase: number;
 }
 
-const TAU = Math.PI * 2;
-
-const SLIDES: PortfolioSlide[] = [
-  {
-    num: '01',
-    k: 'Innovation',
-    h: 'Ideas turned into AI products',
-    s: 'We research, prototype and launch new AI products with you, fast.',
-    c: 0xffc93c,
-    image: devionxOpticsImg,
-  },
-  {
-    num: '02',
-    k: 'IT Solutions',
-    h: 'Software and IT solutions',
-    s: 'Custom software, cloud and support, built with AI at the core.',
-    c: 0x4d9bff,
-    image: appDevImg,
-  },
-  {
-    num: '03',
-    k: 'AI Automation',
-    h: 'Automation that works for you',
-    s: 'AI agents and workflows that take over repetitive work across your teams.',
-    c: 0xb06bff,
-    image: vrampAutoImg,
-  },
-  {
-    num: '04',
-    k: 'Data & Analytics',
-    h: 'Data that explains itself',
-    s: 'Dashboards and predictions that turn company data into clear decisions.',
-    c: 0x38e1ff,
-    image: enterpriseGridImg,
-  },
-  {
-    num: '05',
-    k: 'Generative AI',
-    h: 'Assistants trained on your knowledge',
-    s: 'Chat and content assistants built on your own documents and data.',
-    c: 0xff6b8b,
-    image: aiLabImg,
-  },
-];
-
-const N = SLIDES.length;
-const GAP = 9;
-const SIDE = 3.25;
-const RS = 6;
-const NR = 14;
-const STAR_COUNT = 650;
-
-const side = (n: number) => (((n % 2) + 2) % 2 ? SIDE : -SIDE);
-const smoothstep = (p: number) => p * p * (3 - 2 * p);
-
-function drawRectCoverImage(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  sx: number,
-  sy: number,
-  w: number,
-  h: number
-) {
-  const iw = img.naturalWidth;
-  const ih = img.naturalHeight;
-  if (!iw || !ih) return;
-  const scale = Math.max(w / iw, h / ih);
-  const dw = iw * scale;
-  const dh = ih * scale;
-  const dx = sx + (w - dw) * 0.5;
-  const dy = sy + (h - dh) * 0.5;
-  ctx.drawImage(img, dx, dy, dw, dh);
-}
-
-function drawCardTexture(
-  ctx: CanvasRenderingContext2D,
-  p: PortfolioSlide,
-  i: number,
-  img?: HTMLImageElement
-) {
-  const W = 768;
-  const Hh = 480;
-  const cut = 38;
-  const col = `#${new THREE.Color().setHex(p.c, THREE.LinearSRGBColorSpace).getHexString(THREE.LinearSRGBColorSpace)}`;
-
-  const traceFrame = (inset = 0) => {
-    const c = Math.max(8, cut - inset * 0.4);
-    ctx.beginPath();
-    ctx.moveTo(c + inset, inset);
-    ctx.lineTo(W - inset, inset);
-    ctx.lineTo(W - inset, Hh - c - inset);
-    ctx.lineTo(W - c - inset, Hh - inset);
-    ctx.lineTo(inset, Hh - inset);
-    ctx.lineTo(inset, c + inset);
-    ctx.closePath();
-  };
-
-  ctx.clearRect(0, 0, W, Hh);
-  ctx.save();
-  traceFrame();
-  ctx.clip();
-
-  // Deep cyber glass base gradient fallback
-  const g = ctx.createLinearGradient(0, 0, W, Hh);
-  g.addColorStop(0, '#0e1530');
-  g.addColorStop(0.55, '#070b1a');
-  g.addColorStop(1, '#03050c');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, Hh);
-
-  // Full-card realistic dark futuristic image
-  if (img && img.complete && img.naturalWidth > 0) {
-    drawRectCoverImage(ctx, img, 0, 0, W, Hh);
-  }
-
-  // Subtle ambient neon color glow to harmonize image with tunnel palette
-  const glow = ctx.createRadialGradient(W * 0.72, Hh * 0.42, 0, W * 0.72, Hh * 0.42, 460);
-  glow.addColorStop(0, `${col}2a`);
-  glow.addColorStop(0.6, `${col}0e`);
-  glow.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, Hh);
-
-  // Subtle readability feather behind top-left HUD badge and bottom-left title
-  const topLeftFade = ctx.createRadialGradient(135, 54, 12, 135, 54, 240);
-  topLeftFade.addColorStop(0, 'rgba(4, 7, 18, 0.72)');
-  topLeftFade.addColorStop(1, 'rgba(4, 7, 18, 0)');
-  ctx.fillStyle = topLeftFade;
-  ctx.fillRect(0, 0, W, Hh);
-
-  const bottomFade = ctx.createLinearGradient(0, Hh * 0.42, 0, Hh);
-  bottomFade.addColorStop(0, 'rgba(4, 7, 18, 0)');
-  bottomFade.addColorStop(0.55, 'rgba(4, 7, 18, 0.54)');
-  bottomFade.addColorStop(1, 'rgba(3, 5, 14, 0.9)');
-  ctx.fillStyle = bottomFade;
-  ctx.fillRect(0, 0, W, Hh);
-
-  // Light holographic grid & scanlines over the card surface
-  ctx.strokeStyle = `${col}14`;
-  ctx.lineWidth = 1;
-  for (let x = 0; x < W; x += 32) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, Hh);
-    ctx.stroke();
-  }
-  for (let y = 0; y < Hh; y += 32) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(W, y);
-    ctx.stroke();
-  }
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
-  for (let y = 0; y < Hh; y += 4) {
-    ctx.fillRect(0, y, W, 1);
-  }
-
-  // Top-left glass specular highlight
-  const sheen = ctx.createLinearGradient(0, 0, W * 0.55, Hh * 0.5);
-  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.1)');
-  sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
-  sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, W, Hh);
-
-  // Top HUD status + index tag
-  ctx.fillStyle = col;
-  ctx.beginPath();
-  ctx.arc(52, 52, 5, 0, TAU);
-  ctx.fill();
-  ctx.fillStyle = '#ffffffcc';
-  ctx.font = '600 14px Sora,system-ui,sans-serif';
-  ctx.fillText(`MINDLYFT // ${p.num}`, 68, 57);
-
-  // Card title
-  ctx.fillStyle = '#fff';
-  ctx.font = '400 38px Sora,system-ui,sans-serif';
-  ctx.fillText(p.k, 44, Hh - 68);
-
-  // Progress underline
-  ctx.fillStyle = '#ffffff24';
-  ctx.fillRect(44, Hh - 42, 300, 3);
-  ctx.fillStyle = col;
-  ctx.fillRect(44, Hh - 42, 90 + i * 42, 3);
-  ctx.restore();
-
-  // Inner glass bezel border
-  traceFrame(10);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // Crisp outer chamfer border
-  traceFrame();
-  ctx.strokeStyle = `${col}c8`;
-  ctx.lineWidth = 2.2;
-  ctx.stroke();
-
-  // Glowing corner brackets
-  ctx.strokeStyle = col;
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(cut, 2);
-  ctx.lineTo(132, 2);
-  ctx.moveTo(2, cut);
-  ctx.lineTo(2, 118);
-  ctx.moveTo(W - cut, Hh - 2);
-  ctx.lineTo(W - 132, Hh - 2);
-  ctx.moveTo(W - 2, Hh - cut);
-  ctx.lineTo(W - 2, Hh - 118);
-  ctx.stroke();
-}
-
-function createOctagonalGeo(halfW: number, yBottom: number, yTop: number, bevel: number) {
-  const pts = [
-    [-halfW + bevel, yBottom],
-    [halfW - bevel, yBottom],
-    [halfW, yBottom + bevel],
-    [halfW, yTop - bevel],
-    [halfW - bevel, yTop],
-    [-halfW + bevel, yTop],
-    [-halfW, yTop - bevel],
-    [-halfW, yBottom + bevel],
-  ];
-  return new THREE.BufferGeometry().setFromPoints(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)));
+interface DataStreak {
+  angle: number;
+  dist: number;
+  len: number;
+  speed: number;
+  alpha: number;
 }
 
 export function PortfolioTunnelHero() {
   const heroRef = useRef<HTMLElement | null>(null);
-  const mountRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const prefersReduced = useReducedMotion();
 
-  const [displayedSlide, setDisplayedSlide] = useState(0);
-  const [textOut, setTextOut] = useState(false);
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const pointerRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
 
-  const shownRef = useRef(0);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Scroll-linked subtle depth zoom without detaching arms from viewport edges
+  const haloScrollScale = useTransform(scrollYProgress, [0, 0.75], [1, 1.12]);
+  const handsScrollY = useTransform(scrollYProgress, [0, 0.75], ['0px', '28px']);
 
   useEffect(() => {
+    if (prefersReduced) return;
+    const timer = window.setInterval(() => {
+      setPhraseIdx((prev) => (prev + 1) % KINETIC_PHRASES.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [prefersReduced]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
     const heroEl = heroRef.current;
-    const container = mountRef.current;
-    if (!heroEl || !container) return;
+    if (!canvas || !heroEl) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = 0;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isVisible = true;
 
-    const isSoftwareGl = (() => {
-      try {
-        const probe = document.createElement('canvas').getContext('webgl2');
-        if (!probe) return true;
-        const ext = probe.getExtension('WEBGL_debug_renderer_info');
-        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
-        const gpu = String(probe.getParameter(param));
-        probe.getExtension('WEBGL_lose_context')?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-      } catch {
-        return true;
-      }
-    })();
+    const particles: VortexParticle[] = Array.from({ length: 180 }, (_, idx) => ({
+      angle: (idx / 180) * Math.PI * 2 + Math.random() * 0.5,
+      radius: 0.45 + Math.random() * 1.15,
+      speed: (0.14 + Math.random() * 0.34) * (idx % 2 === 0 ? 1 : -1),
+      size: 0.8 + Math.random() * 2.1,
+      alpha: 0.28 + Math.random() * 0.65,
+      layer: idx % 3,
+      phase: Math.random() * Math.PI * 2,
+    }));
 
-    // Match Three.js r128 color & tone pipeline strictly
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
-        alpha: true,
-        powerPreference: 'high-performance',
-      });
-    } catch {
-      return;
-    }
-    renderer.toneMapping = THREE.NoToneMapping;
-    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x040614, 0);
+    const streaks: DataStreak[] = Array.from({ length: 28 }, (_, idx) => ({
+      angle: (idx / 28) * Math.PI * 2 + Math.random() * 0.25,
+      dist: 0.25 + Math.random() * 0.9,
+      len: 18 + Math.random() * 38,
+      speed: 0.35 + Math.random() * 0.55,
+      alpha: 0.16 + Math.random() * 0.35,
+    }));
 
-    const canvasEl = renderer.domElement;
-    canvasEl.style.position = 'absolute';
-    canvasEl.style.inset = '0';
-    canvasEl.style.width = '100%';
-    canvasEl.style.height = '100%';
-    canvasEl.style.display = 'block';
-    container.appendChild(canvasEl);
-
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x040614, 0.036);
-
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-
-    const glowCanvas = document.createElement('canvas');
-    glowCanvas.width = 128;
-    glowCanvas.height = 128;
-    const gx = glowCanvas.getContext('2d');
-    if (gx) {
-      const gg = gx.createRadialGradient(64, 64, 0, 64, 64, 64);
-      gg.addColorStop(0, 'rgba(255,255,255,1)');
-      gg.addColorStop(0.35, 'rgba(255,255,255,.35)');
-      gg.addColorStop(1, 'rgba(255,255,255,0)');
-      gx.fillStyle = gg;
-      gx.fillRect(0, 0, 128, 128);
-    }
-    const glowTex = new THREE.CanvasTexture(glowCanvas);
-
-    // Crisp radial dot texture for futuristic warp particles
-    const dotCanvas = document.createElement('canvas');
-    dotCanvas.width = 64;
-    dotCanvas.height = 64;
-    const dtx = dotCanvas.getContext('2d');
-    if (dtx) {
-      const dg = dtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      dg.addColorStop(0, 'rgba(255,255,255,1)');
-      dg.addColorStop(0.4, 'rgba(255,255,255,0.55)');
-      dg.addColorStop(1, 'rgba(255,255,255,0)');
-      dtx.fillStyle = dg;
-      dtx.fillRect(0, 0, 64, 64);
-    }
-    const dotTex = new THREE.CanvasTexture(dotCanvas);
-
-    const cardGeo = new THREE.PlaneGeometry(4.4, 2.75);
-    const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-
-    let disposed = false;
-
-    const cards = SLIDES.map((p, i) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 768;
-      canvas.height = 480;
-      const ctx = canvas.getContext('2d')!;
-
-      const img = new Image();
-      img.decoding = 'async';
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.anisotropy = maxAniso;
-
-      img.onload = () => {
-        if (disposed) return;
-        drawCardTexture(ctx, p, i, img);
-        tex.needsUpdate = true;
-      };
-      img.src = p.image;
-
-      drawCardTexture(ctx, p, i, img);
-
-      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 1 });
-      const mesh = new THREE.Mesh(cardGeo, mat);
-
-      const spriteMat = new THREE.SpriteMaterial({
-        map: glowTex,
-        color: new THREE.Color().setHex(p.c, THREE.LinearSRGBColorSpace),
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        opacity: 0.46,
-      });
-      const gl = new THREE.Sprite(spriteMat);
-      gl.scale.set(9.4, 6.6, 1);
-      gl.position.z = -0.12;
-      mesh.add(gl);
-
-      mesh.rotation.y = -side(i) * 0.085;
-      scene.add(mesh);
-      return { m: mesh, mat, t: tex, k: canvas, ctx, p, i, img, gl, glMat: spriteMat };
-    });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (disposed) return;
-        cards.forEach((c) => {
-          drawCardTexture(c.ctx, c.p, c.i, c.img);
-          c.t.needsUpdate = true;
-        });
-      });
-    }
-
-    // Chamfered octagonal cyber-corridor rings + inner HUD contour rings
-    const octGeo = createOctagonalGeo(8.5, -4.5, 3.8, 1.45);
-    const innerOctGeo = createOctagonalGeo(8.15, -4.18, 3.48, 1.35);
-
-    const rings = Array.from({ length: NR }, () => {
-      const mat = new THREE.LineBasicMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.52,
-      });
-      const innerMat = new THREE.LineBasicMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.18,
-      });
-      const line = new THREE.LineLoop(octGeo, mat);
-      const innerLine = new THREE.LineLoop(innerOctGeo, innerMat);
-      innerLine.position.z = -0.45;
-      scene.add(line);
-      scene.add(innerLine);
-      return { line, mat, innerLine, innerMat };
-    });
-
-    // 4 Longitudinal corner laser guide rails
-    const railPoints: THREE.Vector3[] = [];
-    const railCorners = [
-      [-8.5, 3.8 - 1.45],
-      [8.5, 3.8 - 1.45],
-      [-8.5, -4.5 + 1.45],
-      [8.5, -4.5 + 1.45],
-    ];
-    railCorners.forEach(([x, y]) => {
-      railPoints.push(new THREE.Vector3(x, y, 10));
-      railPoints.push(new THREE.Vector3(x, y, -NR * RS));
-    });
-    const railGeo = new THREE.BufferGeometry().setFromPoints(railPoints);
-    const railMat = new THREE.LineBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.14,
-    });
-    const rails = new THREE.LineSegments(railGeo, railMat);
-    scene.add(rails);
-
-    // Warp starfield / cyber data particles streaming through the tunnel
-    const starPositions = new Float32Array(STAR_COUNT * 3);
-    for (let i = 0; i < STAR_COUNT; i++) {
-      const angle = Math.random() * TAU;
-      const rad = 2.8 + Math.random() * 6.5;
-      starPositions[i * 3] = Math.cos(angle) * rad * 1.35;
-      starPositions[i * 3 + 1] = Math.sin(angle) * rad * 0.72 - 0.35;
-      starPositions[i * 3 + 2] = 8 - Math.random() * 82;
-    }
-    const starGeo = new THREE.BufferGeometry();
-    const starPosAttr = new THREE.BufferAttribute(starPositions, 3);
-    starPosAttr.setUsage(THREE.DynamicDrawUsage);
-    starGeo.setAttribute('position', starPosAttr);
-    const starMat = new THREE.PointsMaterial({
-      map: dotTex,
-      size: 0.14,
-      transparent: true,
-      opacity: 0.75,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      color: new THREE.Color().setHex(SLIDES[0].c, THREE.LinearSRGBColorSpace),
-    });
-    const stars = new THREE.Points(starGeo, starMat);
-    scene.add(stars);
-
-    const grid = new THREE.GridHelper(130, 110, 0xffffff, 0xffffff);
-    grid.position.y = -4.5;
-    const gridMat = grid.material as THREE.LineBasicMaterial;
-    gridMat.transparent = true;
-    gridMat.opacity = 0.11;
-    scene.add(grid);
-
-    const pal = new THREE.Color().setHex(SLIDES[0].c, THREE.LinearSRGBColorSpace);
-    const targetCol = new THREE.Color();
-
-    let cur = 0;
-    let elapsed = 0;
-    let boostVel = 0;
-    let textSwapId: number | null = null;
-    let mx = 0;
-    let my = 0;
-    let swipeStartX: number | null = null;
-    let frameId = 0;
-    let lastW = 0;
-    let lastH = 0;
-
-    const setActiveSlide = (nextIdx: number) => {
-      const a = ((nextIdx % N) + N) % N;
-      if (a === shownRef.current) return;
-      shownRef.current = a;
-      setTextOut(true);
-      if (textSwapId !== null) window.clearTimeout(textSwapId);
-      textSwapId = window.setTimeout(() => {
-        if (disposed) return;
-        setDisplayedSlide(a);
-        setTextOut(false);
-      }, 240);
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = heroEl.clientWidth || window.innerWidth;
+      height = heroEl.clientHeight || window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const nudge = (delta: number) => {
-      boostVel += delta * 2.4;
-    };
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') {
-        nudge(1);
-      }
-      if (e.key === 'ArrowLeft') {
-        nudge(-1);
-      }
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      swipeStartX = e.clientX;
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      if (swipeStartX !== null && Math.abs(e.clientX - swipeStartX) > 50) {
-        nudge(e.clientX < swipeStartX ? 1 : -1);
-      }
-      swipeStartX = null;
-    };
+    resize();
+    window.addEventListener('resize', resize);
 
     const onPointerMove = (e: PointerEvent) => {
-      mx = e.clientX / Math.max(window.innerWidth, 1) - 0.5;
-      my = e.clientY / Math.max(window.innerHeight, 1) - 0.5;
-    };
-
-    const updateSize = () => {
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
-      if (w <= 0 || h <= 0) return;
-      if (w === lastW && h === lastH) return;
-      lastW = w;
-      lastH = h;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-
-    updateSize();
-    if (!isSoftwareGl) {
-      renderer.compile(scene, camera);
-    }
-
-    const resizeObserver = new ResizeObserver(updateSize);
-    resizeObserver.observe(container);
-    window.addEventListener('resize', updateSize);
-    window.addEventListener('keydown', onKeyDown);
-    heroEl.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-
-    const clock = new THREE.Clock();
-
-    function afterDraw(cb: () => void) {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
-      if (!gl || typeof gl.fenceSync !== 'function') {
-        frameId = window.setTimeout(cb, 80);
-        return;
-      }
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      let polls = 0;
-      const poll = () => {
-        if (disposed) return;
-        polls += 1;
-        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (state === gl.UNSIGNALED && polls < 30) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
-    }
-
-    const stepFrame = () => {
-      if (disposed) return;
-
-      const dt = Math.min(clock.getDelta(), 0.05);
       const rect = heroEl.getBoundingClientRect();
-      const inView =
-        !document.hidden &&
-        rect.width > 0 &&
-        rect.height > 0 &&
-        rect.bottom > 0 &&
-        rect.top < window.innerHeight;
+      pointerRef.current.tx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 34;
+      pointerRef.current.ty = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 24;
+    };
 
-      if (inView) {
-        updateSize();
-        elapsed += dt;
+    heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
 
-        // Continuous, steady forward tunnel flow (no stop-and-go tick)
-        const advance = still ? 0 : dt * 0.42 + boostVel * dt;
-        if (!still) {
-          cur += advance;
-          boostVel *= Math.exp(-dt * 4.5);
-        }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(heroEl);
 
-        const nearestSlide = ((Math.round(cur) % N) + N) % N;
-        if (nearestSlide !== shownRef.current) {
-          setActiveSlide(nearestSlide);
-        }
+    const draw = (now: number) => {
+      const t = now * 0.001;
 
-        targetCol.setHex(SLIDES[shownRef.current].c, THREE.LinearSRGBColorSpace);
-        pal.lerp(targetCol, 1 - Math.exp(-dt * 4.2));
+      pointerRef.current.x += (pointerRef.current.tx - pointerRef.current.x) * 0.07;
+      pointerRef.current.y += (pointerRef.current.ty - pointerRef.current.y) * 0.07;
 
-        const f0 = Math.floor(cur);
-        const fr = cur - f0;
-        const w = (n: number) => side(((n % N) + N) % N);
-        const camX = w(f0) + (w(f0 + 1) - w(f0)) * smoothstep(fr);
-        const nar = camera.aspect < 1 ? 1.65 : 1;
+      ctx.clearRect(0, 0, width, height);
 
-        cards.forEach((c) => {
-          const r = (((c.i - cur + 1) % N) + N) % N - 1;
-          const nearFade = r < -0.22 ? Math.max(0, 1 - (-0.22 - r) / 0.55) : 1;
-          const hoverY = -0.08 + Math.sin(elapsed * 1.45 + c.i * 1.35) * 0.08;
-          c.m.position.set(side(c.i), hoverY, -r * GAP);
-          c.m.scale.setScalar(0.96);
-          c.m.rotation.y = -side(c.i) * 0.085 + mx * 0.06;
-          c.m.rotation.z = Math.sin(elapsed * 0.9 + c.i) * 0.015;
-          c.mat.color.setScalar(0.38 + 0.62 * Math.max(0, 1 - Math.abs(r) * 0.85));
-          c.mat.opacity = nearFade;
-          c.glMat.opacity = 0.48 * Math.max(0, 1 - Math.abs(r) * 0.78) * nearFade;
-        });
+      // Core anchor aligned directly between the two reaching hands
+      const cx = width * 0.5 + pointerRef.current.x * 0.5;
+      const cy = height * 0.58 + pointerRef.current.y * 0.4;
+      const baseR = Math.min(width * 0.28, height * 0.34);
 
-        rings.forEach(({ line, mat, innerLine, innerMat }, k) => {
-          const d = (((k * RS - cur * GAP) % (NR * RS)) + NR * RS) % (NR * RS);
-          const z = 6 - d;
-          line.position.set(0, 0, z);
-          innerLine.position.set(0, 0, z - 0.45);
-          const edgeFade = z > 1 ? Math.max(0, 1 - (z - 1) / 5) : 1;
-          mat.color.copy(pal);
-          mat.opacity = 0.52 * edgeFade;
-          innerMat.color.copy(pal);
-          innerMat.opacity = 0.18 * edgeFade;
-        });
+      // Synchronized handshake pulse (~4.8s cycle matching hand reach)
+      const cycle = (Math.sin(t * ((Math.PI * 2) / 4.8) - Math.PI * 0.5) + 1) * 0.5;
+      const contactFlash = Math.pow(cycle, 5);
 
-        // Stream warp stars smoothly forward along Z
-        const starSpeed = still ? 0 : Math.max(2.2, 6.5 + boostVel * 14) * dt;
-        for (let i = 0; i < STAR_COUNT; i++) {
-          const zi = i * 3 + 2;
-          starPositions[zi] += starSpeed;
-          if (starPositions[zi] > 10) {
-            starPositions[zi] -= 82;
-          }
-        }
-        starPosAttr.needsUpdate = true;
-        starMat.color.copy(pal);
+      // 1. Deep Futuristic Violet Ambient Glow (#0E0B1D -> #2A1E4D -> #5A3B8C)
+      const bgGlow = ctx.createRadialGradient(cx, cy, baseR * 0.05, cx, cy, baseR * 2.3);
+      bgGlow.addColorStop(0, `rgba(201, 194, 227, ${0.14 + contactFlash * 0.22})`);
+      bgGlow.addColorStop(0.24, `rgba(139, 124, 199, ${0.22 + contactFlash * 0.18})`);
+      bgGlow.addColorStop(0.5, 'rgba(90, 59, 140, 0.24)');
+      bgGlow.addColorStop(0.78, 'rgba(42, 30, 77, 0.20)');
+      bgGlow.addColorStop(1, 'rgba(14, 11, 29, 0)');
+      ctx.fillStyle = bgGlow;
+      ctx.fillRect(0, 0, width, height);
 
-        railMat.color.copy(pal);
-        gridMat.color.copy(pal);
-        heroEl.style.setProperty('--g', `#${pal.getHexString(THREE.LinearSRGBColorSpace)}`);
+      // 2. Futuristic Perspective Hyperspace Floor Grid (#3A3A52 & #5A3B8C)
+      const horizonY = height * 0.62;
+      const floorH = height - horizonY;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, horizonY, width, floorH);
+      ctx.clip();
 
-        camera.position.set(camX * 0.9 + mx * 1.1, 0.52 - my * 0.45, 9.6 * nar);
-        camera.lookAt(camX * 0.9, -0.18, -20);
-
-        renderer.render(scene, camera);
+      // Radiating perspective longitude lines
+      const numRays = 20;
+      for (let i = -numRays; i <= numRays; i++) {
+        const spread = i / numRays;
+        const bottomX = cx + spread * width * 1.45;
+        const grad = ctx.createLinearGradient(cx, horizonY, bottomX, height);
+        grad.addColorStop(0, 'rgba(139, 124, 199, 0)');
+        grad.addColorStop(0.35, 'rgba(90, 59, 140, 0.26)');
+        grad.addColorStop(1, 'rgba(58, 58, 82, 0.06)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx + spread * 40, horizonY);
+        ctx.lineTo(bottomX, height);
+        ctx.stroke();
       }
 
-      if (isSoftwareGl) {
-        afterDraw(stepFrame);
-      } else {
-        frameId = window.requestAnimationFrame(stepFrame);
+      // Scrolling horizontal depth grid lines
+      const gridLines = 12;
+      const scrollPhase = prefersReduced ? 0 : (t * 0.42) % 1;
+      for (let i = 0; i < gridLines; i++) {
+        const p = (i + scrollPhase) / gridLines;
+        const eased = Math.pow(p, 2.2);
+        const y = horizonY + eased * floorH;
+        const alpha = Math.sin(p * Math.PI) * 0.34;
+        ctx.strokeStyle = `rgba(139, 124, 199, ${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Glowing horizon laser line
+      const horizonGrad = ctx.createLinearGradient(0, horizonY, width, horizonY);
+      horizonGrad.addColorStop(0, 'rgba(14, 11, 29, 0)');
+      horizonGrad.addColorStop(0.3, 'rgba(90, 59, 140, 0.35)');
+      horizonGrad.addColorStop(0.5, `rgba(201, 194, 227, ${0.42 + contactFlash * 0.4})`);
+      horizonGrad.addColorStop(0.7, 'rgba(90, 59, 140, 0.35)');
+      horizonGrad.addColorStop(1, 'rgba(14, 11, 29, 0)');
+      ctx.strokeStyle = horizonGrad;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      ctx.lineTo(width, horizonY);
+      ctx.stroke();
+
+      // 3. Expanding Handshake Shockwave Ripples from Center Convergence Point
+      for (let w = 0; w < 2; w++) {
+        const waveProg = prefersReduced ? 0.35 : ((t * 0.42 + w * 0.5) % 1);
+        const waveR = baseR * (0.2 + waveProg * 1.45);
+        const waveAlpha = (1 - waveProg) * (0.24 + contactFlash * 0.25);
+        ctx.beginPath();
+        ctx.arc(cx, cy, waveR, 0, Math.PI * 2);
+        ctx.strokeStyle =
+          w === 0
+            ? `rgba(201, 194, 227, ${waveAlpha})`
+            : `rgba(139, 124, 199, ${waveAlpha * 0.85})`;
+        ctx.lineWidth = 1.6 - waveProg * 0.9;
+        ctx.stroke();
+      }
+
+      // 4. Multi-Axis Futuristic Gyroscopic Orbital Rings
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Outer segmented precision ring
+      ctx.save();
+      ctx.rotate(prefersReduced ? 0 : t * 0.14);
+      ctx.strokeStyle = 'rgba(201, 194, 227, 0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([12, 10, 4, 10]);
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 1.18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Tilted elliptical HUD orbital 1
+      ctx.save();
+      ctx.rotate(0.32 + (prefersReduced ? 0 : Math.sin(t * 0.35) * 0.08));
+      ctx.scale(1, 0.42);
+      ctx.strokeStyle = 'rgba(139, 124, 199, 0.38)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([18, 12]);
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 1.25, t * 0.4, t * 0.4 + Math.PI * 1.65);
+      ctx.stroke();
+      ctx.restore();
+
+      // Tilted elliptical HUD orbital 2
+      ctx.save();
+      ctx.rotate(-0.32 - (prefersReduced ? 0 : Math.cos(t * 0.3) * 0.08));
+      ctx.scale(1, 0.42);
+      ctx.strokeStyle = 'rgba(201, 194, 227, 0.32)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([8, 14]);
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 1.05, -t * 0.5, -t * 0.5 + Math.PI * 1.5);
+      ctx.stroke();
+      ctx.restore();
+
+      // Inner reactor glow ring
+      const coreGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, baseR * (0.42 + contactFlash * 0.25));
+      coreGlow.addColorStop(0, `rgba(255, 255, 255, ${0.42 + contactFlash * 0.48})`);
+      coreGlow.addColorStop(0.28, `rgba(201, 194, 227, ${0.32 + contactFlash * 0.32})`);
+      coreGlow.addColorStop(0.62, 'rgba(139, 124, 199, 0.16)');
+      coreGlow.addColorStop(1, 'rgba(90, 59, 140, 0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 5. Electric Synapse Lightning Filaments Bridging Left & Right Hands
+      const arcSpan = Math.min(width * 0.16, 160);
+      for (let b = 0; b < 3; b++) {
+        ctx.beginPath();
+        const steps = 14;
+        for (let s = 0; s <= steps; s++) {
+          const frac = s / steps;
+          const x = -arcSpan + frac * arcSpan * 2;
+          const env = Math.sin(frac * Math.PI);
+          const jitter =
+            Math.sin(frac * 11 + t * (7 + b * 2.5) + b * 2) * (10 + contactFlash * 14) * env;
+          if (s === 0) ctx.moveTo(x, jitter);
+          else ctx.lineTo(x, jitter);
+        }
+        ctx.strokeStyle =
+          b === 0
+            ? `rgba(255, 255, 255, ${0.22 + contactFlash * 0.55})`
+            : `rgba(201, 194, 227, ${0.15 + contactFlash * 0.35})`;
+        ctx.lineWidth = b === 0 ? 1.8 : 1.0;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      // 6. Radiating Data Streaks
+      streaks.forEach((st, idx) => {
+        const progress = prefersReduced ? st.dist : (st.dist + t * st.speed) % 1.35;
+        const rStart = baseR * (0.18 + progress);
+        const rEnd = rStart + st.len * (0.5 + progress * 0.6);
+        const x1 = cx + Math.cos(st.angle) * rStart;
+        const y1 = cy + Math.sin(st.angle) * rStart;
+        const x2 = cx + Math.cos(st.angle) * rEnd;
+        const y2 = cy + Math.sin(st.angle) * rEnd;
+        const fade = Math.max(0, 1 - progress / 1.35);
+
+        ctx.strokeStyle =
+          idx % 2 === 0
+            ? `rgba(201, 194, 227, ${st.alpha * fade})`
+            : `rgba(139, 124, 199, ${st.alpha * fade})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+
+      // 7. Quantum Orbital Stardust Particles
+      particles.forEach((p, idx) => {
+        const a = p.angle + (prefersReduced ? 0 : t * p.speed);
+        const pulse = 0.55 + 0.45 * Math.sin(t * 2.2 + p.phase);
+        const rr = baseR * p.radius + Math.sin(t * 0.8 + p.phase) * 18;
+        const px = cx + Math.cos(a) * rr;
+        const py = cy + Math.sin(a) * rr * (0.72 + p.layer * 0.14);
+
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fillStyle =
+          idx % 3 === 0
+            ? `rgba(255, 255, 255, ${p.alpha * pulse})`
+            : idx % 3 === 1
+              ? `rgba(201, 194, 227, ${p.alpha * pulse})`
+              : `rgba(139, 124, 199, ${p.alpha * pulse})`;
+        ctx.fill();
+      });
+
+      if (!prefersReduced && isVisible) {
+        rafId = window.requestAnimationFrame(draw);
       }
     };
 
-    stepFrame();
+    draw(performance.now());
+    if (!prefersReduced) {
+      rafId = window.requestAnimationFrame(draw);
+    }
 
     return () => {
-      disposed = true;
-      if (textSwapId !== null) window.clearTimeout(textSwapId);
-      window.cancelAnimationFrame(frameId);
-      window.clearTimeout(frameId);
-      resizeObserver.disconnect();
-      window.removeEventListener('resize', updateSize);
-      window.removeEventListener('keydown', onKeyDown);
-      heroEl.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointermove', onPointerMove);
-
-      cardGeo.dispose();
-      glowTex.dispose();
-      dotTex.dispose();
-      octGeo.dispose();
-      innerOctGeo.dispose();
-      railGeo.dispose();
-      railMat.dispose();
-      starGeo.dispose();
-      starMat.dispose();
-      grid.geometry.dispose();
-      gridMat.dispose();
-      cards.forEach((c) => {
-        c.t.dispose();
-        c.mat.dispose();
-        c.glMat.dispose();
-      });
-      rings.forEach((r) => {
-        r.mat.dispose();
-        r.innerMat.dispose();
-      });
-      renderer.dispose();
-      if (canvasEl.parentNode === container) {
-        container.removeChild(canvasEl);
-      }
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      heroEl.removeEventListener('pointermove', onPointerMove);
+      observer.disconnect();
     };
-  }, []);
+  }, [prefersReduced]);
 
-  const currentSlide = SLIDES[displayedSlide];
-
-  const handleExplorePortfolio = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const target = document.getElementById('portfolio-metrics');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const currentPhrase = KINETIC_PHRASES[phraseIdx];
 
   return (
     <section
       ref={heroRef}
       aria-label="Our portfolio"
-      className="relative w-full h-[100dvh] min-h-[600px] overflow-hidden bg-[#040614] text-[#f2f6fb]"
-      style={
-        {
-          '--g': '#ffc93c',
-          touchAction: 'pan-y',
-          fontFamily: 'Sora, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-          background:
-            'radial-gradient(68% 58% at 50% 42%, color-mix(in srgb, var(--g) 15%, #0a102b) 0%, #040614 64%, #02030a 100%)',
-        } as React.CSSProperties
-      }
+      className="relative w-full h-[100dvh] min-h-[680px] overflow-hidden bg-[#0E0B1D] text-white"
     >
-      {/* Full-Screen WebGL Cyber Tunnel Canvas */}
-      <div ref={mountRef} aria-hidden="true" className="absolute inset-0 w-full h-full z-0" />
+      {/* Living Futuristic Canvas: Perspective Cyber-Grid, Gyroscopic Rings, Synapse Arcs & Vortex */}
+      <motion.div
+        style={prefersReduced ? undefined : { scale: haloScrollScale }}
+        className="absolute inset-0 z-0 pointer-events-none origin-center"
+      >
+        <canvas ref={canvasRef} aria-hidden="true" className="w-full h-full block" />
+      </motion.div>
 
-      {/* Atmospheric Horizon Veil + Top Navbar Clear Feather */}
+      {/* Atmospheric Edge Vignette */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none z-[1]"
+        className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(4, 6, 20, 0.85) 0px, rgba(4, 6, 20, 0.42) 68px, transparent 130px), linear-gradient(to top, rgba(4, 6, 20, 0.94) 0%, rgba(4, 6, 20, 0.72) 24%, transparent 56%), radial-gradient(62% 38% at 50% 104%, color-mix(in srgb, var(--g) 28%, transparent), transparent 100%)',
+            'linear-gradient(to bottom, rgba(14, 11, 29, 0.78) 0px, transparent 130px), linear-gradient(to top, rgba(14, 11, 29, 0.94) 0%, rgba(14, 11, 29, 0.42) 24%, transparent 52%)',
         }}
       />
 
-      {/* Clean Copy Overlay */}
-      <div
-        aria-live="polite"
-        className="absolute inset-0 z-[3] flex flex-col items-center justify-end text-center pointer-events-none"
-        style={{
-          padding: '40px 20px calc(44px + env(safe-area-inset-bottom, 0px))',
-        }}
-      >
-        <h1
-          className="pointer-events-auto m-0 font-normal tracking-[-0.02em] leading-[1.15] max-w-[28ch] text-[#f2f6fb]"
-          style={{
-            fontFamily: 'Sora, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-            fontSize: 'clamp(22px, 2.2vw, 32px)',
-            textShadow: '0 2px 24px rgba(0, 0, 0, 0.9)',
-            opacity: textOut ? 0 : 1,
-            filter: textOut ? 'blur(5px)' : 'none',
-            transform: textOut ? 'translateY(4px)' : 'none',
-            transition: 'opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease',
-          }}
+      {/* Top-Center Attractive Futuristic Portfolio Typography */}
+      <div className="relative z-[4] pt-24 sm:pt-28 px-5 flex flex-col items-center text-center pointer-events-none">
+        <motion.h1
+          initial={prefersReduced ? false : { opacity: 0, y: 18, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.06] max-w-4xl text-white [text-shadow:0_6px_32px_rgba(14,11,29,0.95)]"
         >
-          {currentSlide.h}
-        </h1>
+          Crafting Tomorrow’s{' '}
+          <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
+            Autonomous Intelligence
+          </span>
+        </motion.h1>
 
-        <p
-          className="pointer-events-auto max-w-[48ch] leading-[1.55] font-normal"
-          style={{
-            margin: '10px 0 0',
-            color: '#b8c4d8',
-            fontSize: 'clamp(13px, 1.05vw, 15px)',
-            textShadow: '0 2px 14px rgba(0, 0, 0, 0.9)',
-            transition: 'opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease',
-            opacity: textOut ? 0 : 1,
-            filter: textOut ? 'blur(5px)' : 'none',
-            transform: textOut ? 'translateY(4px)' : 'none',
-          }}
-        >
-          {currentSlide.s}
-        </p>
-
-        {/* Scroll Cue */}
-        <a
-          href="#portfolio-metrics"
-          onClick={handleExplorePortfolio}
-          className="pointer-events-auto mt-4 inline-flex flex-col items-center gap-1 text-[13px] font-medium text-white/80 hover:text-white transition-colors"
-        >
-          <span>Explore work</span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-4 h-4"
-            style={{ animation: 'ptfChevronNudge 1.8s ease-in-out infinite' }}
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </a>
+        <div className="mt-3 sm:mt-4 h-8 sm:h-10 flex items-center justify-center overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={currentPhrase.lead}
+              initial={prefersReduced ? false : { opacity: 0, y: 10, filter: 'blur(5px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={prefersReduced ? undefined : { opacity: 0, y: -10, filter: 'blur(5px)' }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-lg sm:text-2xl tracking-[-0.015em] leading-none [text-shadow:0_4px_20px_rgba(14,11,29,0.95)]"
+            >
+              <span className="font-medium text-[#C9C2E3]/85">{currentPhrase.lead}</span>{' '}
+              <span className="font-semibold text-white">{currentPhrase.tail}</span>
+            </motion.p>
+          </AnimatePresence>
+        </div>
       </div>
 
-      <style>{`
-        @keyframes ptfChevronNudge {
-          50% { transform: translateY(3px); }
-        }
-      `}</style>
+      {/* Left Full Human Arm Anchored Beyond Left Edge — Reaches Center for Handshake Contact */}
+      <motion.div
+        aria-hidden="true"
+        initial={prefersReduced ? false : { x: '-14%', opacity: 0 }}
+        animate={{ x: '0%', opacity: 1 }}
+        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        style={prefersReduced ? undefined : { y: handsScrollY }}
+        className="pointer-events-none select-none absolute -left-[10vw] top-[59%] sm:top-[58%] -translate-y-1/2 z-[2] w-[66vw]"
+      >
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  x: ['0%', '3.2%', '3.2%', '3.2%', '0%'],
+                  y: [0, -4, 6, -4, 0],
+                  rotate: [0, 1.2, -1.0, 1.2, 0],
+                }
+          }
+          transition={{
+            duration: 4.8,
+            times: [0, 0.32, 0.48, 0.64, 1],
+            repeat: Infinity,
+            ease: [0.45, 0, 0.55, 1],
+          }}
+          className="relative origin-left"
+        >
+          <img
+            src={humanHandImg}
+            alt=""
+            className="w-full h-auto object-contain select-none drop-shadow-[0_0_28px_rgba(90,59,140,0.42)]"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Right Full Cybernetic Arm Anchored Beyond Right Edge — Reaches Center for Handshake Contact */}
+      <motion.div
+        aria-hidden="true"
+        initial={prefersReduced ? false : { x: '14%', opacity: 0 }}
+        animate={{ x: '0%', opacity: 1 }}
+        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        style={prefersReduced ? undefined : { y: handsScrollY }}
+        className="pointer-events-none select-none absolute -right-[10vw] top-[59%] sm:top-[58%] -translate-y-1/2 z-[2] w-[66vw]"
+      >
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  x: ['0%', '-3.2%', '-3.2%', '-3.2%', '0%'],
+                  y: [0, -4, 6, -4, 0],
+                  rotate: [0, -1.2, 1.0, -1.2, 0],
+                }
+          }
+          transition={{
+            duration: 4.8,
+            times: [0, 0.32, 0.48, 0.64, 1],
+            repeat: Infinity,
+            ease: [0.45, 0, 0.55, 1],
+          }}
+          className="relative origin-right"
+        >
+          <img
+            src={roboticHandImg}
+            alt=""
+            className="w-full h-auto object-contain select-none drop-shadow-[0_0_28px_rgba(139,124,199,0.45)]"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Center Pulsing Synapse Flare Synchronized With Handshake Touch */}
+      {!prefersReduced && (
+        <motion.div
+          aria-hidden="true"
+          animate={{
+            scale: [0.7, 1.45, 1.55, 1.4, 0.7],
+            opacity: [0.22, 0.9, 0.95, 0.85, 0.22],
+          }}
+          transition={{
+            duration: 4.8,
+            times: [0, 0.32, 0.48, 0.64, 1],
+            repeat: Infinity,
+            ease: [0.45, 0, 0.55, 1],
+          }}
+          className="pointer-events-none absolute left-1/2 top-[57%] sm:top-[56%] -translate-x-1/2 -translate-y-1/2 z-[3] w-24 h-24 sm:w-36 sm:h-36 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(201,194,227,0.48) 28%, rgba(139,124,199,0.2) 58%, rgba(14,11,29,0) 75%)',
+          }}
+        />
+      )}
     </section>
   );
 }

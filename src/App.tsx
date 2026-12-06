@@ -77,6 +77,7 @@ function AppShell() {
     route.startsWith('/products/') ||
     route === '/services' ||
     route === '/rd' ||
+    route.startsWith('/departments/') ||
     route === '/team' ||
     route === '/login' ||
     route === '/register';

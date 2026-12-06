@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { AboutPurposeSection } from '../components/AboutPurposeSection';
 import { DirectionalGlide, PerspectiveFlipCard } from '../components/EurekaAnimations';
-import { SectionHeading } from '../components/MotionPrimitives';
 import { OurClientsSection } from '../components/OurClientsSection';
 import { PortfolioCollaborationsSection } from '../components/PortfolioCollaborationsSection';
 import { PortfolioTunnelHero } from '../components/PortfolioTunnelHero';
@@ -36,9 +35,9 @@ const PILLAR_ICONS: Record<CompanyPillarId, ComponentType<{ className?: string }
 const TRI_PILLAR_ORDER: CompanyPillarId[] = ['innovation', 'education', 'industry'];
 
 function renderMonogramGradient(accent: AboutTeamPerson['accent']) {
-  if (accent === 'purple') return 'from-[#5F37D7] to-[#815CF0]';
-  if (accent === 'blue') return 'from-[#447FE7] to-[#63A2FF]';
-  return 'from-[#5F37D7] to-[#447FE7]';
+  if (accent === 'purple') return 'from-[#5A3B8C] to-[#8B7CC7]';
+  if (accent === 'blue') return 'from-[#2A1E4D] to-[#8B7CC7]';
+  return 'from-[#5A3B8C] to-[#C9C2E3]';
 }
 
 interface HolographicPortraitCardProps {
@@ -56,14 +55,14 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
       tiltDirection={index % 2 === 0 ? 'left' : 'right'}
       className="h-full"
     >
-      <div className="group relative h-full rounded-3xl bg-gradient-to-b from-white/[0.06] to-[#0B102A]/90 border border-white/12 hover:border-[#63A2FF]/65 hover:shadow-2xl hover:shadow-[#5F37D7]/30 transition-all duration-300 overflow-hidden flex flex-col">
+      <div className="group relative h-full rounded-2xl bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D]/95 border border-[#3A3A52]/80 hover:border-[#8B7CC7] hover:shadow-xl hover:shadow-[#5A3B8C]/40 transition-all duration-300 overflow-hidden flex flex-col">
         {/* Futuristic Portrait Visual Frame */}
-        <div className="relative h-64 w-full overflow-hidden bg-[#090D24]">
+        <div className="relative h-44 w-full overflow-hidden bg-[#0E0B1D]">
           {imgFailed ? (
             <div
               className={`w-full h-full bg-gradient-to-br ${renderMonogramGradient(
                 person.accent
-              )} flex items-center justify-center font-display font-extrabold text-4xl text-white`}
+              )} flex items-center justify-center font-display font-extrabold text-3xl text-white`}
             >
               {person.initials}
             </div>
@@ -80,22 +79,22 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
           {/* Smooth Dark Gradient Vignette Blending Portrait into Card Body */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#090E27] via-[#090E27]/30 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-[#0E0B1D] via-[#0E0B1D]/30 to-transparent pointer-events-none"
           />
 
           {/* Subtle Holographic Top Border Accent */}
           <div
             aria-hidden="true"
-            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#63A2FF]/80 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
+            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C9C2E3]/80 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
           />
 
           {/* Overlay Identity Lockup */}
-          <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2">
+          <div className="absolute bottom-2.5 left-4 right-4 flex items-end justify-between gap-2">
             <div className="min-w-0">
-              <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#6EE7FF]">
+              <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#C9C2E3]">
                 {badgeLabel}
               </div>
-              <h4 className="font-display font-bold text-xl text-white leading-tight truncate">
+              <h4 className="font-display font-bold text-base sm:text-lg text-white leading-tight truncate">
                 {person.name}
               </h4>
             </div>
@@ -103,13 +102,13 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
         </div>
 
         {/* Credentials & Bio */}
-        <div className="p-6 flex-1 flex flex-col justify-between bg-[#090E27]/85">
+        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-[#0E0B1D]/90">
           <div>
-            <div className="text-xs font-semibold text-[#98BAFF] mb-1.5">{person.role}</div>
-            <div className="text-xs font-medium text-white/65 mb-3.5 pb-3 border-b border-white/10">
+            <div className="text-[11px] font-semibold text-[#C9C2E3] mb-1">{person.role}</div>
+            <div className="text-[11px] font-medium text-[#8B7CC7] mb-2.5 pb-2.5 border-b border-[#3A3A52]/70">
               {person.affiliation}
             </div>
-            <p className="text-sm text-white/80 leading-relaxed">{person.bio}</p>
+            <p className="text-xs text-[#C9C2E3]/85 leading-relaxed">{person.bio}</p>
           </div>
         </div>
       </div>
@@ -128,36 +127,57 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
   );
 
   return (
-    <div className="bg-[#040614] text-white overflow-x-hidden">
-      {/* 1. FULL-SCREEN 3D TUNNEL HERO */}
+    <div className="relative bg-[#0E0B1D] text-white overflow-x-clip">
+      {/* 1. KINETIC HUMAN + CYBERNETIC HANDS CONVERGENCE HERO */}
       <PortfolioTunnelHero />
 
       {/* 1B. VERIFIED PORTFOLIO IMPACT METRICS STRIP */}
       <section
         id="portfolio-metrics"
-        className="relative py-12 sm:py-14 bg-[#040614] border-b border-white/[0.07]"
+        className="relative py-12 sm:py-14 bg-[#0E0B1D] border-b border-[#3A3A52]/55 overflow-hidden"
       >
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[720px] h-[220px] rounded-full blur-3xl opacity-25"
+          style={{
+            background: 'radial-gradient(circle, #5A3B8C 0%, transparent 72%)',
+          }}
+        />
+        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {PORTFOLIO_IMPACT_METRICS.map((metric, idx) => (
             <motion.div
               key={metric.label}
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="relative rounded-2xl bg-white/[0.04] border border-white/12 px-6 py-5 text-center hover:border-[#6EE7FF]/50 transition-colors overflow-hidden"
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={prefersReduced ? undefined : { y: -3 }}
+              className="relative rounded-2xl bg-[#2A1E4D]/35 border border-[#3A3A52]/80 px-6 py-5 text-center hover:border-[#8B7CC7] transition-all overflow-hidden shadow-[0_12px_36px_-14px_rgba(90,59,140,0.4)]"
             >
               <div
                 aria-hidden="true"
-                className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[#63A2FF]/70 to-transparent"
+                className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[#C9C2E3]/80 to-transparent"
               />
-              <div className="font-display font-extrabold text-3xl sm:text-4xl bg-gradient-to-r from-white via-[#C3D7FF] to-[#6EE7FF] bg-clip-text text-transparent">
+              {!prefersReduced && (
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ x: ['-120%', '220%'] }}
+                  transition={{
+                    duration: 4.2,
+                    repeat: Infinity,
+                    delay: idx * 0.9,
+                    ease: 'easeInOut',
+                  }}
+                  className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C9C2E3]/[0.07] to-transparent skew-x-[-20deg]"
+                />
+              )}
+              <div className="font-display font-extrabold text-3xl sm:text-4xl bg-gradient-to-r from-white via-[#C9C2E3] to-[#8B7CC7] bg-clip-text text-transparent">
                 {metric.value}
               </div>
               <div className="font-display font-bold text-sm text-white mt-1">
                 {metric.label}
               </div>
-              <div className="text-xs text-white/60 mt-0.5">{metric.sublabel}</div>
+              <div className="text-xs text-[#C9C2E3]/70 mt-0.5">{metric.sublabel}</div>
             </motion.div>
           ))}
         </div>
@@ -167,37 +187,50 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
       <AboutPurposeSection id="about" variant="portfolio" onNavigate={onNavigate} />
 
       {/* 3. FUTURISTIC THREE-PILLAR MATRIX — Innovation · Education · Industry Solutions */}
-      <section id="journey" className="relative py-24 bg-[#06091E] text-white overflow-hidden">
+      <section id="journey" className="relative py-20 sm:py-24 bg-[#0E0B1D] text-white overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute -top-28 left-1/2 -translate-x-1/2 w-[760px] h-[360px] rounded-full blur-3xl opacity-25 pointer-events-none"
+          className="absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full blur-3xl opacity-30 pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, #5F37D7 0%, #447FE7 48%, transparent 72%)',
+            background: 'radial-gradient(circle, #5A3B8C 0%, #2A1E4D 52%, transparent 76%)',
           }}
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <SectionHeading
-            kicker="What MindLyft AI Works On"
-            title="Three Core Pillars of"
-            highlight="Applied Intelligence"
-            description="Every MindLyft AI initiative operates simultaneously across three connected engines: proprietary product innovation, practitioner-led AI education, and scalable enterprise engineering."
-            dark
-            align="center"
-            className="mb-10"
-          />
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mx-auto text-center mb-10"
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9C2E3]/80 mb-3">
+              What MindLyft AI Works On
+            </div>
+            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white mb-4">
+              Three Core Pillars of{' '}
+              <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
+                Applied Intelligence
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed">
+              Every MindLyft AI initiative operates simultaneously across three connected engines:
+              proprietary product innovation, practitioner-led AI education, and scalable
+              enterprise engineering.
+            </p>
+          </motion.div>
 
           {/* Futuristic Horizontal Neural Bus Linking All 3 Pillars */}
           <div className="hidden lg:block relative h-10 max-w-5xl mx-auto mb-4 pointer-events-none">
             <svg viewBox="0 0 1000 40" preserveAspectRatio="none" className="w-full h-full">
               <defs>
                 <linearGradient id="triBusGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#5F37D7" />
-                  <stop offset="50%" stopColor="#447FE7" />
-                  <stop offset="100%" stopColor="#6EE7FF" />
+                  <stop offset="0%" stopColor="#5A3B8C" />
+                  <stop offset="50%" stopColor="#8B7CC7" />
+                  <stop offset="100%" stopColor="#C9C2E3" />
                 </linearGradient>
               </defs>
-              <line x1="166" y1="16" x2="834" y2="16" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5" />
+              <line x1="166" y1="16" x2="834" y2="16" stroke="rgba(201,194,227,0.16)" strokeWidth="1.5" />
               <motion.line
                 x1="166"
                 y1="16"
@@ -213,15 +246,15 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
               {[166, 500, 834].map((xPos) => (
                 <g key={xPos}>
                   <line x1={xPos} y1="16" x2={xPos} y2="40" stroke="url(#triBusGrad)" strokeWidth="1.8" />
-                  <circle cx={xPos} cy="16" r="4.5" fill="#98BAFF" />
+                  <circle cx={xPos} cy="16" r="4.5" fill="#C9C2E3" />
                 </g>
               ))}
               {!prefersReduced && (
                 <>
-                  <circle r="4" fill="#6EE7FF">
+                  <circle r="4" fill="#C9C2E3">
                     <animateMotion dur="3s" repeatCount="indefinite" path="M166,16 L834,16" />
                   </circle>
-                  <circle r="3.5" fill="#A78BFA">
+                  <circle r="3.5" fill="#8B7CC7">
                     <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M834,16 L166,16" />
                   </circle>
                 </>
@@ -247,8 +280,8 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className={`relative rounded-3xl p-7 border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
                     isHighlighted
-                      ? 'bg-gradient-to-br from-[#121944] via-[#1C1A5C] to-[#261A6D] border-[#63A2FF]/75 -translate-y-2 shadow-2xl shadow-[#5F37D7]/40'
-                      : 'bg-gradient-to-br from-white/[0.06] via-[#0F1538]/80 to-white/[0.03] border-white/14 hover:border-[#63A2FF]/50'
+                      ? 'bg-gradient-to-br from-[#2A1E4D] via-[#5A3B8C]/60 to-[#0E0B1D] border-[#C9C2E3]/70 -translate-y-2 shadow-2xl shadow-[#8B7CC7]/40'
+                      : 'bg-gradient-to-br from-[#2A1E4D]/55 via-[#181235]/85 to-[#0E0B1D]/95 border-[#3A3A52]/80 hover:border-[#8B7CC7]'
                   }`}
                 >
                   {!prefersReduced && (
@@ -261,16 +294,16 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                         delay: idx * 1.1,
                         ease: 'easeInOut',
                       }}
-                      className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-[-20deg]"
+                      className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C9C2E3]/[0.08] to-transparent skew-x-[-20deg]"
                     />
                   )}
 
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3 mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5F37D7] to-[#447FE7] text-white flex items-center justify-center shadow-lg shadow-[#5F37D7]/35">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5A3B8C] to-[#8B7CC7] text-white flex items-center justify-center shadow-lg shadow-[#5A3B8C]/40">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="font-mono-tabular text-xs font-semibold text-[#98BAFF]">
+                      <span className="font-mono-tabular text-xs font-semibold text-[#C9C2E3]">
                         {orderBadge}
                       </span>
                     </div>
@@ -278,26 +311,28 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                     <h3 className="font-display font-bold text-2xl text-white mb-1">
                       {pillar.title}
                     </h3>
-                    <div className="text-xs font-semibold text-[#6EE7FF] mb-3.5">
+                    <div className="text-xs font-semibold text-[#8B7CC7] mb-3.5">
                       {pillar.subtitle}
                     </div>
-                    <p className="text-sm text-white/80 leading-relaxed mb-5">{pillar.summary}</p>
+                    <p className="text-sm text-[#C9C2E3]/85 leading-relaxed mb-5">
+                      {pillar.summary}
+                    </p>
 
-                    <ul className="space-y-2.5 pt-4 border-t border-white/12 mb-6">
+                    <ul className="space-y-2.5 pt-4 border-t border-[#3A3A52]/70 mb-6">
                       {pillar.highlights.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-white/85 leading-relaxed"
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#E4DFF5] leading-relaxed"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#63A2FF] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#8B7CC7] shrink-0 mt-0.5" />
                           <span>{point}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="relative z-10 pt-4 border-t border-white/12 flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-medium text-[#B8C7FF]">
+                  <div className="relative z-10 pt-4 border-t border-[#3A3A52]/70 flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-medium text-[#C9C2E3]/80">
                       {pillar.outcomeMetric}
                     </span>
                     <button
@@ -311,7 +346,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                               : '/services'
                         )
                       }
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#6EE7FF] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#C9C2E3] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <span>
                         {pillar.id === 'innovation'
@@ -334,32 +369,44 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
       <PortfolioCollaborationsSection />
 
       {/* 6. LEADERSHIP, EXECUTIVE DIRECTORS & ADVISORY BOARD WITH REAL PORTRAITS */}
-      <section className="relative py-24 bg-[#050819] overflow-hidden">
+      <section className="relative py-20 sm:py-24 bg-[#0E0B1D] overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute top-1/3 right-0 w-[480px] h-[480px] rounded-full blur-3xl opacity-15 pointer-events-none"
+          className="absolute top-1/3 right-0 w-[480px] h-[480px] rounded-full blur-3xl opacity-25 pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, #447FE7 0%, transparent 72%)',
+            background: 'radial-gradient(circle, #5A3B8C 0%, transparent 72%)',
           }}
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <SectionHeading
-            kicker="Leadership"
-            title="Visionaries &"
-            highlight="Executive Directors"
-            description="Meet the leadership guiding MindLyft AI across education, research, governance, and global enterprise transformation."
-            dark
-            align="center"
-            className="mb-14"
-          />
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mx-auto text-center mb-14"
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9C2E3]/80 mb-3">
+              Leadership
+            </div>
+            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white mb-4">
+              Visionaries &amp;{' '}
+              <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
+                Executive Directors
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed">
+              Meet the leadership guiding MindLyft AI across education, research, governance, and
+              global enterprise transformation.
+            </p>
+          </motion.div>
 
-          {/* Honorary Chairman Hero Spotlight Card */}
-          <DirectionalGlide from="bottom" className="mb-14">
-            <div className="rounded-3xl bg-gradient-to-br from-[#0F163D] via-[#16194E] to-[#231964] border border-[#63A2FF]/40 shadow-2xl shadow-[#5F37D7]/25 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-              <div className="lg:col-span-5 relative h-72 sm:h-80 lg:h-full min-h-[290px] bg-[#090D24] overflow-hidden">
+          {/* Honorary Chairman Hero Spotlight Card (Compact) */}
+          <DirectionalGlide from="bottom" className="mb-10 max-w-3xl mx-auto">
+            <div className="rounded-2xl bg-gradient-to-br from-[#2A1E4D]/90 via-[#1B133A]/95 to-[#0E0B1D] border border-[#8B7CC7]/55 shadow-xl shadow-[#5A3B8C]/30 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+              <div className="md:col-span-4 relative h-48 md:h-full min-h-[190px] bg-[#0E0B1D] overflow-hidden">
                 {chairmanImgFailed ? (
-                  <div className="w-full h-full bg-gradient-to-br from-[#5F37D7] to-[#447FE7] flex items-center justify-center font-display font-extrabold text-5xl text-white">
+                  <div className="w-full h-full bg-gradient-to-br from-[#5A3B8C] to-[#8B7CC7] flex items-center justify-center font-display font-extrabold text-4xl text-white">
                     {PORTFOLIO_HONORARY_CHAIRMAN.initials}
                   </div>
                 ) : (
@@ -373,43 +420,43 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                 )}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0F163D]/80 hidden lg:block pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#2A1E4D]/85 hidden md:block pointer-events-none"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0F163D] via-transparent to-transparent lg:hidden pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-t from-[#2A1E4D] via-transparent to-transparent md:hidden pointer-events-none"
                 />
               </div>
 
-              <div className="lg:col-span-7 p-7 sm:p-10">
-                <div className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#6EE7FF] mb-2">
+              <div className="md:col-span-8 p-5 sm:p-6">
+                <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-1">
                   {PORTFOLIO_HONORARY_CHAIRMAN.role}
                 </div>
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
+                <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white mb-1">
                   {PORTFOLIO_HONORARY_CHAIRMAN.name}
                 </h3>
-                <div className="text-xs sm:text-sm font-medium text-[#98BAFF] mb-5 pb-4 border-b border-white/12">
+                <div className="text-[11px] sm:text-xs font-medium text-[#8B7CC7] mb-3 pb-2.5 border-b border-[#3A3A52]/70">
                   {PORTFOLIO_HONORARY_CHAIRMAN.affiliation}
                 </div>
-                <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#EAE6FA] leading-relaxed">
                   {PORTFOLIO_HONORARY_CHAIRMAN.bio}
                 </p>
               </div>
             </div>
           </DirectionalGlide>
 
-          {/* Executive Founders & Directors (Real Portrait Holographic Cards) */}
-          <div>
-            <div className="flex flex-col items-center text-center border-b border-white/12 pb-4 mb-8 gap-1.5">
-              <span className="font-mono-tabular text-xs font-semibold text-[#6EE7FF]">
+          {/* Executive Founders & Directors (Compact Portrait Cards) */}
+          <div className="max-w-3xl mx-auto">
+            <div className="flex flex-col items-center text-center border-b border-[#3A3A52]/70 pb-3.5 mb-6 gap-1">
+              <span className="font-mono-tabular text-xs font-semibold text-[#C9C2E3]">
                 01 · Leadership
               </span>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-white">
                 Founder &amp; Executive Directors
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {PORTFOLIO_EXECUTIVE_LEADERS.map((leader, idx) => (
                 <HolographicPortraitCard
                   key={leader.id}

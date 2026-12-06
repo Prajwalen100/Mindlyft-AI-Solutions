@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react';
 
 interface AboutAuroraCanvasProps {
   className?: string;
+  palette?: 'default' | 'violet';
 }
 
 interface DriftNode {
@@ -15,7 +16,10 @@ interface DriftNode {
   hue: 'violet' | 'blue' | 'cyan';
 }
 
-export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
+export function AboutAuroraCanvas({
+  className = '',
+  palette = 'default',
+}: AboutAuroraCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReduced = useReducedMotion();
 
@@ -98,12 +102,20 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
       const t = timeMs * 0.001;
       ctx.clearRect(0, 0, width, height);
 
+      const isViolet = palette === 'violet';
+
       // 1. Flowing Aurora Ribbon Waves across canvas
-      const waveConfigs = [
-        { amp: height * 0.14, freq: 0.0042, speed: 0.55, yBase: height * 0.34, color: 'rgba(139, 92, 246, 0.22)', width: 1.8 },
-        { amp: height * 0.17, freq: 0.0034, speed: -0.42, yBase: height * 0.52, color: 'rgba(68, 127, 231, 0.24)', width: 2.0 },
-        { amp: height * 0.11, freq: 0.0052, speed: 0.68, yBase: height * 0.68, color: 'rgba(56, 189, 248, 0.18)', width: 1.4 },
-      ];
+      const waveConfigs = isViolet
+        ? [
+            { amp: height * 0.14, freq: 0.0042, speed: 0.55, yBase: height * 0.34, color: 'rgba(90, 59, 140, 0.28)', width: 1.8 },
+            { amp: height * 0.17, freq: 0.0034, speed: -0.42, yBase: height * 0.52, color: 'rgba(139, 124, 199, 0.25)', width: 2.0 },
+            { amp: height * 0.11, freq: 0.0052, speed: 0.68, yBase: height * 0.68, color: 'rgba(201, 194, 227, 0.18)', width: 1.4 },
+          ]
+        : [
+            { amp: height * 0.14, freq: 0.0042, speed: 0.55, yBase: height * 0.34, color: 'rgba(139, 92, 246, 0.22)', width: 1.8 },
+            { amp: height * 0.17, freq: 0.0034, speed: -0.42, yBase: height * 0.52, color: 'rgba(68, 127, 231, 0.24)', width: 2.0 },
+            { amp: height * 0.11, freq: 0.0052, speed: 0.68, yBase: height * 0.68, color: 'rgba(56, 189, 248, 0.18)', width: 1.4 },
+          ];
 
       for (let wIdx = 0; wIdx < waveConfigs.length; wIdx++) {
         const cfg = waveConfigs[wIdx];
@@ -127,13 +139,19 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
         const ribbonGrad = ctx.createLinearGradient(0, cfg.yBase - cfg.amp, 0, height);
         ribbonGrad.addColorStop(
           0,
-          wIdx === 0
-            ? 'rgba(95, 55, 215, 0.08)'
-            : wIdx === 1
-              ? 'rgba(68, 127, 231, 0.08)'
-              : 'rgba(56, 189, 248, 0.06)'
+          isViolet
+            ? wIdx === 0
+              ? 'rgba(90, 59, 140, 0.12)'
+              : wIdx === 1
+                ? 'rgba(139, 124, 199, 0.09)'
+                : 'rgba(201, 194, 227, 0.06)'
+            : wIdx === 0
+              ? 'rgba(95, 55, 215, 0.08)'
+              : wIdx === 1
+                ? 'rgba(68, 127, 231, 0.08)'
+                : 'rgba(56, 189, 248, 0.06)'
         );
-        ribbonGrad.addColorStop(1, 'rgba(8, 11, 26, 0)');
+        ribbonGrad.addColorStop(1, 'rgba(14, 11, 29, 0)');
         ctx.fillStyle = ribbonGrad;
         ctx.fill();
       }
@@ -173,7 +191,9 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
+            ctx.strokeStyle = isViolet
+              ? `rgba(201, 194, 227, ${alpha})`
+              : `rgba(125, 211, 252, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -183,8 +203,13 @@ export function AboutAuroraCanvas({ className = '' }: AboutAuroraCanvasProps) {
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const pulse = 0.65 + 0.35 * Math.sin(t * 2.1 + n.phase);
-        const rgb =
-          n.hue === 'violet'
+        const rgb = isViolet
+          ? n.hue === 'violet'
+            ? '90, 59, 140'
+            : n.hue === 'blue'
+              ? '139, 124, 199'
+              : '201, 194, 227'
+          : n.hue === 'violet'
             ? '167, 139, 250'
             : n.hue === 'blue'
               ? '96, 165, 250'
