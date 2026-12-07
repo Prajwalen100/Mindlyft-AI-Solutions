@@ -481,17 +481,18 @@ export const PRODUCTS: ProductItem[] = [
   {
     slug: 'department-monitoring-system',
     name: 'DEPARTMENT MONITORING SYSTEM',
-    category: 'Operational Visibility & Telemetry',
+    category: 'Department Management & Performance Monitoring',
     status: 'Coming Soon',
     shortDescription:
-      'An intelligent monitoring platform to track departmental activities, performance, and operational progress.',
+      'One workspace to run teams and track company-wide performance.',
     longDescription:
-      'Gain clear, real-time visibility across engineering, sales, support, and operations. The Department Monitoring System highlights milestone velocity, workload balance, and delivery bottlenecks without micromanagement.',
+      'Bring department dashboards, task and project tracking, team and individual KPIs, reports, and alerts together with role-based access.',
     modules: [
-      'Cross-Department Activity Matrix',
-      'Milestone & Deliverable Velocity Tracking',
-      'Automated Bottleneck & Escalation Alerts',
-      'Leadership Readiness Digests',
+      'Unified Dashboard Across Departments',
+      'Task and Project Tracking',
+      'Individual and Team KPI Monitoring',
+      'Reports and Alerts',
+      'Role-Based Access',
     ],
     targetUsers: ['Executive Leadership', 'Project Directors', 'Department Leads'],
     accentType: 'purple',

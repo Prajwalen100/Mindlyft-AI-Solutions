@@ -374,6 +374,8 @@ export function ProductStickyFeatureStack({
                 ? 'Education CRM Features'
                 : experience.slug === 'erp'
                   ? 'Institute ERP Features'
+                    : experience.slug === 'department-monitoring-system'
+                      ? 'Department Monitoring Features'
                 : 'Application Features'}
           </SectionKicker>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
@@ -383,6 +385,8 @@ export function ProductStickyFeatureStack({
                 ? 'Capture, Assign, and Follow Up'
                 : experience.slug === 'erp'
                   ? 'Manage Students, Fees, Courses, and Attendance'
+                    : experience.slug === 'department-monitoring-system'
+                      ? 'Track Departments, Tasks, and Performance'
               : `Built For How Teams Operate in ${experience.displayTitle}`}
           </h2>
           <p className="text-sm sm:text-base text-[#525B7A] leading-relaxed">
@@ -392,6 +396,8 @@ export function ProductStickyFeatureStack({
                 ? 'Explore the admissions tools for capturing enquiries, assigning leads, following up, and reaching prospective students.'
                 : experience.slug === 'erp'
                   ? 'Explore institute workflows for student management, fees, courses, batches, attendance, and Super Admin.'
+                    : experience.slug === 'department-monitoring-system'
+                      ? 'Explore the shared dashboard, task and project tracking, team KPIs, reports, alerts, and role-based access.'
               : `Explore the core capabilities inside ${experience.displayTitle} designed to eliminate manual chasing and keep every team aligned.`}
           </p>
         </div>

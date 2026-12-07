@@ -39,6 +39,7 @@ export function ProductDetailPage({
   const isEmellos = experience.slug === 'emellos';
   const isCrms = experience.slug === 'crms';
   const isErp = experience.slug === 'erp';
+  const isDepartmentMonitoring = experience.slug === 'department-monitoring-system';
   const otherProducts = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -164,6 +165,8 @@ export function ProductDetailPage({
                       ? 'Campaign Setup'
                       : isCrms || isErp
                         ? 'Setup Support'
+                        : isDepartmentMonitoring
+                          ? 'Setup Support'
                         : 'Guided Setup'}
                   </div>
                 </div>
@@ -178,6 +181,8 @@ export function ProductDetailPage({
                         ? 'Lead Capture'
                         : isErp
                           ? 'Institute Scope'
+                          : isDepartmentMonitoring
+                            ? 'Department Scope'
                           : 'Trial Access'}
                   </div>
                 </div>
@@ -212,7 +217,7 @@ export function ProductDetailPage({
                     src={experience.videoSrc}
                     autoPlay={!prefersReduced}
                     muted
-                    loop={!isEmellos && !isCrms && !isErp}
+                    loop={!isEmellos && !isCrms && !isErp && !isDepartmentMonitoring}
                     playsInline
                     preload="metadata"
                     className="w-full h-full object-cover object-center"
@@ -262,6 +267,8 @@ export function ProductDetailPage({
                   ? 'Admissions Workflow'
                   : isErp
                     ? 'Institute Operations'
+                    : isDepartmentMonitoring
+                      ? 'Department Operations'
                     : 'Workflow Transformation'}
             </SectionKicker>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
@@ -271,6 +278,8 @@ export function ProductDetailPage({
                   ? 'From Enquiry to Admission with CRM'
                   : isErp
                     ? 'One System for Life After Admission'
+                    : isDepartmentMonitoring
+                      ? 'One View Across Your Departments'
                     : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
             </h2>
             <p className="text-sm sm:text-base text-[#525B7A]">
@@ -280,6 +289,8 @@ export function ProductDetailPage({
                   ? 'See how one admissions CRM connects lead capture, counsellor assignment, follow-ups, and outreach.'
                   : isErp
                     ? 'Manage student and academic work alongside fee collection, invoices, and attendance in one institute system.'
+                    : isDepartmentMonitoring
+                      ? 'Track department dashboards, tasks, projects, KPIs, reports, and alerts from one shared workspace.'
                     : 'See how daily team coordination changes when scattered spreadsheets give way to one connected platform.'}
             </p>
           </div>
@@ -299,6 +310,8 @@ export function ProductDetailPage({
                         ? 'Scattered Enquiries · Manual Assignment · Missed Follow-Ups'
                         : isErp
                           ? 'Scattered Records · Manual Fee Tracking · Attendance Sheets'
+                          : isDepartmentMonitoring
+                            ? 'Siloed Updates · Disconnected Tasks · Separate Reports'
                           : 'Spreadsheets · Ad-hoc Chat · Manual Chasing'}
                   </p>
                 </div>
@@ -341,6 +354,8 @@ export function ProductDetailPage({
                         ? 'Multi-Channel Capture · Smart Assignment · Tracked Follow-Ups'
                         : isErp
                           ? 'Student Records · Fees & Invoices · Courses & Attendance'
+                          : isDepartmentMonitoring
+                            ? 'Shared Dashboard · Task Tracking · Team KPIs'
                           : 'One Console · Automated Sync · Live Clarity'}
                   </p>
                 </div>
@@ -401,6 +416,8 @@ export function ProductDetailPage({
                     ? 'CRM vs. Manual Admission Lead Tracking'
                     : isErp
                       ? 'ERP vs. Disconnected Institute Tools'
+                      : isDepartmentMonitoring
+                        ? 'Department Monitoring vs. Disconnected Tools'
                       : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
               </h2>
               <p className="text-sm text-[#A3AAB8]">
@@ -410,6 +427,8 @@ export function ProductDetailPage({
                     ? 'Capture and follow up on prospective students from one CRM instead of coordinating separate lead sources and communication channels.'
                     : isErp
                       ? 'Bring student administration, fees, courses, and attendance into one institute system.'
+                      : isDepartmentMonitoring
+                        ? 'Bring department dashboards, task and project tracking, performance KPIs, reports, and alerts into one workspace.'
                       : 'Built specifically for structured workflows without formula headaches.'}
               </p>
             </div>
@@ -420,7 +439,9 @@ export function ProductDetailPage({
                   <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-[#98A4C4]">
                     <th className="py-3.5 px-5 font-semibold">Capability</th>
                     <th className="py-3.5 px-5 font-semibold text-center">
-                      {isEmellos || isCrms || isErp ? 'Manual Tools' : 'Spreadsheets'}
+                      {isEmellos || isCrms || isErp || isDepartmentMonitoring
+                        ? 'Manual Tools'
+                        : 'Spreadsheets'}
                     </th>
                     <th className="py-3.5 px-5 font-semibold text-center text-[#7DD3FC]">
                       {experience.displayTitle}
@@ -558,6 +579,8 @@ export function ProductDetailPage({
                         ? 'For admissions teams managing more leads and follow-ups.'
                         : isErp
                           ? 'For institutes managing growing student and academic operations.'
+                          : isDepartmentMonitoring
+                            ? 'For organizations coordinating performance across departments.'
                           : 'Built for growing teams scaling operations & reporting.'}
                   </p>
                   <ul className="space-y-3 text-sm text-white mb-8">
@@ -594,6 +617,8 @@ export function ProductDetailPage({
                         ? 'Talk with our team about your admissions workflow and lead volume.'
                         : isErp
                           ? 'Talk with our team about your institute administration needs.'
+                          : isDepartmentMonitoring
+                            ? 'Talk with our team about department structure and monitoring needs.'
                           : 'Tailored VPC deployment, custom connectors & SLA.'}
                   </p>
                   <ul className="space-y-3 text-sm text-[#CBD5E1] mb-8">
@@ -741,6 +766,8 @@ export function ProductDetailPage({
                           ? `Lead setup: ${experience.setupTime}`
                           : isErp
                             ? `ERP setup: ${experience.setupTime}`
+                            : isDepartmentMonitoring
+                              ? `Department setup: ${experience.setupTime}`
                             : `Ready in ${experience.setupTime}`}
                     </span>
                   </span>
