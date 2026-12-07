@@ -295,11 +295,11 @@ export function DepartmentDetailPage({
                 <span>{detailCopy.heroKicker}</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl uppercase leading-[1.05] tracking-tight text-white text-balance mb-3">
+              <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl uppercase leading-[1.05] tracking-tight text-white text-balance mb-3">
                 {stageTitle}
               </h1>
 
-              <p className="font-display font-semibold text-base sm:text-lg text-[#8B7CC7] leading-snug mb-3">
+              <p className="font-display font-semibold text-sm sm:text-base text-[#8B7CC7] leading-snug mb-3">
                 {department.tagline}
               </p>
 
@@ -377,7 +377,7 @@ export function DepartmentDetailPage({
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-2">
               Division Blueprint
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white text-balance">
+            <h2 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-white text-balance">
               Research Scope, Outputs &amp; Standards
             </h2>
           </div>
@@ -394,7 +394,7 @@ export function DepartmentDetailPage({
               <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                 01 · Research &amp; Build
               </div>
-              <h3 className="font-display font-bold text-lg text-white mb-3">
+              <h3 className="font-display font-bold text-base text-white mb-3">
                 Core Focus Areas
               </h3>
               <ul className="space-y-2.5 text-sm text-[#C9C2E3]/90">
@@ -418,7 +418,7 @@ export function DepartmentDetailPage({
               <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                 02 · Production Outputs
               </div>
-              <h3 className="font-display font-bold text-lg text-white mb-3">
+              <h3 className="font-display font-bold text-base text-white mb-3">
                 Typical Deliverables
               </h3>
               <ul className="space-y-2.5 text-sm text-[#C9C2E3]/90">
@@ -442,7 +442,7 @@ export function DepartmentDetailPage({
               <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                 03 · Reliability Standards
               </div>
-              <h3 className="font-display font-bold text-lg text-white mb-3">
+              <h3 className="font-display font-bold text-base text-white mb-3">
                 Architecture Principles
               </h3>
               <ul className="space-y-2.5 text-sm text-[#C9C2E3]/90">
@@ -466,7 +466,7 @@ export function DepartmentDetailPage({
               <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
                 {department.title} Applications
               </div>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white text-balance">
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-white text-balance">
                 Specialized Focus Tracks
               </h2>
             </div>
@@ -510,7 +510,7 @@ export function DepartmentDetailPage({
                       <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                         Track 0{item.idx + 1} · {department.title}
                       </div>
-                      <h3 className="font-display font-extrabold text-base sm:text-lg text-white leading-snug">
+                      <h3 className="font-display font-extrabold text-sm sm:text-base text-white leading-snug">
                         {item.label}
                       </h3>
                     </div>
@@ -557,7 +557,7 @@ export function DepartmentDetailPage({
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
               {detailCopy.horizonKicker}
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white text-balance">
+            <h2 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-white text-balance">
               {detailCopy.horizonTitle}
             </h2>
           </div>
@@ -624,7 +624,7 @@ export function DepartmentDetailPage({
               <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3] mb-3">
                 Collaborate With {department.title}
               </div>
-              <h2 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight leading-[1.05] text-white text-balance mb-3">
+              <h2 className="font-display font-extrabold text-xl sm:text-3xl uppercase tracking-tight leading-[1.05] text-white text-balance mb-3">
                 {detailCopy.ctaTitleLead}{' '}
                 <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
                   {detailCopy.ctaTitleAccent}
@@ -681,7 +681,7 @@ export function DepartmentDetailPage({
                 <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
                   Explore Other Divisions
                 </div>
-                <h2 className="font-display font-bold text-xl sm:text-2xl text-white">
+                <h2 className="font-display font-bold text-lg sm:text-xl text-white">
                   All MindLyft R&amp;D Labs
                 </h2>
               </div>
@@ -719,10 +719,10 @@ export function DepartmentDetailPage({
                         <div className="text-xs font-medium text-[#8B7CC7] mb-1">
                           {d.index} · {d.tagline}
                         </div>
-                        <h3 className="font-display font-bold text-lg text-white mb-1.5">
+                        <h3 className="font-display font-bold text-base text-white mb-1.5">
                           {d.title}
                         </h3>
-                        <p className="text-xs text-[#C9C2E3]/80 line-clamp-2 leading-relaxed">
+                        <p className="text-sm text-[#C9C2E3]/80 line-clamp-2 leading-relaxed">
                           {d.description}
                         </p>
                       </div>
