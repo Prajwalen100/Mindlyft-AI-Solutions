@@ -13,7 +13,7 @@ interface ProductsPageProps {
 const PRODUCT_SHORT_LABELS: Record<string, string> = {
   emellos: 'EMELLOS',
   hrms: 'HRMS',
-  crms: 'CRMS',
+  crms: 'CRM',
   erp: 'ERP',
   'department-monitoring-system': 'Dept Monitor',
   'sales-tracker': 'Sales Tracker',

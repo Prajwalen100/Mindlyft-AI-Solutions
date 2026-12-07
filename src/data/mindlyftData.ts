@@ -442,13 +442,13 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'crms',
-    name: 'CRMS',
+    name: 'CRM',
     category: 'Education CRM & Admissions Management',
     status: 'Coming Soon',
     shortDescription:
       'Manage prospective student enquiries from capture through counsellor follow-up and admission.',
     longDescription:
-      'MindLyft CRMS helps education institutes capture leads from Meta Ads, website forms, walk-ins, and CSV imports; assign them to the least-loaded counsellor or telecaller; and manage follow-ups, messaging, and calls.',
+      'MindLyft CRM helps education institutes capture leads from Meta Ads, website forms, walk-ins, and CSV imports; assign them to the least-loaded counsellor or telecaller; and manage follow-ups, messaging, and calls.',
     modules: [
       'Lead Capture from Meta Ads, Forms, Walk-Ins & CSV Imports',
       'Smart Assignment to Counsellors & Telecallers',

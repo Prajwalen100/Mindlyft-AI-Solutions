@@ -535,7 +535,7 @@ export const PRODUCT_EXPERIENCES: Record<string, ProductExperience> = {
 
   crms: {
     slug: 'crms',
-    displayTitle: 'CRMS',
+    displayTitle: 'CRM',
     tagline: 'Capture student enquiries, assign leads, and keep admission follow-ups moving.',
     videoSrc: '/assets/mindlyft-ai-edu-launch-crm.mp4',
     videoCaption: 'MindLyft education CRM product demo',
@@ -563,7 +563,7 @@ export const PRODUCT_EXPERIENCES: Record<string, ProductExperience> = {
     withItems: [
       {
         title: 'Multi-Channel Lead Capture',
-        detail: 'Bring enquiries from Meta Ads, website forms, walk-ins, and CSV imports into CRMS.',
+        detail: 'Bring enquiries from Meta Ads, website forms, walk-ins, and CSV imports into CRM.',
         timeCost: 'Capture',
       },
       {
@@ -608,7 +608,7 @@ export const PRODUCT_EXPERIENCES: Record<string, ProductExperience> = {
           triggerLabel: 'Assign incoming leads',
           promptText: 'Route each enquiry to the least-loaded counsellor or telecaller.',
           flowSteps: [
-            { role: 'New enquiry', owner: 'CRMS', rule: 'Lead captured from an admission channel', status: 'Ready' },
+            { role: 'New enquiry', owner: 'CRM', rule: 'Lead captured from an admission channel', status: 'Ready' },
             { role: 'Counsellor', owner: 'Least-loaded', rule: 'Smart lead assignment', status: 'Assigned' },
             { role: 'Telecaller', owner: 'Least-loaded', rule: 'Smart lead assignment', status: 'Assigned' },
           ],
@@ -661,7 +661,7 @@ export const PRODUCT_EXPERIENCES: Record<string, ProductExperience> = {
           headerLabel: 'Admission lead journey',
           statusLabel: 'Lead journey',
           cards: [
-            { title: 'New enquiry', subtitle: 'Lead captured in CRMS', badge: 'Capture' },
+            { title: 'New enquiry', subtitle: 'Lead captured in CRM', badge: 'Capture' },
             { title: 'Counsellor follow-up', subtitle: 'Continue the admission conversation', badge: 'Follow up' },
             { title: 'Admission', subtitle: 'Track the lead to its outcome', badge: 'Journey' },
           ],
@@ -688,7 +688,7 @@ export const PRODUCT_EXPERIENCES: Record<string, ProductExperience> = {
       {
         id: 'outreach',
         title: 'Messaging & Calling',
-        headline: 'Reach Prospective Students from CRMS',
+        headline: 'Reach Prospective Students from CRM',
         detail:
           'Send bulk SMS, email, and WhatsApp messages, or use click-to-call through a phone or company IVR.',
         bullet: 'Bulk messaging and click-to-call',
@@ -746,20 +746,20 @@ export const PRODUCT_EXPERIENCES: Record<string, ProductExperience> = {
     },
     faqs: [
       {
-        q: 'Where can CRMS capture admission leads from?',
-        a: 'CRMS supports lead capture from Meta Ads, website forms, walk-ins, and CSV imports.',
+        q: 'Where can CRM capture admission leads from?',
+        a: 'CRM supports lead capture from Meta Ads, website forms, walk-ins, and CSV imports.',
       },
       {
         q: 'How are leads assigned to the admissions team?',
         a: 'Smart assignment routes leads to the least-loaded counsellor or telecaller.',
       },
       {
-        q: 'How does CRMS help teams follow up?',
+        q: 'How does CRM help teams follow up?',
         a: 'Use follow-up reminders and a missed-follow-ups list to see which leads need attention.',
       },
       {
-        q: 'Can teams message and call leads from CRMS?',
-        a: 'CRMS supports bulk SMS, email, and WhatsApp messaging, plus click-to-call through a phone or company IVR.',
+        q: 'Can teams message and call leads from CRM?',
+        a: 'CRM supports bulk SMS, email, and WhatsApp messaging, plus click-to-call through a phone or company IVR.',
       },
     ],
   },

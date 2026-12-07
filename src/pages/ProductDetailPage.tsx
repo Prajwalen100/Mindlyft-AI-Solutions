@@ -268,7 +268,7 @@ export function ProductDetailPage({
               {isEmellos
                 ? 'From Newsletter Draft to Campaign Insights'
                 : isCrms
-                  ? 'From Enquiry to Admission with CRMS'
+                  ? 'From Enquiry to Admission with CRM'
                   : isErp
                     ? 'One System for Life After Admission'
                     : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
@@ -398,7 +398,7 @@ export function ProductDetailPage({
                 {isEmellos
                   ? 'EMELLOS vs. Manual Email Campaign Tools'
                   : isCrms
-                    ? 'CRMS vs. Manual Admission Lead Tracking'
+                    ? 'CRM vs. Manual Admission Lead Tracking'
                     : isErp
                       ? 'ERP vs. Disconnected Institute Tools'
                       : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
