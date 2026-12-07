@@ -443,19 +443,20 @@ export const PRODUCTS: ProductItem[] = [
   {
     slug: 'crms',
     name: 'CRMS',
-    category: 'Customer Relationship Management',
+    category: 'Education CRM & Admissions Management',
     status: 'Coming Soon',
     shortDescription:
-      'A customer relationship management solution to manage customer interactions, leads, and business relationships.',
+      'Manage prospective student enquiries from capture through counsellor follow-up and admission.',
     longDescription:
-      'MindLyft CRMS equips client-facing teams with structured lead tracking, interaction timelines, account health visibility, and follow-up automation so no opportunity slips through.',
+      'MindLyft CRMS helps education institutes capture leads from Meta Ads, website forms, walk-ins, and CSV imports; assign them to the least-loaded counsellor or telecaller; and manage follow-ups, messaging, and calls.',
     modules: [
-      'Lead Capture & Qualification Pipelines',
-      'Client Interaction & Communication Logs',
-      'Account Lifecycle Tracking',
-      'Renewal & Follow-Up Scheduling',
+      'Lead Capture from Meta Ads, Forms, Walk-Ins & CSV Imports',
+      'Smart Assignment to Counsellors & Telecallers',
+      'Follow-Up Reminders & Missed Follow-Ups List',
+      'Bulk SMS, Email & WhatsApp Messaging',
+      'Click-to-Call via Phone or Company IVR',
     ],
-    targetUsers: ['Account Managers', 'Client Success', 'Business Development'],
+    targetUsers: ['Education Institutes', 'Admissions Counsellors', 'Telecallers'],
     accentType: 'blue',
   },
   {

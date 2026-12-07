@@ -368,16 +368,24 @@ export function ProductStickyFeatureStack({
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-12 sm:mb-14">
           <SectionKicker className="mb-3">
-            {experience.slug === 'emellos' ? 'Email Campaign Features' : 'Application Features'}
+            {experience.slug === 'emellos'
+              ? 'Email Campaign Features'
+              : experience.slug === 'crms'
+                ? 'Education CRM Features'
+                : 'Application Features'}
           </SectionKicker>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
             {experience.slug === 'emellos'
               ? 'Create, Send, and Measure Campaigns'
+              : experience.slug === 'crms'
+                ? 'Capture, Assign, and Follow Up'
               : `Built For How Teams Operate in ${experience.displayTitle}`}
           </h2>
           <p className="text-sm sm:text-base text-[#525B7A] leading-relaxed">
             {experience.slug === 'emellos'
               ? 'Explore the tools for designing newsletters, managing subscribers, delivering campaigns, and reviewing results.'
+              : experience.slug === 'crms'
+                ? 'Explore the admissions tools for capturing enquiries, assigning leads, following up, and reaching prospective students.'
               : `Explore the core capabilities inside ${experience.displayTitle} designed to eliminate manual chasing and keep every team aligned.`}
           </p>
         </div>

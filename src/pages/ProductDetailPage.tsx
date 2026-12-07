@@ -37,6 +37,7 @@ export function ProductDetailPage({
   const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
   const experience = PRODUCT_EXPERIENCES[product.slug] ?? PRODUCT_EXPERIENCES.emellos;
   const isEmellos = experience.slug === 'emellos';
+  const isCrms = experience.slug === 'crms';
   const otherProducts = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -158,7 +159,7 @@ export function ProductDetailPage({
                     {experience.setupTime}
                   </div>
                   <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">
-                    {isEmellos ? 'Campaign Setup' : 'Guided Setup'}
+                    {isEmellos ? 'Campaign Setup' : isCrms ? 'Setup Support' : 'Guided Setup'}
                   </div>
                 </div>
                 <div className="border-l border-white/10 pl-3">
@@ -166,7 +167,7 @@ export function ProductDetailPage({
                     {experience.trialSeats}
                   </div>
                   <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">
-                    {isEmellos ? 'Audience Tools' : 'Trial Access'}
+                    {isEmellos ? 'Audience Tools' : isCrms ? 'Lead Capture' : 'Trial Access'}
                   </div>
                 </div>
               </div>
@@ -200,7 +201,7 @@ export function ProductDetailPage({
                     src={experience.videoSrc}
                     autoPlay={!prefersReduced}
                     muted
-                    loop={!isEmellos}
+                    loop={!isEmellos && !isCrms}
                     playsInline
                     preload="metadata"
                     className="w-full h-full object-cover object-center"
@@ -244,16 +245,24 @@ export function ProductDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <SectionKicker align="center" className="mb-3">
-              {isEmellos ? 'Campaign Workflow' : 'Workflow Transformation'}
+              {isEmellos
+                ? 'Campaign Workflow'
+                : isCrms
+                  ? 'Admissions Workflow'
+                  : 'Workflow Transformation'}
             </SectionKicker>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
               {isEmellos
                 ? 'From Newsletter Draft to Campaign Insights'
+                : isCrms
+                  ? 'From Enquiry to Admission with CRMS'
                 : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
             </h2>
             <p className="text-sm sm:text-base text-[#525B7A]">
               {isEmellos
                 ? 'Compare manual newsletter tasks with one connected flow for editing, sending, and measuring email campaigns.'
+                : isCrms
+                  ? 'See how one admissions CRM connects lead capture, counsellor assignment, follow-ups, and outreach.'
                 : 'See how daily team coordination changes when scattered spreadsheets give way to one connected platform.'}
             </p>
           </div>
@@ -269,6 +278,8 @@ export function ProductDetailPage({
                   <p className="text-xs text-rose-700/85 mt-0.5">
                     {isEmellos
                       ? 'Manual Design · Scattered Lists · Unclear Results'
+                      : isCrms
+                        ? 'Scattered Enquiries · Manual Assignment · Missed Follow-Ups'
                       : 'Spreadsheets · Ad-hoc Chat · Manual Chasing'}
                   </p>
                 </div>
@@ -307,6 +318,8 @@ export function ProductDetailPage({
                   <p className="text-xs text-[#447FE7] mt-0.5 font-medium">
                     {isEmellos
                       ? 'Visual Editor · Subscriber Lists · Campaign Analytics'
+                      : isCrms
+                        ? 'Multi-Channel Capture · Smart Assignment · Tracked Follow-Ups'
                       : 'One Console · Automated Sync · Live Clarity'}
                   </p>
                 </div>
@@ -363,11 +376,15 @@ export function ProductDetailPage({
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
                 {isEmellos
                   ? 'EMELLOS vs. Manual Email Campaign Tools'
-                  : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
+                  : isCrms
+                    ? 'CRMS vs. Manual Admission Lead Tracking'
+                    : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
               </h2>
               <p className="text-sm text-[#A3AAB8]">
                 {isEmellos
                   ? 'Create, send, and measure newsletters without stitching together separate campaign tools.'
+                  : isCrms
+                    ? 'Capture and follow up on prospective students from one CRM instead of coordinating separate lead sources and communication channels.'
                   : 'Built specifically for structured workflows without formula headaches.'}
               </p>
             </div>
@@ -378,7 +395,7 @@ export function ProductDetailPage({
                   <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-[#98A4C4]">
                     <th className="py-3.5 px-5 font-semibold">Capability</th>
                     <th className="py-3.5 px-5 font-semibold text-center">
-                      {isEmellos ? 'Manual Tools' : 'Spreadsheets'}
+                      {isEmellos || isCrms ? 'Manual Tools' : 'Spreadsheets'}
                     </th>
                     <th className="py-3.5 px-5 font-semibold text-center text-[#7DD3FC]">
                       {experience.displayTitle}
@@ -512,6 +529,8 @@ export function ProductDetailPage({
                   <p className="text-xs text-[#B9C2DF] mb-6">
                     {isEmellos
                       ? 'For teams growing their email campaigns and subscriber audiences.'
+                      : isCrms
+                        ? 'For admissions teams managing more leads and follow-ups.'
                       : 'Built for growing teams scaling operations & reporting.'}
                   </p>
                   <ul className="space-y-3 text-sm text-white mb-8">
@@ -544,6 +563,8 @@ export function ProductDetailPage({
                   <p className="text-xs text-[#98A4C4] mb-6">
                     {isEmellos
                       ? 'Talk with our team about your campaign and subscriber needs.'
+                      : isCrms
+                        ? 'Talk with our team about your admissions workflow and lead volume.'
                       : 'Tailored VPC deployment, custom connectors & SLA.'}
                   </p>
                   <ul className="space-y-3 text-sm text-[#CBD5E1] mb-8">
@@ -687,6 +708,8 @@ export function ProductDetailPage({
                     <span>
                       {isEmellos
                         ? `Campaign setup: ${experience.setupTime}`
+                        : isCrms
+                          ? `Lead setup: ${experience.setupTime}`
                         : `Ready in ${experience.setupTime}`}
                     </span>
                   </span>
