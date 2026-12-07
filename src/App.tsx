@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import Lenis from 'lenis';
 import { CollaborationModal } from './components/CollaborationModal';
 import { Footer } from './components/Footer';
 import { ScrollProgressBar } from './components/MotionPrimitives';
@@ -36,6 +37,19 @@ function AppShell() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      anchors: true,
+      respectReducedMotion: true,
+      stopInertiaOnNavigate: true,
+    });
+
+    return () => lenis.destroy();
+  }, [prefersReduced]);
 
   useEffect(() => {
     if (!window.location.hash) {
