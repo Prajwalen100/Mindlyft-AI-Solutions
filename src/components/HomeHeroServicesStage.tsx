@@ -301,11 +301,11 @@ export function HomeHeroServicesStage({
         const targetIdx = shapeIndexRef.current;
         if (targetIdx !== lastRenderedShapeIdx) {
           lastRenderedShapeIdx = targetIdx;
-          morphRemaining = 1.4;
+          morphRemaining = 0.8;
         }
         if (morphRemaining > 0) {
           const targetArr = precomputedShapes[targetIdx] ?? precomputedShapes[0];
-          const lerpSpeed = still ? 0.6 : Math.min(1, dt * 6.8);
+          const lerpSpeed = still ? 0.6 : Math.min(1, dt * 8.5);
           for (let i = 0; i < currentServicePositions.length; i++) {
             currentServicePositions[i] += (targetArr[i] - currentServicePositions[i]) * lerpSpeed;
           }

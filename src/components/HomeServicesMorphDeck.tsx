@@ -252,7 +252,7 @@ export function HomeServicesMorphDeck({
     if (prefersReduced || !inView || paused) return;
     const timer = window.setInterval(() => {
       onSelectIndex((activeIndex + 1) % SERVICE_DECK.length);
-    }, 5200);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, [activeIndex, inView, paused, prefersReduced, onSelectIndex]);
 
@@ -363,15 +363,15 @@ export function HomeServicesMorphDeck({
                 initial={
                   prefersReduced
                     ? false
-                    : { opacity: 0, y: 16, filter: 'blur(6px)' }
+                      : { opacity: 0, y: 20, filter: 'blur(4px)' }
                 }
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={
                   prefersReduced
                     ? undefined
-                    : { opacity: 0, y: -14, filter: 'blur(6px)' }
+                      : { opacity: 0, y: -20, filter: 'blur(4px)' }
                 }
-                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => onNavigate(activeItem.route)}
                 role="button"
                 tabIndex={0}
@@ -411,7 +411,7 @@ export function HomeServicesMorphDeck({
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{
-                        duration: paused ? 0.25 : 5.2,
+                        duration: paused ? 0.25 : 4,
                         ease: 'linear',
                       }}
                       style={{ transformOrigin: 'left center' }}
