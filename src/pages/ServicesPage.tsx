@@ -25,7 +25,6 @@ import deliveryEngImg from '../assets/images/delivery_engineering_core_179629068
 import deliveryGovImg from '../assets/images/delivery_governance_loop_1796290687196.jpg';
 
 interface ServicesPageProps {
-  onNavigate: (path: string) => void;
   onOpenCollab: (topic?: string) => void;
 }
 
@@ -117,7 +116,7 @@ const PROVEN_VERTICALS = [
   },
 ];
 
-export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
+export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
   const [selectedServiceId, setSelectedServiceId] = useState<string>(SERVICES[0].id);
 
   return (
@@ -315,14 +314,6 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
             })}
           </div>
 
-          {/* Centered Continuous Loop Statement */}
-          <div className="max-w-3xl mx-auto text-center py-16 sm:py-20">
-            <p className="font-display font-medium text-xl sm:text-2xl text-[#C9C2E3] leading-relaxed text-balance">
-              MindLyft engineering teams operate in a continuous discover-architect-ship-govern
-              cycle, using production feedback to sharpen accuracy and business velocity over time.
-            </p>
-          </div>
-
           {/* Architectural Differentiators Split */}
           <div className="max-w-5xl mx-auto pt-4 pb-16 border-b border-[#3A3A52]/80">
             <h3 className="font-display font-bold text-2xl sm:text-3xl text-white text-center tracking-tight mb-10">
@@ -350,26 +341,22 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
           </div>
 
           {/* Proven in the Field Vertical AI Outcomes */}
-          <div className="max-w-6xl mx-auto pt-16">
-            <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight mb-8">
+          <div className="max-w-5xl mx-auto pt-16">
+            <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight mb-6">
               Proven in the field—powering real-world AI
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {PROVEN_VERTICALS.map((item) => (
                 <div
                   key={item.title}
-                  className="group relative rounded-2xl border border-[#3A3A52] bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D] hover:border-[#8B7CC7] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_-16px_rgba(90,59,140,0.48)] transition-all duration-300 p-6 sm:p-7 overflow-hidden"
+                  className="group relative rounded-xl border border-[#3A3A52] bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D] hover:border-[#8B7CC7] hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(90,59,140,0.48)] transition-all duration-300 p-4 sm:p-5 overflow-hidden"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 inset-x-6 h-[1px] bg-gradient-to-r from-transparent via-[#C9C2E3]/0 group-hover:via-[#C9C2E3]/85 to-transparent transition-all duration-300"
-                  />
                   <div className="flex items-start gap-3 mb-3">
-                    <span
+                    <CheckCircle2
                       aria-hidden="true"
-                      className="mt-1.5 w-2.5 h-2.5 rounded-[2px] bg-[#8B7CC7] group-hover:bg-[#C9C2E3] transition-all shrink-0"
+                      className="mt-0.5 w-4 h-4 text-[#8B7CC7] group-hover:text-[#C9C2E3] transition-colors shrink-0"
                     />
-                    <h4 className="font-display font-bold text-lg text-white group-hover:text-[#C9C2E3] transition-colors leading-snug">
+                    <h4 className="font-display font-bold text-base text-white group-hover:text-[#C9C2E3] transition-colors leading-snug">
                       {item.title}
                     </h4>
                   </div>
@@ -383,52 +370,6 @@ export function ServicesPage({ onNavigate, onOpenCollab }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* 4. FUTURISTIC VIOLET CALL TO ACTION BAND */}
-      <section
-        id="services-cta"
-        className="relative py-20 sm:py-24 bg-[#0E0B1D] text-white overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(65% 65% at 50% 45%, rgba(90, 59, 140, 0.28) 0%, rgba(42, 30, 77, 0.2) 45%, rgba(14, 11, 29, 0) 80%)',
-          }}
-        />
-
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight text-white text-balance mb-4">
-            Ready to Put AI to Work{' '}
-            <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
-              Inside Your Organization?
-            </span>
-          </h2>
-
-          <p className="text-base sm:text-lg text-[#C9C2E3]/85 max-w-2xl mx-auto leading-relaxed mb-8">
-            Connect with our engineering team in Pune to scope an AI strategy audit, custom agent
-            workflow, or dedicated development squad.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => onOpenCollab('Engineering Service Consultation')}
-              className="btn-shimmer inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] shadow-lg shadow-[#5A3B8C]/45 hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Schedule a Consultation</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/products')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white border border-[#3A3A52] bg-[#2A1E4D]/60 hover:bg-[#5A3B8C]/50 hover:border-[#8B7CC7] transition-all whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Explore Product Suite</span>
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

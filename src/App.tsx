@@ -93,7 +93,7 @@ function AppShell() {
       return <ProductsPage onNavigate={navigate} onOpenCollab={openCollab} />;
     }
     if (route === '/services') {
-      return <ServicesPage onNavigate={navigate} onOpenCollab={openCollab} />;
+      return <ServicesPage onOpenCollab={openCollab} />;
     }
     if (route === '/rd') {
       return <RnDPage onNavigate={navigate} onOpenCollab={openCollab} />;
