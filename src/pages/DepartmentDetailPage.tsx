@@ -597,12 +597,6 @@ export function DepartmentDetailPage({
                 )}
               </div>
             </motion.div>
-
-            <div className="absolute inset-x-6 bottom-5 z-20 flex items-center justify-between gap-4">
-              <p className="text-xs sm:text-sm text-[#C9C2E3] max-w-lg">
-                {detailCopy.horizonCaption}
-              </p>
-            </div>
           </div>
         </div>
       </section>

@@ -35,7 +35,6 @@ export interface LabDetailThemeCopy {
   stackTags: string[];
   horizonKicker: string;
   horizonTitle: string;
-  horizonCaption: string;
   ctaTitleLead: string;
   ctaTitleAccent: string;
 }
@@ -50,8 +49,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['Predictive ML', 'Private RAG', 'Agentic Workflows', 'Computer Vision'],
     horizonKicker: 'Autonomous Reasoning & Edge Inference',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'Deterministic guardrails paired with multi-modal perception across cloud and edge nodes.',
     ctaTitleLead: 'Your Next AI Architecture',
     ctaTitleAccent: 'Starts Here.',
   },
@@ -64,8 +61,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['6-DOF Actuation', 'LiDAR Fusion', 'ROS Telemetry', 'Safety Interlocks'],
     horizonKicker: 'Real-Time Motion & Sensor Telemetry',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'Sub-millisecond closed-loop actuation synchronized with digital twin diagnostics.',
     ctaTitleLead: 'Your Next Robotic System',
     ctaTitleAccent: 'Starts Here.',
   },
@@ -78,8 +73,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['Autonomous Flight', 'Edge Vision', 'LiDAR Payloads', 'Fleet Ground Control'],
     horizonKicker: 'Autonomous Flight & Spatial Scan',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'All-weather aerial telemetry transforming raw flight streams into instant spatial insights.',
     ctaTitleLead: 'Your Next Aerial Mission',
     ctaTitleAccent: 'Starts Here.',
   },
@@ -92,8 +85,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['Native iOS & Android', 'On-Device AI', 'Offline Sync', 'Field Companion UX'],
     horizonKicker: 'Connected Mobile Ecosystems',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'Zero-friction mobile interfaces linking field operators directly with enterprise AI clouds.',
     ctaTitleLead: 'Your Next Mobile Experience',
     ctaTitleAccent: 'Starts Here.',
   },
@@ -106,8 +97,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['Cloud Native', 'Event APIs', 'Zero-Trust Auth', 'Observability'],
     horizonKicker: 'High-Availability Enterprise Fabric',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'Cohesive TypeScript and cloud architectures turning fragmented workflows into real-time clarity.',
     ctaTitleLead: 'Your Next Platform',
     ctaTitleAccent: 'Starts Here.',
   },
@@ -120,8 +109,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['Custom PCB', '3D CAD', 'Embedded Firmware', 'Rapid PoC'],
     horizonKicker: 'Concept-to-Hardware Acceleration',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'De-risking bold physical inventions through rapid iterative hardware-to-cloud testbeds.',
     ctaTitleLead: 'Your Next Hardware Prototype',
     ctaTitleAccent: 'Starts Here.',
   },
@@ -134,8 +121,6 @@ export const LAB_DETAIL_COPY: Record<string, LabDetailThemeCopy> = {
     stackTags: ['90fps XR', 'Digital Twins', 'WebSocket Telemetry', 'Spatial Training'],
     horizonKicker: 'Immersive Simulation & Live Sync',
     horizonTitle: 'Beyond The Horizon',
-    horizonCaption:
-      'Interactive 3D worlds synchronized directly with live robotics and IoT sensor feeds.',
     ctaTitleLead: 'Your Next Spatial World',
     ctaTitleAccent: 'Starts Here.',
   },
