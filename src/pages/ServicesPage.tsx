@@ -343,7 +343,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
           {/* Proven in the Field Vertical AI Outcomes */}
           <div className="max-w-5xl mx-auto pt-16">
             <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight mb-6">
-              Proven in the field—powering real-world AI
+              Proven in the field, powering real-world AI
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {PROVEN_VERTICALS.map((item) => (
