@@ -57,7 +57,7 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
     >
       <div className="group relative h-full rounded-2xl bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D]/95 border border-[#3A3A52]/80 hover:border-[#8B7CC7] hover:shadow-xl hover:shadow-[#5A3B8C]/40 transition-all duration-300 overflow-hidden flex flex-col">
         {/* Futuristic Portrait Visual Frame */}
-        <div className="relative h-44 w-full overflow-hidden bg-[#0E0B1D]">
+        <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#0E0B1D]">
           {imgFailed ? (
             <div
               className={`w-full h-full bg-gradient-to-br ${renderMonogramGradient(
@@ -89,7 +89,7 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
           />
 
           {/* Overlay Identity Lockup */}
-          <div className="absolute bottom-2.5 left-4 right-4 flex items-end justify-between gap-2">
+          <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
             <div className="min-w-0">
               <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#C9C2E3]">
                 {badgeLabel}
@@ -97,14 +97,16 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
               <h4 className="font-display font-bold text-sm sm:text-base text-white leading-tight truncate">
                 {person.name}
               </h4>
+              <div className="mt-1 text-[11px] font-semibold text-[#EAE6FA] leading-tight">
+                {person.role}
+              </div>
             </div>
           </div>
         </div>
 
         {/* Credentials & Bio */}
-        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-[#0E0B1D]/90">
+        <div className="px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5 flex-1 flex flex-col justify-between bg-[#0E0B1D]/90">
           <div>
-            <div className="text-[11px] font-semibold text-[#C9C2E3] mb-1">{person.role}</div>
             <div className="text-[11px] font-medium text-[#8B7CC7] mb-2.5 pb-2.5 border-b border-[#3A3A52]/70">
               {person.affiliation}
             </div>
