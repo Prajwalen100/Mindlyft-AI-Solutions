@@ -462,19 +462,20 @@ export const PRODUCTS: ProductItem[] = [
   {
     slug: 'erp',
     name: 'ERP',
-    category: 'Enterprise Resource Planning',
+    category: 'Education ERP & Institute Management',
     status: 'Coming Soon',
     shortDescription:
-      'An integrated enterprise resource planning platform to connect business operations and improve efficiency.',
+      'Run post-admission student, fee, course, batch, and attendance workflows in one institute ERP.',
     longDescription:
-      'Designed as the operational backbone for scaling companies, MindLyft ERP connects procurement, inventory, resource allocation, and financial oversight into a unified real-time ledger.',
+      'MindLyft ERP helps education institutes manage admissions and student records, fee collection and GST invoices, courses and batches, one-tap attendance, and client institutes through a Super Admin console.',
     modules: [
-      'Operations & Inventory Synchronization',
-      'Vendor & Procurement Management',
-      'Resource Planning & Cost Tracking',
-      'Executive Operational Reporting',
+      'Admissions & Student Management',
+      'Fee Collection & GST Invoices',
+      'Courses & Batches',
+      'One-Tap Attendance & Below-75% Student Flags',
+      'Super Admin for Client Institutes & Packages',
     ],
-    targetUsers: ['COOs & Finance Teams', 'Supply & Operations', 'Enterprise Administrators'],
+    targetUsers: ['Education Institutes', 'Institute Administrators', 'Academic & Finance Teams'],
     accentType: 'gradient',
   },
   {

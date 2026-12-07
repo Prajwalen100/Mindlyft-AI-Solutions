@@ -38,6 +38,7 @@ export function ProductDetailPage({
   const experience = PRODUCT_EXPERIENCES[product.slug] ?? PRODUCT_EXPERIENCES.emellos;
   const isEmellos = experience.slug === 'emellos';
   const isCrms = experience.slug === 'crms';
+  const isErp = experience.slug === 'erp';
   const otherProducts = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -159,7 +160,11 @@ export function ProductDetailPage({
                     {experience.setupTime}
                   </div>
                   <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">
-                    {isEmellos ? 'Campaign Setup' : isCrms ? 'Setup Support' : 'Guided Setup'}
+                    {isEmellos
+                      ? 'Campaign Setup'
+                      : isCrms || isErp
+                        ? 'Setup Support'
+                        : 'Guided Setup'}
                   </div>
                 </div>
                 <div className="border-l border-white/10 pl-3">
@@ -167,7 +172,13 @@ export function ProductDetailPage({
                     {experience.trialSeats}
                   </div>
                   <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">
-                    {isEmellos ? 'Audience Tools' : isCrms ? 'Lead Capture' : 'Trial Access'}
+                    {isEmellos
+                      ? 'Audience Tools'
+                      : isCrms
+                        ? 'Lead Capture'
+                        : isErp
+                          ? 'Institute Scope'
+                          : 'Trial Access'}
                   </div>
                 </div>
               </div>
@@ -201,7 +212,7 @@ export function ProductDetailPage({
                     src={experience.videoSrc}
                     autoPlay={!prefersReduced}
                     muted
-                    loop={!isEmellos && !isCrms}
+                    loop={!isEmellos && !isCrms && !isErp}
                     playsInline
                     preload="metadata"
                     className="w-full h-full object-cover object-center"
@@ -249,21 +260,27 @@ export function ProductDetailPage({
                 ? 'Campaign Workflow'
                 : isCrms
                   ? 'Admissions Workflow'
-                  : 'Workflow Transformation'}
+                  : isErp
+                    ? 'Institute Operations'
+                    : 'Workflow Transformation'}
             </SectionKicker>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
               {isEmellos
                 ? 'From Newsletter Draft to Campaign Insights'
                 : isCrms
                   ? 'From Enquiry to Admission with CRMS'
-                : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
+                  : isErp
+                    ? 'One System for Life After Admission'
+                    : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
             </h2>
             <p className="text-sm sm:text-base text-[#525B7A]">
               {isEmellos
                 ? 'Compare manual newsletter tasks with one connected flow for editing, sending, and measuring email campaigns.'
                 : isCrms
                   ? 'See how one admissions CRM connects lead capture, counsellor assignment, follow-ups, and outreach.'
-                : 'See how daily team coordination changes when scattered spreadsheets give way to one connected platform.'}
+                  : isErp
+                    ? 'Manage student and academic work alongside fee collection, invoices, and attendance in one institute system.'
+                    : 'See how daily team coordination changes when scattered spreadsheets give way to one connected platform.'}
             </p>
           </div>
 
@@ -280,7 +297,9 @@ export function ProductDetailPage({
                       ? 'Manual Design · Scattered Lists · Unclear Results'
                       : isCrms
                         ? 'Scattered Enquiries · Manual Assignment · Missed Follow-Ups'
-                      : 'Spreadsheets · Ad-hoc Chat · Manual Chasing'}
+                        : isErp
+                          ? 'Scattered Records · Manual Fee Tracking · Attendance Sheets'
+                          : 'Spreadsheets · Ad-hoc Chat · Manual Chasing'}
                   </p>
                 </div>
                 <span className="text-xs font-mono-tabular font-semibold text-rose-700">
@@ -320,7 +339,9 @@ export function ProductDetailPage({
                       ? 'Visual Editor · Subscriber Lists · Campaign Analytics'
                       : isCrms
                         ? 'Multi-Channel Capture · Smart Assignment · Tracked Follow-Ups'
-                      : 'One Console · Automated Sync · Live Clarity'}
+                        : isErp
+                          ? 'Student Records · Fees & Invoices · Courses & Attendance'
+                          : 'One Console · Automated Sync · Live Clarity'}
                   </p>
                 </div>
                 <span className="text-xs font-mono-tabular font-semibold text-[#5F37D7]">
@@ -378,14 +399,18 @@ export function ProductDetailPage({
                   ? 'EMELLOS vs. Manual Email Campaign Tools'
                   : isCrms
                     ? 'CRMS vs. Manual Admission Lead Tracking'
-                    : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
+                    : isErp
+                      ? 'ERP vs. Disconnected Institute Tools'
+                      : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
               </h2>
               <p className="text-sm text-[#A3AAB8]">
                 {isEmellos
                   ? 'Create, send, and measure newsletters without stitching together separate campaign tools.'
                   : isCrms
                     ? 'Capture and follow up on prospective students from one CRM instead of coordinating separate lead sources and communication channels.'
-                  : 'Built specifically for structured workflows without formula headaches.'}
+                    : isErp
+                      ? 'Bring student administration, fees, courses, and attendance into one institute system.'
+                      : 'Built specifically for structured workflows without formula headaches.'}
               </p>
             </div>
 
@@ -395,7 +420,7 @@ export function ProductDetailPage({
                   <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-[#98A4C4]">
                     <th className="py-3.5 px-5 font-semibold">Capability</th>
                     <th className="py-3.5 px-5 font-semibold text-center">
-                      {isEmellos || isCrms ? 'Manual Tools' : 'Spreadsheets'}
+                      {isEmellos || isCrms || isErp ? 'Manual Tools' : 'Spreadsheets'}
                     </th>
                     <th className="py-3.5 px-5 font-semibold text-center text-[#7DD3FC]">
                       {experience.displayTitle}
@@ -531,7 +556,9 @@ export function ProductDetailPage({
                       ? 'For teams growing their email campaigns and subscriber audiences.'
                       : isCrms
                         ? 'For admissions teams managing more leads and follow-ups.'
-                      : 'Built for growing teams scaling operations & reporting.'}
+                        : isErp
+                          ? 'For institutes managing growing student and academic operations.'
+                          : 'Built for growing teams scaling operations & reporting.'}
                   </p>
                   <ul className="space-y-3 text-sm text-white mb-8">
                     {experience.pricing.growthFeatures.map((feat) => (
@@ -565,7 +592,9 @@ export function ProductDetailPage({
                       ? 'Talk with our team about your campaign and subscriber needs.'
                       : isCrms
                         ? 'Talk with our team about your admissions workflow and lead volume.'
-                      : 'Tailored VPC deployment, custom connectors & SLA.'}
+                        : isErp
+                          ? 'Talk with our team about your institute administration needs.'
+                          : 'Tailored VPC deployment, custom connectors & SLA.'}
                   </p>
                   <ul className="space-y-3 text-sm text-[#CBD5E1] mb-8">
                     {experience.pricing.enterpriseFeatures.map((feat) => (
@@ -710,7 +739,9 @@ export function ProductDetailPage({
                         ? `Campaign setup: ${experience.setupTime}`
                         : isCrms
                           ? `Lead setup: ${experience.setupTime}`
-                        : `Ready in ${experience.setupTime}`}
+                          : isErp
+                            ? `ERP setup: ${experience.setupTime}`
+                            : `Ready in ${experience.setupTime}`}
                     </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">

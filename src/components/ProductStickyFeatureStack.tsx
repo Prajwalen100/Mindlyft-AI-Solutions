@@ -372,6 +372,8 @@ export function ProductStickyFeatureStack({
               ? 'Email Campaign Features'
               : experience.slug === 'crms'
                 ? 'Education CRM Features'
+                : experience.slug === 'erp'
+                  ? 'Institute ERP Features'
                 : 'Application Features'}
           </SectionKicker>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
@@ -379,6 +381,8 @@ export function ProductStickyFeatureStack({
               ? 'Create, Send, and Measure Campaigns'
               : experience.slug === 'crms'
                 ? 'Capture, Assign, and Follow Up'
+                : experience.slug === 'erp'
+                  ? 'Manage Students, Fees, Courses, and Attendance'
               : `Built For How Teams Operate in ${experience.displayTitle}`}
           </h2>
           <p className="text-sm sm:text-base text-[#525B7A] leading-relaxed">
@@ -386,6 +390,8 @@ export function ProductStickyFeatureStack({
               ? 'Explore the tools for designing newsletters, managing subscribers, delivering campaigns, and reviewing results.'
               : experience.slug === 'crms'
                 ? 'Explore the admissions tools for capturing enquiries, assigning leads, following up, and reaching prospective students.'
+                : experience.slug === 'erp'
+                  ? 'Explore institute workflows for student management, fees, courses, batches, attendance, and Super Admin.'
               : `Explore the core capabilities inside ${experience.displayTitle} designed to eliminate manual chasing and keep every team aligned.`}
           </p>
         </div>
