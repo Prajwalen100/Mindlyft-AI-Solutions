@@ -212,7 +212,7 @@ export function ProductsWaveCanvas({ className = '' }: ProductsWaveCanvasProps) 
       elapsed += dt * (reducedRef.current ? 0.2 : 1);
       introProgress = Math.min(1, introProgress + dt / 2.6);
       const easeIntro = 1 - Math.pow(1 - introProgress, 3);
-      lineMaterial.opacity = easeIntro;
+      lineMaterial.opacity = easeIntro * 0.72;
 
       camera.lookAt(_lookTarget);
       camera.updateMatrixWorld();

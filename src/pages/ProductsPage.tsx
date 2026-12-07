@@ -73,9 +73,9 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
 
         <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-24 pb-10 flex flex-col items-center text-center pointer-events-none">
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl mx-auto pointer-events-auto"
           >
             <h1 className="font-display font-extrabold text-[clamp(26px,3.4vw,46px)] leading-[1.12] tracking-[-0.03em] text-white mb-4">
@@ -116,7 +116,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
       {/* 2. FUTURISTIC SUITE ARCHITECTURE + 6 GLASS-FRAMED PRODUCT CARDS */}
       <section
         id="products-showcase"
-        className="scroll-mt-20 relative py-16 sm:py-24 bg-[#0E0B1D] overflow-hidden"
+        className="scroll-mt-20 relative py-12 sm:py-16 bg-[#0E0B1D] overflow-hidden"
       >
         {/* Subtle Ambient Background Aura */}
         <div
@@ -130,13 +130,16 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
 
         <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
           {/* Proper Suite Context & Architectural Bridge Before Viewing Products */}
-          <div className="pb-16 mb-14 border-b border-[#3A3A52]/70 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="pb-12 mb-10 border-b border-[#3A3A52]/70 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5">
               <SectionKicker dark className="mb-3">
                 Suite Context &amp; Architecture
               </SectionKicker>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-[1.12] tracking-tight text-white mb-4">
-                Why Teams Consolidate Operations on MindLyft AI
+                Why Teams Consolidate Operations on{' '}
+                <span className="bg-gradient-to-r from-white via-[#C9C2E3] to-[#8B7CC7] bg-clip-text text-transparent">
+                  MindLyft AI
+                </span>
               </h2>
               <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed mb-4">
                 Growing organizations often accumulate disconnected spreadsheets, chat approvals,
@@ -152,10 +155,10 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
               {SUITE_CONTEXT_CAPABILITIES.map((item, idx) => (
                 <motion.div
                   key={item.num}
-                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  initial={prefersReduced ? false : { opacity: 0, y: 10 }}
                   whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  transition={{ duration: 0.35, delay: idx * 0.07 }}
                   className="rounded-2xl border border-[#3A3A52] bg-gradient-to-br from-[#2A1E4D]/55 to-[#0E0B1D] p-5 hover:border-[#8B7CC7]/60 transition-colors"
                 >
                   <div className="font-mono-tabular text-xs font-bold text-[#8B7CC7] mb-2">
@@ -177,7 +180,10 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                 Platform Lineup
               </SectionKicker>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-                Explore Our Enterprise Products
+                Explore Our{' '}
+                <span className="bg-gradient-to-r from-white via-[#C9C2E3] to-[#8B7CC7] bg-clip-text text-transparent">
+                  Enterprise Products
+                </span>
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[#C9C2E3]/75 max-w-sm">
@@ -186,7 +192,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
           </div>
 
           {/* 6 Alternating Futuristic Glass-Framed Product Panels */}
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-10 sm:space-y-12">
             {PRODUCTS.map((prod, idx) => {
               const previewOnLeft = idx % 2 === 0;
               const displayName =
@@ -200,10 +206,10 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                 <motion.div
                   id={`product-${prod.slug}`}
                   key={prod.slug}
-                  initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
                   whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.18 }}
-                  transition={{ duration: 0.55, delay: Math.min(idx * 0.06, 0.3), ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.42, delay: Math.min(idx * 0.06, 0.3), ease: [0.16, 1, 0.3, 1] }}
                   className="scroll-mt-28 relative rounded-3xl border border-[#3A3A52] bg-gradient-to-br from-[#2A1E4D]/60 via-[#181235]/90 to-[#0E0B1D] p-6 sm:p-8 lg:p-10 shadow-[0_24px_72px_-24px_rgba(90,59,140,0.4)] hover:border-[#8B7CC7]/60 transition-colors overflow-hidden"
                 >
                   {/* Subtle Corner Radial Glow Inside Panel */}
@@ -249,8 +255,10 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                         <span>{prod.category}</span>
                       </div>
 
-                      <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-[1.14] tracking-tight text-white mb-4">
-                        {displayName}
+                      <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-[1.14] tracking-tight mb-4">
+                        <span className="bg-gradient-to-r from-white via-[#EAE6FA] to-[#A78BFA] bg-clip-text text-transparent">
+                          {displayName}
+                        </span>
                       </h2>
 
                       <p className="text-base text-[#C9C2E3]/90 leading-relaxed mb-6">
