@@ -27,8 +27,8 @@ const _ndc = new THREE.Vector2(9, 9);
 const _ripplePos = new THREE.Vector3(99, 0, 99);
 const _tmpVec = new THREE.Vector3();
 const _lookTarget = new THREE.Vector3(2.5, 0.2, 0);
-const _purple = new THREE.Color(0x8b5cf6);
-const _blue = new THREE.Color(0x38b6ff);
+const _purple = new THREE.Color(0x5a3b8c);
+const _lavender = new THREE.Color(0xc9c2e3);
 const _mixColor = new THREE.Color();
 
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
@@ -257,7 +257,7 @@ export function ProductsWaveCanvas({ className = '' }: ProductsWaveCanvasProps) 
           const j = p * 3;
           pos[j + 1] = y;
 
-          _mixColor.copy(_purple).lerp(_blue, u);
+          _mixColor.copy(_purple).lerp(_lavender, u);
           const sweepGlow = Math.exp(-(u - sweepPulse) * (u - sweepPulse) * 55) * 0.55;
           const brightness =
             (0.12 + 0.88 * smoothstep(0.18, 0.78, u)) *

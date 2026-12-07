@@ -207,14 +207,14 @@ export function SectionKicker({
         aria-hidden="true"
         className={`w-8 sm:w-10 h-[3px] rounded-full shrink-0 ${
           dark
-            ? 'bg-gradient-to-r from-[#8D6BFF] via-[#447FE7] to-[#6EE7FF] shadow-[0_0_14px_rgba(110,231,255,0.7)]'
+            ? 'bg-gradient-to-r from-[#5A3B8C] via-[#8B7CC7] to-[#C9C2E3] shadow-[0_0_14px_rgba(139,124,199,0.55)]'
             : 'bg-gradient-to-r from-[#5F37D7] to-[#447FE7]'
         }`}
       />
       <span
         className={`font-display font-bold text-sm sm:text-base tracking-[0.05em] bg-clip-text text-transparent ${
           dark
-            ? 'bg-gradient-to-r from-[#C4B5FD] via-[#6EE7FF] to-[#93C5FD]'
+            ? 'bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white'
             : 'bg-gradient-to-r from-[#5F37D7] via-[#447FE7] to-[#2563EB]'
         }`}
       >

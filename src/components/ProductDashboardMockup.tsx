@@ -17,7 +17,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
   return (
     <div
       ref={ref}
-      className={`relative w-full ${heightClass} rounded-xl border border-[#0B0F26]/10 bg-[#0B0F26] overflow-hidden p-4 flex flex-col justify-between text-white select-none`}
+      className={`relative w-full ${heightClass} rounded-xl border border-[#3A3A52] bg-[#0E0B1D] overflow-hidden p-4 flex flex-col justify-between text-white select-none`}
     >
       {/* Animated purple-blue ambient glow */}
       <motion.div
@@ -35,10 +35,10 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         style={{
           background:
             product.accentType === 'blue'
-              ? '#447FE7'
+              ? '#8B7CC7'
               : product.accentType === 'purple'
-                ? '#5F37D7'
-                : 'linear-gradient(135deg, #5F37D7, #447FE7)',
+                ? '#5A3B8C'
+                : 'linear-gradient(135deg, #5A3B8C, #8B7CC7)',
         }}
       />
 
@@ -46,8 +46,8 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
       <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-white/30" />
-          <span className="w-2 h-2 rounded-full bg-[#447FE7]/70" />
-          <span className="w-2 h-2 rounded-full bg-[#5F37D7]/80" />
+          <span className="w-2 h-2 rounded-full bg-[#8B7CC7]/70" />
+          <span className="w-2 h-2 rounded-full bg-[#5A3B8C]/80" />
           <span className="ml-2 text-[11px] font-medium text-white/75 tracking-wide">
             {product.name}
           </span>
@@ -65,13 +65,13 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                 initial={prefersReduced ? false : { scaleX: 0.3 }}
                 animate={{ scaleX: shouldShow ? 1 : 0.3 }}
                 transition={{ duration: 0.8 }}
-                className="h-2 w-full rounded bg-[#5F37D7]/80 origin-left"
+                className="h-2 w-full rounded bg-[#5A3B8C]/80 origin-left"
               />
               <motion.div
                 initial={prefersReduced ? false : { scaleX: 0.2 }}
                 animate={{ scaleX: shouldShow ? 1 : 0.2 }}
                 transition={{ duration: 0.8, delay: 0.12 }}
-                className="h-2 w-4/5 rounded bg-[#447FE7]/75 origin-left"
+                className="h-2 w-4/5 rounded bg-[#8B7CC7]/75 origin-left"
               />
               <div className="h-2 w-3/5 rounded bg-white/25" />
             </div>
@@ -79,13 +79,13 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
           <div className="col-span-8 rounded-lg bg-white/5 border border-white/10 p-2.5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <span className="text-[10px] text-white/60">Unified Operations Stream</span>
-              <span className="text-[10px] font-mono-tabular text-[#447FE7]">Sync Ready</span>
+              <span className="text-[10px] font-mono-tabular text-[#8B7CC7]">Sync Ready</span>
             </div>
             <svg viewBox="0 0 220 56" className="w-full h-14 mt-1">
               <defs>
                 <linearGradient id="emellosGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#5F37D7" />
-                  <stop offset="100%" stopColor="#447FE7" />
+                  <stop offset="0%" stopColor="#5A3B8C" />
+                  <stop offset="100%" stopColor="#8B7CC7" />
                 </linearGradient>
               </defs>
               <motion.path
@@ -118,7 +118,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                   className="h-2 rounded origin-left"
                   style={{
                     width: `${85 - idx * 12}%`,
-                    background: idx % 2 === 0 ? '#5F37D7' : '#447FE7',
+                    background: idx % 2 === 0 ? '#5A3B8C' : '#8B7CC7',
                   }}
                 />
                 <div className="h-1.5 w-3/4 rounded bg-white/20" />
@@ -146,8 +146,8 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                   style={{
                     background:
                       idx % 2 === 0
-                        ? 'rgba(95, 55, 215, 0.42)'
-                        : 'rgba(68, 127, 231, 0.42)',
+                        ? 'rgba(90, 59, 140, 0.42)'
+                        : 'rgba(139, 124, 199, 0.42)',
                   }}
                 />
                 <div className="h-5 rounded bg-white/5 border border-white/10" />
@@ -167,7 +167,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                 cy="32"
                 r="22"
                 fill="none"
-                stroke="#5F37D7"
+                stroke="#5A3B8C"
                 strokeWidth="8"
                 strokeDasharray="88 140"
                 transform="rotate(-90 32 32)"
@@ -180,7 +180,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                 cy="32"
                 r="22"
                 fill="none"
-                stroke="#447FE7"
+                stroke="#8B7CC7"
                 strokeWidth="8"
                 strokeDasharray="46 140"
                 strokeDashoffset="-88"
@@ -201,7 +201,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                 initial={prefersReduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: shouldShow ? 1 : 0 }}
                 transition={{ duration: 0.9 }}
-                className="h-full w-4/5 bg-gradient-to-r from-[#5F37D7] to-[#447FE7] origin-left"
+                className="h-full w-4/5 bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] origin-left"
               />
             </div>
             <div className="h-2 w-full rounded bg-white/10 overflow-hidden">
@@ -209,7 +209,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                 initial={prefersReduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: shouldShow ? 1 : 0 }}
                 transition={{ duration: 0.9, delay: 0.15 }}
-                className="h-full w-3/5 bg-[#447FE7] origin-left"
+                className="h-full w-3/5 bg-[#8B7CC7] origin-left"
               />
             </div>
           </div>
@@ -234,8 +234,8 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
                   height: `${val}%`,
                   background:
                     i % 2 === 0
-                      ? 'linear-gradient(180deg, #5F37D7, #447FE7)'
-                      : 'rgba(68, 127, 231, 0.78)',
+                      ? 'linear-gradient(180deg, #5A3B8C, #8B7CC7)'
+                      : 'rgba(139, 124, 199, 0.78)',
                 }}
               />
             ))}
@@ -247,13 +247,13 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         <div className="relative z-10 rounded-lg bg-white/5 border border-white/10 p-3 my-auto mt-3">
           <div className="flex items-center justify-between text-[10px] text-white/65 mb-1">
             <span>Pipeline Velocity</span>
-            <span className="font-mono-tabular text-[#447FE7]">Forecast View</span>
+            <span className="font-mono-tabular text-[#8B7CC7]">Forecast View</span>
           </div>
           <svg viewBox="0 0 240 60" className="w-full h-14">
             <defs>
               <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#447FE7" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#5F37D7" stopOpacity="0" />
+                <stop offset="0%" stopColor="#8B7CC7" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#5A3B8C" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path
@@ -263,7 +263,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
             <motion.path
               d="M0 50 L40 42 L80 46 L120 26 L160 30 L200 14 L240 8"
               fill="none"
-              stroke="#447FE7"
+              stroke="#8B7CC7"
               strokeWidth="2.5"
               strokeLinecap="round"
               initial={prefersReduced ? false : { pathLength: 0 }}
