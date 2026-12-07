@@ -140,6 +140,21 @@ export function PortfolioTunnelHero() {
       ctx.fillStyle = bgGlow;
       ctx.fillRect(0, 0, width, height);
 
+      const contactBloom = ctx.createRadialGradient(
+        cx,
+        cy,
+        0,
+        cx,
+        cy,
+        baseR * (0.55 + contactFlash * 0.55)
+      );
+      contactBloom.addColorStop(0, `rgba(255, 255, 255, ${contactFlash * 0.42})`);
+      contactBloom.addColorStop(0.24, `rgba(201, 194, 227, ${contactFlash * 0.34})`);
+      contactBloom.addColorStop(0.62, `rgba(139, 124, 199, ${contactFlash * 0.16})`);
+      contactBloom.addColorStop(1, 'rgba(90, 59, 140, 0)');
+      ctx.fillStyle = contactBloom;
+      ctx.fillRect(0, 0, width, height);
+
       // 2. Futuristic Perspective Hyperspace Floor Grid (#3A3A52 & #5A3B8C)
       const horizonY = height * 0.62;
       const floorH = height - horizonY;
@@ -376,7 +391,7 @@ export function PortfolioTunnelHero() {
           initial={prefersReduced ? false : { opacity: 0, y: 18, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.06] max-w-4xl text-white [text-shadow:0_6px_32px_rgba(14,11,29,0.95)]"
+          className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.03em] leading-[1.06] max-w-4xl text-white [text-shadow:0_6px_32px_rgba(14,11,29,0.95)]"
         >
           Crafting Tomorrow’s{' '}
           <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
@@ -392,7 +407,7 @@ export function PortfolioTunnelHero() {
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={prefersReduced ? undefined : { opacity: 0, y: -10, filter: 'blur(5px)' }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-lg sm:text-2xl tracking-[-0.015em] leading-none [text-shadow:0_4px_20px_rgba(14,11,29,0.95)]"
+              className="font-display text-base sm:text-xl tracking-[-0.015em] leading-none [text-shadow:0_4px_20px_rgba(14,11,29,0.95)]"
             >
               <span className="font-medium text-[#C9C2E3]/85">{currentPhrase.lead}</span>{' '}
               <span className="font-semibold text-white">{currentPhrase.tail}</span>
@@ -415,7 +430,7 @@ export function PortfolioTunnelHero() {
             prefersReduced
               ? undefined
               : {
-                  x: ['0%', '3.2%', '3.2%', '3.2%', '0%'],
+                  x: ['0%', '0.4%', '0.4%', '0.4%', '0%'],
                   y: [0, -4, 6, -4, 0],
                   rotate: [0, 1.2, -1.0, 1.2, 0],
                 }
@@ -450,7 +465,7 @@ export function PortfolioTunnelHero() {
             prefersReduced
               ? undefined
               : {
-                  x: ['0%', '-3.2%', '-3.2%', '-3.2%', '0%'],
+                  x: ['0%', '-0.4%', '-0.4%', '-0.4%', '0%'],
                   y: [0, -4, 6, -4, 0],
                   rotate: [0, -1.2, 1.0, -1.2, 0],
                 }
@@ -485,7 +500,7 @@ export function PortfolioTunnelHero() {
             repeat: Infinity,
             ease: [0.45, 0, 0.55, 1],
           }}
-          className="pointer-events-none absolute left-1/2 top-[57%] sm:top-[56%] -translate-x-1/2 -translate-y-1/2 z-[3] w-24 h-24 sm:w-36 sm:h-36 rounded-full"
+          className="pointer-events-none absolute left-1/2 top-[57%] sm:top-[56%] -translate-x-1/2 -translate-y-1/2 z-[1] w-24 h-24 sm:w-36 sm:h-36 rounded-full"
           style={{
             background:
               'radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(201,194,227,0.48) 28%, rgba(139,124,199,0.2) 58%, rgba(14,11,29,0) 75%)',

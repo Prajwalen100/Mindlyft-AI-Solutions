@@ -241,18 +241,18 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
         />
 
         {/* Clean Full-Width Overlay Copy */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-12 sm:pb-16">
-          <div className="max-w-2xl">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-10 sm:pb-14">
+          <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9C2E3] mb-2.5">
               <ActiveStageIcon className="w-4 h-4 text-[#8B7CC7]" />
               <span>{activeStageLab.title}</span>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight text-balance mb-3">
+            <h1 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight text-balance mb-3">
               {LAB_STAGE_TITLES[activeStageLab.slug] ?? activeStageLab.title}
             </h1>
 
-            <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed max-w-xl">
+            <p className="text-sm text-[#C9C2E3]/90 leading-relaxed max-w-lg">
               {activeStageLab.longDescription}
             </p>
           </div>
@@ -263,7 +263,7 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
       <section
         id="departments-section"
         aria-label="All Research and Development Labs"
-        className="relative py-20 sm:py-24 bg-[#0E0B1D] border-t border-[#3A3A52]/70"
+        className="relative py-16 sm:py-20 bg-[#0E0B1D] border-t border-[#3A3A52]/70"
       >
         <div
           aria-hidden="true"
@@ -273,17 +273,17 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-2xl mb-12">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white mb-2.5">
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="max-w-xl mb-9">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white mb-2">
               MindLyft R&amp;D Labs
             </h2>
-            <p className="text-sm sm:text-base text-[#C9C2E3]/80 leading-relaxed">
+            <p className="text-sm text-[#C9C2E3]/80 leading-relaxed">
               Seven dedicated engineering and applied intelligence divisions turning research into production technology.
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {DEPARTMENTS.map((dept) => {
               const mediaSrc = LAB_3D_MEDIA[dept.slug] ?? dept.image;
               const LabIcon = getLabIcon(dept.slug);
@@ -291,7 +291,7 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
               return (
                 <article
                   key={dept.slug}
-                  className="group w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-gradient-to-b from-[#2A1E4D]/55 via-[#181235]/90 to-[#0E0B1D] border border-[#3A3A52] hover:border-[#8B7CC7] overflow-hidden flex flex-col justify-between transition-colors shadow-[0_18px_48px_-18px_rgba(90,59,140,0.45)]"
+                  className="group w-full rounded-2xl bg-gradient-to-b from-[#2A1E4D]/55 via-[#181235]/90 to-[#0E0B1D] border border-[#3A3A52] hover:border-[#8B7CC7] overflow-hidden flex flex-col justify-between transition-colors shadow-[0_18px_48px_-18px_rgba(90,59,140,0.45)]"
                 >
                   <div>
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E0B1D] border-b border-[#3A3A52]/70">
@@ -307,13 +307,13 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
                       />
                     </div>
 
-                    <div className="p-6">
+                    <div className="p-5">
                       <div className="flex items-center gap-2 text-xs font-medium text-[#C9C2E3]/80 mb-2">
                         <LabIcon className="w-3.5 h-3.5 text-[#8B7CC7]" />
                         <span>{dept.tagline}</span>
                       </div>
 
-                      <h3 className="font-display font-bold text-xl text-white mb-2.5">
+                      <h3 className="font-display font-bold text-lg text-white mb-2">
                         {dept.title}
                       </h3>
 
@@ -323,11 +323,11 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-2">
+                  <div className="px-5 pb-5 pt-1">
                     <button
                       type="button"
                       onClick={() => onNavigate(`/departments/${dept.slug}`)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-md shadow-[#5A3B8C]/40 transition-all whitespace-nowrap cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-md shadow-[#5A3B8C]/40 transition-all whitespace-nowrap cursor-pointer"
                     >
                       <span>Explore Lab</span>
                       <ArrowRight className="w-4 h-4" />

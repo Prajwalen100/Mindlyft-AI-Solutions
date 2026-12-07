@@ -37,7 +37,7 @@ function GeneratedWord({
         }}
         className={`inline-block ${className}`}
       >
-        {italic ? <em className="italic font-bold pr-1.5">{text}</em> : text}
+        {italic ? <em className="font-hero-italic pr-1.5">{text}</em> : text}
       </motion.span>
     </span>
   );
@@ -68,8 +68,8 @@ export function HomeParticleHero({ onStartProject, sectionRef }: HomeParticleHer
       {/* Center Kinetic Word-by-Word Generated Headline (aligned over the 3D Sphere) */}
       <div className="relative z-10 flex-1 flex items-center justify-center pb-16 sm:pb-24 px-5 sm:px-8 pointer-events-none">
         <div className="max-w-5xl w-full text-center sm:text-left">
-          <h1 className="font-display tracking-[-0.03em] leading-[1.06] text-white drop-shadow-[0_6px_36px_rgba(14,11,29,0.92)]">
-            <span className="block font-medium text-3xl sm:text-5xl lg:text-[4rem] sm:pl-10 lg:pl-24">
+          <h1 className="w-fit max-w-full mx-auto sm:-translate-x-5 lg:-translate-x-12 font-display tracking-[-0.03em] leading-[1.06] text-white drop-shadow-[0_6px_36px_rgba(14,11,29,0.92)]">
+            <span className="block font-medium text-2xl sm:text-4xl lg:text-[3rem] sm:pl-10 lg:pl-24">
               <GeneratedWord
                 text="Building"
                 delay={0.08}
@@ -79,11 +79,12 @@ export function HomeParticleHero({ onStartProject, sectionRef }: HomeParticleHer
               <GeneratedWord
                 text="Digital"
                 delay={0.22}
+                italic
                 className="font-bold text-white"
                 prefersReduced={prefersReduced}
               />
             </span>
-            <span className="block text-3xl sm:text-5xl lg:text-[4rem] mt-1 sm:pl-28 lg:pl-56">
+            <span className="block text-2xl sm:text-4xl lg:text-[3rem] mt-1 sm:pl-28 lg:pl-56">
               <GeneratedWord
                 text="Solutions"
                 delay={0.38}
@@ -116,7 +117,7 @@ export function HomeParticleHero({ onStartProject, sectionRef }: HomeParticleHer
           transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center text-center"
         >
-          <p className="text-base sm:text-lg font-medium text-white max-w-2xl leading-relaxed mb-6 [text-shadow:0_2px_20px_rgba(14,11,29,0.95)]">
+          <p className="text-sm sm:text-base font-medium text-white max-w-2xl leading-relaxed mb-6 [text-shadow:0_2px_20px_rgba(14,11,29,0.95)]">
             We empower organizations with{' '}
             <span className="text-[#C9C2E3] font-semibold">AI</span> that turns complex
             challenges into{' '}

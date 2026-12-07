@@ -97,7 +97,7 @@ export function WhyChooseSection() {
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl mx-auto text-center mb-10"
         >
-          <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-[1.12] text-white mb-4">
+          <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight leading-[1.12] text-white mb-4">
             What Makes MindLyft AI{' '}
             <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent animate-gradient-text">
               Different?

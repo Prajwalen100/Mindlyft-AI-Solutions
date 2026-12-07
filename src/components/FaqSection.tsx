@@ -92,7 +92,7 @@ export function FaqSection({ onOpenCollab }: FaqSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: MindLyft AI Sticky Header + Consultation Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 self-start">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.12] tracking-[-0.025em] text-white text-balance mb-4">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-[1.12] tracking-[-0.025em] text-white text-balance mb-4">
               Frequently Asked{' '}
               <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
                 Questions

@@ -18,7 +18,6 @@ export interface ServiceDeckItem {
   title: string;
   summary: string;
   description: string;
-  visionNote: string;
   route: string;
 }
 
@@ -27,60 +26,45 @@ export const SERVICE_DECK: ServiceDeckItem[] = [
     num: '01',
     shape: 'brain',
     title: 'Artificial Intelligence',
-    summary:
-      'Applied machine learning, generative AI, and agentic reasoning engineered specifically for real-world enterprise operations.',
+    summary: 'Practical machine learning and generative AI for enterprise workflows.',
     description:
-      'Rather than treating AI as isolated chat widgets, MindLyft AI embeds domain-tuned Small Language Models, private RAG knowledge graphs, and multi-agent reasoning directly inside your daily decision loops—with deterministic guardrails and measurable accuracy.',
-    visionNote:
-      'The future belongs to transparent, specialized intelligence systems that amplify human judgment instead of black-box automation.',
+      'Secure, domain-specific AI that helps teams make faster, more confident decisions.',
     route: '/departments/ai-lab',
   },
   {
     num: '02',
     shape: 'chart',
     title: 'Intelligent Automation',
-    summary:
-      'End-to-end operational orchestration that eliminates repetitive coordination across teams, documents, and customer touchpoints.',
+    summary: 'Automate repetitive workflows across teams and customer touchpoints.',
     description:
-      'We connect live data pipelines, conversational voice and WhatsApp agents, automated intake classification, and human-in-the-loop approval checkpoints so teams resolve requests in seconds rather than hours while staying firmly in control.',
-    visionNote:
-      'When routine friction disappears, organizations shift their energy from manual follow-ups to high-leverage strategy and care.',
+      'Connect data, AI agents, and approvals to cut manual work and speed up service.',
     route: '/services',
   },
   {
     num: '03',
     shape: 'iot',
     title: 'Robotics and Smart Systems',
-    summary:
-      'Seamless hardware-software convergence uniting autonomous robotics, aerial drones, edge compute, and live sensor telemetry.',
+    summary: 'Smart robotics, drones, and connected devices for real-world work.',
     description:
-      'Our applied mechatronics and UAV labs pair closed-loop kinematic control with onboard computer vision—turning physical environments, inspection missions, and industrial workcells into connected, self-reporting smart systems.',
-    visionNote:
-      'Intelligence will not stay confined to screens; it will sense, navigate, and collaborate safely across physical workspaces.',
+      'We pair robotics with computer vision to make inspections and operations safer.',
     route: '/departments/robotics',
   },
   {
     num: '04',
     shape: 'dna',
     title: 'Research and Development',
-    summary:
-      'Continuous experimentation transforming ambitious scientific hypotheses into testable hardware and software prototypes.',
+    summary: 'Turn research into tested hardware and software prototypes.',
     description:
-      'Through dedicated R&D sprints spanning VR spatial digital twins, sensor fusion, and edge model benchmarks, we validate breakthrough architectures early—eliminating technical risk long before enterprise-scale deployment.',
-    visionNote:
-      'Curiosity-driven engineering turns emerging frontiers into dependable, production-ready capabilities ahead of the market.',
+      'Validate emerging technologies early and reduce risk before deployment.',
     route: '/rd',
   },
   {
     num: '05',
     shape: 'cube',
     title: 'Digital Transformation',
-    summary:
-      'Unified cloud platforms, custom enterprise suites, and mobile experiences built as one cohesive source of operational truth.',
+    summary: 'Connect cloud platforms, enterprise software, and mobile tools.',
     description:
-      'We modernize fragmented legacy tools into resilient, API-first web and mobile platforms—spanning EMELLOS, HRMS, CRM, and ERP ecosystems engineered for zero-trust security, live visibility, and effortless organizational scale.',
-    visionNote:
-      'Lasting transformation happens when every department operates on connected software built around how people actually work.',
+      'Modernize legacy systems with secure, scalable software built around your teams.',
     route: '/departments/software-development',
   },
 ];
@@ -278,7 +262,7 @@ export function HomeServicesMorphDeck({
     <section
       ref={sectionRef}
       aria-label="How MindLyft AI Sees the Future"
-      className="relative pt-16 pb-12 sm:pt-20 sm:pb-14 bg-transparent text-white overflow-hidden"
+      className="relative pt-12 pb-8 sm:pt-14 sm:pb-10 bg-transparent text-white overflow-hidden"
     >
       {/* Ambient Lavender Halo behind 3D Morph Slot */}
       <div
@@ -292,7 +276,7 @@ export function HomeServicesMorphDeck({
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Centered Animated Header Block */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center mb-12 sm:mb-14">
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center mb-8 sm:mb-10">
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 24, filter: 'blur(8px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -304,7 +288,7 @@ export function HomeServicesMorphDeck({
               <span className="w-2 h-2 rounded-full bg-[#8B7CC7] animate-pulse" />
               Vision &amp; Future Capabilities
             </div>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-[1.12] text-white text-center">
+            <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight leading-[1.12] text-white text-center">
               How MindLyft AI{' '}
               <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-[#C9C2E3] bg-clip-text text-transparent animate-gradient-text">
                 Sees the Future
@@ -317,7 +301,7 @@ export function HomeServicesMorphDeck({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 text-sm sm:text-base text-[#C9C2E3] max-w-xl leading-relaxed text-center"
+            className="mt-3 text-xs sm:text-sm text-[#C9C2E3] max-w-xl leading-relaxed text-center"
           >
             Five foundational pillars uniting applied artificial intelligence, autonomous robotics,
             and cloud platforms into practical enterprise intelligence.
@@ -325,22 +309,22 @@ export function HomeServicesMorphDeck({
         </div>
 
         {/* Left Enlarged 3D Morphing Particle Diagram + Right Single Active Future Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left 3D Morph Sculpture Slot with Precision Orbital Reticle */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 relative h-[340px] sm:h-[420px] lg:h-[470px] flex items-center justify-center"
+            className="lg:col-span-6 relative h-[280px] sm:h-[330px] lg:h-[380px] flex items-center justify-center"
           >
             {/* Subtle orbital lab reticle behind the floating 3D sculpture */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
-              <div className="w-[270px] h-[270px] sm:w-[340px] sm:h-[340px] rounded-full border border-dashed border-[#8B7CC7]/20 animate-orbit-slow" />
-              <div className="absolute w-[205px] h-[205px] sm:w-[255px] sm:h-[255px] rounded-full border border-[#5A3B8C]/25" />
+              <div className="w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] rounded-full border border-dashed border-[#8B7CC7]/20 animate-orbit-slow" />
+              <div className="absolute w-[170px] h-[170px] sm:w-[210px] sm:h-[210px] rounded-full border border-[#5A3B8C]/25" />
             </div>
 
             <div ref={serviceSlotRef} className="w-full h-full relative" />
@@ -353,7 +337,7 @@ export function HomeServicesMorphDeck({
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
-                  className="inline-block font-mono-tabular text-[11px] uppercase tracking-[0.22em] text-[#C9C2E3]/90"
+                  className="inline-block font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#C9C2E3]/90"
                 >
                   {activeItem.title}
                 </motion.span>
@@ -371,7 +355,7 @@ export function HomeServicesMorphDeck({
             onMouseLeave={() => setPaused(false)}
             onFocusCapture={() => setPaused(true)}
             onBlurCapture={() => setPaused(false)}
-            className="lg:col-span-6 w-full max-w-lg mx-auto"
+            className="lg:col-span-6 w-full max-w-sm mx-auto"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -397,25 +381,22 @@ export function HomeServicesMorphDeck({
                     onNavigate(activeItem.route);
                   }
                 }}
-                className="relative rounded-2xl border border-[#8B7CC7]/75 bg-gradient-to-br from-[#2A1E4D]/95 via-[#5A3B8C]/45 to-[#140F2B]/95 p-6 sm:p-8 shadow-[0_24px_65px_-18px_rgba(90,59,140,0.7)] hover:border-[#C9C2E3]/70 transition-colors cursor-pointer overflow-hidden flex flex-col justify-between min-h-[340px]"
+                className="relative rounded-2xl border border-[#8B7CC7]/75 bg-gradient-to-br from-[#2A1E4D]/98 via-[#5A3B8C]/88 to-[#0E0B1D]/96 p-4 sm:p-5 shadow-[0_24px_65px_-18px_rgba(90,59,140,0.7)] backdrop-blur-xl hover:border-[#C9C2E3]/70 transition-colors cursor-pointer overflow-hidden flex flex-col justify-between min-h-[220px] sm:min-h-[240px]"
               >
-                <div className="space-y-4">
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
+                <div className="space-y-2">
+                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C9C2E3]/75">
+                    Capability · {activeItem.num}
+                  </div>
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug">
                     {activeItem.title}
                   </h3>
 
-                  <p className="text-base sm:text-[17px] font-medium text-[#E4DFF5] leading-relaxed">
+                  <p className="text-sm font-medium text-[#E4DFF5] leading-relaxed">
                     {activeItem.summary}
                   </p>
 
-                  <p className="text-sm sm:text-[15px] text-[#C9C2E3]/90 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#C9C2E3]/90 leading-relaxed">
                     {activeItem.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-white/15">
-                  <p className="text-sm text-white/95 italic leading-relaxed">
-                    &ldquo;{activeItem.visionNote}&rdquo;
                   </p>
                 </div>
 

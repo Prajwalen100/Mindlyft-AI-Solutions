@@ -59,7 +59,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     container.appendChild(canvasEl);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x040713, 0.042);
+    scene.fog = new THREE.FogExp2(0x0e0b1d, 0.042);
 
     const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
     camera.position.set(0, 0.35, 9.4);
@@ -72,8 +72,8 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     if (sCtx) {
       const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
       grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.28, 'rgba(130,200,255,0.82)');
-      grad.addColorStop(0.62, 'rgba(0,118,255,0.2)');
+      grad.addColorStop(0.28, 'rgba(201,194,227,0.82)');
+      grad.addColorStop(0.62, 'rgba(139,124,199,0.2)');
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       sCtx.fillStyle = grad;
       sCtx.fillRect(0, 0, 64, 64);
@@ -84,16 +84,15 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     const rig = new THREE.Group();
     scene.add(rig);
 
-    const colBlue = new THREE.Color().setHex(0x0076ff, THREE.LinearSRGBColorSpace);
-    const colCyan = new THREE.Color().setHex(0x38bdf8, THREE.LinearSRGBColorSpace);
-    const colViolet = new THREE.Color().setHex(0x7c5cff, THREE.LinearSRGBColorSpace);
-    const colWhite = new THREE.Color().setHex(0xe8f3ff, THREE.LinearSRGBColorSpace);
+    const colPurple = new THREE.Color().setHex(0x5a3b8c, THREE.LinearSRGBColorSpace);
+    const colLavender = new THREE.Color().setHex(0x8b7cc7, THREE.LinearSRGBColorSpace);
+    const colMist = new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace);
 
     // 1. Inner Leadership Geodesic Core (Wireframe Icosahedron + Glowing Core Sphere)
     const coreIcoGeo = new THREE.IcosahedronGeometry(1.05, 1);
     const coreIcoEdges = new THREE.EdgesGeometry(coreIcoGeo);
     const coreWireMat = new THREE.LineBasicMaterial({
-      color: colCyan,
+      color: colLavender,
       transparent: true,
       opacity: 0.55,
       blending: THREE.AdditiveBlending,
@@ -103,7 +102,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
 
     const innerSphereGeo = new THREE.SphereGeometry(0.42, 24, 24);
     const innerSphereMat = new THREE.MeshBasicMaterial({
-      color: colBlue,
+      color: colPurple,
       transparent: true,
       opacity: 0.72,
       blending: THREE.AdditiveBlending,
@@ -132,9 +131,9 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
       spherePos[ix + 1] = sphereBase[ix + 1] = y;
       spherePos[ix + 2] = sphereBase[ix + 2] = z;
 
-      if (i % 19 === 0) tmpCol.copy(colWhite);
-      else if (i % 3 === 0) tmpCol.copy(colCyan).lerp(colBlue, 0.4);
-      else tmpCol.copy(colBlue).lerp(colViolet, (phi / Math.PI) * 0.65);
+      if (i % 19 === 0) tmpCol.copy(colMist);
+      else if (i % 3 === 0) tmpCol.copy(colLavender).lerp(colPurple, 0.4);
+      else tmpCol.copy(colPurple).lerp(colLavender, (phi / Math.PI) * 0.65);
 
       sphereCol[ix] = tmpCol.r;
       sphereCol[ix + 1] = tmpCol.g;
@@ -174,13 +173,13 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     const hubNodeGeo = new THREE.SphereGeometry(0.11, 16, 16);
     const hubHaloGeo = new THREE.TorusGeometry(0.24, 0.012, 8, 40);
     const hubNodeMat = new THREE.MeshBasicMaterial({
-      color: colWhite,
+      color: colMist,
       transparent: true,
       opacity: 0.95,
       blending: THREE.AdditiveBlending,
     });
     const hubHaloMat = new THREE.MeshBasicMaterial({
-      color: colCyan,
+      color: colLavender,
       transparent: true,
       opacity: 0.65,
       blending: THREE.AdditiveBlending,
@@ -234,7 +233,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
 
     const arcGeo = new THREE.BufferGeometry().setFromPoints(arcVertices);
     const arcMat = new THREE.LineBasicMaterial({
-      color: colBlue,
+      color: colPurple,
       transparent: true,
       opacity: 0.42,
       blending: THREE.AdditiveBlending,
@@ -252,7 +251,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     const packetMat = new THREE.PointsMaterial({
       map: discTex,
       size: 0.24,
-      color: colWhite,
+      color: colMist,
       transparent: true,
       opacity: 0.98,
       depthWrite: false,
@@ -264,7 +263,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     // 4. Twin Inclined Orbital Synergy Rings
     const orbitGeo1 = new THREE.TorusGeometry(3.25, 0.012, 10, 128);
     const orbitMat1 = new THREE.MeshBasicMaterial({
-      color: colBlue,
+      color: colPurple,
       transparent: true,
       opacity: 0.38,
       blending: THREE.AdditiveBlending,
@@ -275,7 +274,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
 
     const orbitGeo2 = new THREE.TorusGeometry(3.55, 0.01, 10, 128);
     const orbitMat2 = new THREE.MeshBasicMaterial({
-      color: colViolet,
+      color: colLavender,
       transparent: true,
       opacity: 0.3,
       blending: THREE.AdditiveBlending,
@@ -285,7 +284,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     rig.add(orbit2);
 
     // 5. Perspective Depth Floor Grid
-    const floorGrid = new THREE.GridHelper(32, 34, 0x2b7fff, 0x101c42);
+    const floorGrid = new THREE.GridHelper(32, 34, 0x5a3b8c, 0x2a1e4d);
     floorGrid.position.set(0, -3.25, 0);
     const gridMats = Array.isArray(floorGrid.material) ? floorGrid.material : [floorGrid.material];
     gridMats.forEach((m) => {
@@ -480,46 +479,59 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     <section
       ref={heroRef}
       aria-label="Leadership and Engineering Constellation"
-      className="relative w-full min-h-[660px] h-[100dvh] bg-[#040713] text-white overflow-hidden border-b border-white/10"
+      className="relative w-full min-h-[660px] h-[100dvh] bg-[#0E0B1D] text-white overflow-hidden border-b border-white/10"
       style={{
         background:
-          'radial-gradient(64% 58% at 72% 48%, rgba(0, 118, 255, 0.22), transparent 72%), radial-gradient(48% 44% at 18% 82%, rgba(124, 92, 255, 0.2), transparent 72%), #040713',
+          'radial-gradient(64% 58% at 72% 48%, rgba(90, 59, 140, 0.28), transparent 72%), radial-gradient(48% 44% at 18% 82%, rgba(139, 124, 199, 0.22), transparent 72%), #0E0B1D',
       }}
     >
       {/* Interactive 3D Neural Constellation Canvas */}
       <div ref={mountRef} aria-hidden="true" className="absolute inset-0 w-full h-full z-0" />
 
+      <div aria-hidden="true" className="team-starfield pointer-events-none absolute inset-0 z-[1]" />
+      <div aria-hidden="true" className="team-ambient-glow pointer-events-none absolute -inset-[12%] z-[1]" />
+      <div
+        aria-hidden="true"
+        className="team-orbit-lines pointer-events-none absolute inset-[12%] z-[1]"
+      />
       {/* Readability Gradient Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className="pointer-events-none absolute inset-0 z-[2]"
         style={{
           background:
-            'linear-gradient(to right, rgba(4, 7, 19, 0.92) 0%, rgba(4, 7, 19, 0.72) 42%, rgba(4, 7, 19, 0.14) 76%, transparent 100%), linear-gradient(to top, rgba(4, 7, 19, 0.9) 0%, transparent 32%)',
+            'linear-gradient(to right, rgba(14, 11, 29, 0.92) 0%, rgba(14, 11, 29, 0.72) 42%, rgba(14, 11, 29, 0.14) 76%, transparent 100%), linear-gradient(to top, rgba(14, 11, 29, 0.9) 0%, transparent 32%)',
         }}
       />
 
+      <div
+        aria-hidden="true"
+        className="team-horizon-glow pointer-events-none absolute z-[3]"
+      />
+      <div
+        aria-hidden="true"
+        className="team-floor-grid pointer-events-none absolute inset-x-[-20%] top-[58%] z-[3]"
+      />
+
       {/* Editorial Foreground */}
-      <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 pt-24 pb-12 flex flex-col justify-end lg:justify-center">
-        <div className="max-w-xl">
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-tight text-white text-balance mb-5">
+      <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 pt-24 pb-12 flex flex-col items-center justify-end lg:justify-center text-center">
+        <div className="max-w-2xl mx-auto">
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-tight text-white text-balance mb-4">
             Minds Engineering{' '}
-            <span className="bg-gradient-to-r from-[#38BDF8] via-[#2B7FFF] to-[#8D6BFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#8B7CC7] via-[#C9C2E3] to-[#5A3B8C] bg-clip-text text-transparent">
               Intelligent Systems
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#C7D3F2] leading-relaxed mb-8">
-            Meet the executive leadership and core engineering specialists connecting applied
-            artificial intelligence, robotics, computer vision, and full-stack cloud engineering
-            into cohesive enterprise systems.
+          <p className="max-w-lg mx-auto text-sm sm:text-base text-[#C9C2E3] leading-relaxed mb-5">
+            Meet the people turning AI, robotics, and software into practical solutions.
           </p>
 
-          <div className="flex flex-wrap gap-3.5">
+          <div className="flex flex-wrap justify-center gap-3.5">
             <button
               type="button"
               onClick={onScrollToTeam}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-[#0076FF] hover:bg-[#1984FF] shadow-[0_0_28px_-4px_rgba(0,118,255,0.75)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.58)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Meet Leadership &amp; Team</span>
               <ArrowDown className="w-4 h-4" />
@@ -527,7 +539,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
             <button
               type="button"
               onClick={() => onOpenCollab('Team & Careers Inquiry')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white border border-white/20 bg-white/[0.06] hover:bg-white/12 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white border border-white/20 bg-white/[0.06] hover:bg-white/12 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Connect With Our Team</span>
               <ArrowRight className="w-4 h-4" />

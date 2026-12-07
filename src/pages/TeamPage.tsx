@@ -23,34 +23,34 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
   };
 
   return (
-    <div className="bg-white text-[#0B0F26]">
+    <div className="bg-[#0E0B1D] text-[#C9C2E3]">
       {/* FUTURISTIC 3D NEURAL CONSTELLATION HERO */}
       <TeamNeuralHero onOpenCollab={onOpenCollab} onScrollToTeam={scrollToTeam} />
 
       {/* SECTION 01: DIRECTOR FEATURED CARD */}
       {director && (
-        <section id="team-leadership" className="scroll-mt-20 py-20 bg-[#F7F8FC] border-b border-[#0B0F26]/8">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <section id="team-leadership" className="scroll-mt-20 py-12 bg-[#2A1E4D]/45 border-b border-white/10">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <DirectionalGlide from="left">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#0B0F26]/10 pb-4 mb-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-6">
                 <div>
                   <SectionKicker className="mb-2">01 · Executive Leadership</SectionKicker>
-                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B0F26]">
+                  <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#C9C2E3]">
                     Director
                   </h2>
                 </div>
-                <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#5F37D7]">
+                <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B7CC7]">
                   Director · Software Engineer | SGI
                 </span>
               </div>
             </DirectionalGlide>
 
             <Reveal>
-              <article className="rounded-3xl bg-white border border-[#0B0F26]/10 shadow-xl shadow-[#0B0F26]/[0.04] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <article className="rounded-2xl bg-[#0E0B1D] border border-white/10 shadow-xl shadow-black/25 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 {/* Director Portrait */}
-                <div className="lg:col-span-5 relative bg-[#0B0F26] min-h-[380px] sm:min-h-[440px]">
+                <div className="md:col-span-4 relative bg-[#0E0B1D] aspect-[4/3] md:aspect-auto md:min-h-[320px]">
                   {failedImages[director.id] ? (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B0F26] via-[#261E64] to-[#447FE7] text-white font-display font-extrabold text-5xl">
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0E0B1D] via-[#2A1E4D] to-[#5A3B8C] text-white font-display font-extrabold text-4xl">
                       {director.initials}
                     </div>
                   ) : (
@@ -61,49 +61,49 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [director.id]: true }))
                       }
-                      className="w-full h-full object-cover object-top block"
+                      className="absolute inset-0 w-full h-full object-contain"
                     />
                   )}
 
                   <div className="absolute top-4 right-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs text-white/95 bg-[#06091E]/75 border border-white/15 px-3 py-1.5 rounded-lg backdrop-blur-sm">
-                      <MapPin className="w-3.5 h-3.5 text-[#7DD3FC]" />
+                    <span className="inline-flex items-center gap-1.5 text-xs text-white/95 bg-[#0E0B1D]/80 border border-white/15 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                      <MapPin className="w-3.5 h-3.5 text-[#C9C2E3]" />
                       {director.location}
                     </span>
                   </div>
                 </div>
 
                 {/* Director Bio & Details */}
-                <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+                <div className="md:col-span-8 p-5 sm:p-6 lg:p-8 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                      <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#5F37D7]">
+                      <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B7CC7]">
                         {director.role}
                       </span>
-                      <span className="text-xs font-medium text-[#525B7A]">
+                      <span className="text-xs font-medium text-[#C9C2E3]/75">
                         {director.affiliation}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] mb-4">
+                    <h3 className="font-display font-extrabold text-2xl text-white mb-2">
                       {director.name}
                     </h3>
 
-                    <p className="text-base text-[#39415E] leading-relaxed mb-7">
+                    <p className="text-sm text-[#C9C2E3] leading-relaxed mb-4">
                       {director.bio}
                     </p>
 
-                    <div className="mb-7">
-                      <h4 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#0B0F26] mb-3">
-                        Leadership Responsibilities
+                    <div className="mb-4">
+                      <h4 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-3">
+                        Leadership Focus
                       </h4>
-                      <ul className="space-y-2.5">
+                      <ul className="space-y-1.5">
                         {director.focusHighlights.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 text-sm text-[#434C6B] leading-relaxed"
+                            className="flex items-start gap-2 text-xs sm:text-[13px] text-[#C9C2E3]/90 leading-relaxed"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-[#5F37D7] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#8B7CC7] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -111,12 +111,12 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-[#0B0F26]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex flex-wrap gap-2">
+                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
                       {director.expertise.map((skill) => (
                         <span
                           key={skill}
-                          className="text-xs font-semibold text-[#0B0F26] bg-[#F7F8FC] border border-[#0B0F26]/12 px-3 py-1.5 rounded-lg"
+                          className="text-[11px] font-semibold text-[#C9C2E3] bg-[#2A1E4D] border border-white/10 px-2.5 py-1 rounded-lg"
                         >
                           {skill}
                         </span>
@@ -130,7 +130,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${director.name} LinkedIn`}
-                          className="w-9 h-9 rounded-lg bg-[#F7F8FC] border border-[#0B0F26]/12 flex items-center justify-center text-[#525B7A] hover:text-[#5F37D7] hover:border-[#5F37D7]/45 transition-colors"
+                          className="w-9 h-9 rounded-lg bg-[#2A1E4D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
                         >
                           <Linkedin className="w-4 h-4" />
                         </a>
@@ -141,7 +141,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${director.name} Website`}
-                          className="w-9 h-9 rounded-lg bg-[#F7F8FC] border border-[#0B0F26]/12 flex items-center justify-center text-[#525B7A] hover:text-[#447FE7] hover:border-[#447FE7]/45 transition-colors"
+                          className="w-9 h-9 rounded-lg bg-[#2A1E4D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
                         >
                           <Globe className="w-4 h-4" />
                         </a>
@@ -156,30 +156,30 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       )}
 
       {/* SECTION 02: CORE TEAM MEMBERS (ABHISHEK & PRAJWAL) */}
-      <section className="py-20 bg-white">
+      <section className="py-16 bg-[#0E0B1D]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <DirectionalGlide from="left">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#0B0F26]/10 pb-4 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-8">
               <div>
                 <SectionKicker className="mb-2">02 · Core Engineering Specialists</SectionKicker>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B0F26]">
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#C9C2E3]">
                   Engineering Team Members
                 </h2>
               </div>
-              <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#447FE7]">
+              <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B7CC7]">
                 AI Systems · Robotics &amp; Software
               </span>
             </div>
           </DirectionalGlide>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
             {engineers.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
-                <article className="group h-full rounded-3xl bg-[#F7F8FC] border border-[#0B0F26]/10 hover:bg-white hover:border-[#5F37D7]/40 hover:shadow-2xl hover:shadow-[#5F37D7]/10 transition-all duration-300 overflow-hidden flex flex-col">
+                <article className="group h-full rounded-3xl bg-gradient-to-br from-[#2A1E4D] to-[#0E0B1D] border border-[#3A3A52] hover:border-[#8B7CC7]/70 hover:shadow-2xl hover:shadow-[#5A3B8C]/25 transition-all duration-300 overflow-hidden flex flex-col">
                   {/* Member Portrait Header */}
-                  <div className="relative h-[340px] sm:h-[380px] bg-[#0B0F26] overflow-hidden shrink-0">
+                  <div className="relative h-[220px] sm:h-[260px] bg-[#0E0B1D] overflow-hidden shrink-0">
                     {failedImages[member.id] ? (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B0F26] via-[#261E64] to-[#447FE7] text-white font-display font-extrabold text-4xl">
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0E0B1D] via-[#2A1E4D] to-[#5A3B8C] text-white font-display font-extrabold text-3xl">
                         {member.initials}
                       </div>
                     ) : (
@@ -196,49 +196,49 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
 
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#06091E]/90 via-[#06091E]/20 to-transparent pointer-events-none"
+                      className="absolute inset-0 bg-gradient-to-t from-[#0E0B1D]/95 via-[#0E0B1D]/25 to-transparent pointer-events-none"
                     />
 
-                    <div className="absolute top-4 right-4 font-mono-tabular text-xs font-bold text-white/90 bg-[#06091E]/75 border border-white/15 px-3 py-1 rounded-lg backdrop-blur-sm">
+                    <div className="absolute top-4 right-4 font-mono-tabular text-xs font-bold text-white/90 bg-[#0E0B1D]/80 border border-white/15 px-3 py-1 rounded-lg backdrop-blur-sm">
                       Member · {member.index}
                     </div>
 
-                    <div className="absolute bottom-5 left-6 right-6 text-white">
-                      <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#7DD3FC] mb-1">
+                    <div className="absolute bottom-4 left-5 right-5 text-white">
+                      <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-1">
                         {member.affiliation}
                       </div>
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                      <h3 className="font-display font-extrabold text-lg sm:text-xl text-white">
                         {member.name}
                       </h3>
-                      <div className="text-sm font-medium text-[#D6E0FF] mt-0.5">
+                      <div className="text-xs font-medium text-[#C9C2E3] mt-0.5">
                         {member.role}
                       </div>
                     </div>
                   </div>
 
                   {/* Member Structured Information */}
-                  <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#525B7A] mb-4">
-                        <MapPin className="w-3.5 h-3.5 text-[#5F37D7]" />
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#C9C2E3]/75 mb-3">
+                        <MapPin className="w-3.5 h-3.5 text-[#8B7CC7]" />
                         <span>{member.location}</span>
                       </div>
 
-                      <p className="text-sm sm:text-[15px] text-[#2F3754] leading-relaxed mb-6">
+                      <p className="text-xs sm:text-sm text-[#C9C2E3]/90 leading-relaxed mb-4">
                         {member.bio}
                       </p>
 
-                      <div className="mb-6">
-                        <h4 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#0B0F26] mb-3">
+                      <div className="mb-4">
+                        <h4 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-2">
                           Key Engineering Focus
                         </h4>
-                        <ul className="space-y-2">
+                        <ul className="space-y-1.5">
                           {member.focusHighlights.map((highlight) => (
                             <li
                               key={highlight}
-                              className="flex items-start gap-2.5 text-xs sm:text-sm text-[#434C6B] leading-relaxed"
+                              className="flex items-start gap-2 text-[11px] sm:text-xs text-[#C9C2E3]/85 leading-relaxed"
                             >
-                              <CheckCircle2 className="w-4 h-4 text-[#447FE7] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#8B7CC7] shrink-0 mt-0.5" />
                               <span>{highlight}</span>
                             </li>
                           ))}
@@ -246,12 +246,12 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       </div>
                     </div>
 
-                    <div className="pt-5 border-t border-[#0B0F26]/10 flex flex-wrap items-center justify-between gap-4">
+                    <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap gap-1.5">
                         {member.expertise.map((skill) => (
                           <span
                             key={skill}
-                            className="text-[11px] font-semibold text-[#0B0F26] bg-white border border-[#0B0F26]/12 px-2.5 py-1 rounded-md"
+                            className="text-[11px] font-semibold text-[#C9C2E3] bg-[#0E0B1D] border border-white/10 px-2.5 py-1 rounded-md"
                           >
                             {skill}
                           </span>
@@ -265,7 +265,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${member.name} LinkedIn`}
-                            className="w-9 h-9 rounded-lg bg-white border border-[#0B0F26]/12 flex items-center justify-center text-[#525B7A] hover:text-[#5F37D7] hover:border-[#5F37D7]/45 transition-colors"
+                            className="w-9 h-9 rounded-lg bg-[#0E0B1D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
                           >
                             <Linkedin className="w-4 h-4" />
                           </a>
@@ -276,7 +276,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${member.name} GitHub`}
-                            className="w-9 h-9 rounded-lg bg-white border border-[#0B0F26]/12 flex items-center justify-center text-[#525B7A] hover:text-[#447FE7] hover:border-[#447FE7]/45 transition-colors"
+                            className="w-9 h-9 rounded-lg bg-[#0E0B1D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
                           >
                             <Github className="w-4 h-4" />
                           </a>
@@ -292,22 +292,22 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       </section>
 
       {/* COLLABORATION CTA BAND */}
-      <section className="py-16 sm:py-20 bg-[#06091E] text-white border-t border-white/10">
+      <section className="py-14 sm:py-16 bg-[#0E0B1D] text-white border-t border-white/10">
         <DirectionalGlide from="bottom" className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <SectionKicker dark align="center" className="mb-3">
             Build With MindLyft AI
           </SectionKicker>
-          <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+          <h2 className="font-display font-extrabold text-xl sm:text-3xl text-white mb-3">
             Collaborate Directly With Our Leadership &amp; Engineering Team
           </h2>
-          <p className="text-sm sm:text-base text-[#B8C4EC] max-w-2xl mx-auto mb-8 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#C9C2E3] max-w-2xl mx-auto mb-6 leading-relaxed">
             Whether you are exploring custom AI workflows, autonomous robotics R&amp;D, or joining
             our technical division, start a conversation with us directly.
           </p>
           <button
             type="button"
             onClick={() => onOpenCollab('Team & Careers Inquiry')}
-            className="btn-shimmer inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-110 transition-all cursor-pointer"
+            className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 transition-all cursor-pointer"
           >
             Connect With Our Team
             <ArrowRight className="w-4 h-4" />

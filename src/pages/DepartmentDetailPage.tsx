@@ -244,15 +244,7 @@ export function DepartmentDetailPage({
     return () => window.clearInterval(timer);
   }, [prefersReduced, trackPaused, department.focusAreas.length]);
 
-  // Scroll-driven motion refs for Exploded Layer & Horizon Scan Stage
-  const techSectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress: techProgress } = useScroll({
-    target: techSectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const layeredTopY = useTransform(techProgress, [0, 1], ['26px', '-26px']);
-  const macroZoomScale = useTransform(techProgress, [0, 0.5, 1], [0.95, 1.04, 0.98]);
-
+  // Scroll-driven motion for the Horizon Scan Stage
   const horizonRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress: horizonProgress } = useScroll({
     target: horizonRef,
@@ -273,7 +265,7 @@ export function DepartmentDetailPage({
   return (
     <div className="bg-[#0E0B1D] text-white overflow-x-clip">
       {/* 1. FUTURISTIC LAB HERO (VIDEO 00:00-00:01) WITH PARTICULAR LAB 3D IMAGE */}
-      <section className="relative pt-28 pb-20 sm:pt-32 sm:pb-24 bg-[#0E0B1D] border-b border-[#3A3A52]/70 overflow-hidden">
+      <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 bg-[#0E0B1D] border-b border-[#3A3A52]/70 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[960px] h-[440px] rounded-full blur-3xl opacity-35"
@@ -290,36 +282,36 @@ export function DepartmentDetailPage({
           <button
             type="button"
             onClick={() => onNavigate('/rd')}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#C9C2E3] hover:text-white mb-8 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9C2E3] hover:text-white mb-6 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All R&amp;D Labs</span>
           </button>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9C2E3] mb-3">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9C2E3] mb-3">
                 <LabIcon className="w-4 h-4 text-[#8B7CC7]" />
                 <span>{detailCopy.heroKicker}</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.6rem] uppercase leading-[1.02] tracking-tight text-white text-balance mb-4">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl uppercase leading-[1.05] tracking-tight text-white text-balance mb-3">
                 {stageTitle}
               </h1>
 
-              <p className="font-display font-semibold text-lg sm:text-xl text-[#8B7CC7] leading-snug mb-4">
+              <p className="font-display font-semibold text-base sm:text-lg text-[#8B7CC7] leading-snug mb-3">
                 {department.tagline}
               </p>
 
-              <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed mb-8">
+              <p className="text-sm text-[#C9C2E3]/90 leading-relaxed mb-6">
                 {department.longDescription}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenCollab(`${department.title} Project`)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.75)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.75)] transition-all whitespace-normal sm:whitespace-nowrap cursor-pointer"
                 >
                   <span>Start {department.title} Project</span>
                   <ArrowRight className="w-4 h-4" />
@@ -327,7 +319,7 @@ export function DepartmentDetailPage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/services')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white border border-[#8B7CC7]/50 bg-[#2A1E4D]/60 hover:bg-[#5A3B8C]/50 hover:border-[#C9C2E3] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white border border-[#8B7CC7]/50 bg-[#2A1E4D]/60 hover:bg-[#5A3B8C]/50 hover:border-[#C9C2E3] transition-all whitespace-normal sm:whitespace-nowrap cursor-pointer"
                 >
                   <span>Explore Capabilities</span>
                 </button>
@@ -360,7 +352,7 @@ export function DepartmentDetailPage({
                 />
                 <div className="absolute inset-x-6 bottom-5 flex items-center justify-between gap-4 text-xs text-[#C9C2E3]">
                   <span className="font-semibold text-white">{department.title} Division</span>
-                  <span>
+                  <span className="text-right">
                     {department.index} · {department.focusAreas.length} Research Tracks
                   </span>
                 </div>
@@ -371,7 +363,7 @@ export function DepartmentDetailPage({
       </section>
 
       {/* 2. THREE GLOWING BLUEPRINT CARDS (MATCHING VIDEO 00:00 LAB CARDS) */}
-      <section className="relative py-20 sm:py-24 bg-[#0E0B1D] overflow-hidden">
+      <section className="relative py-16 sm:py-20 bg-[#0E0B1D] overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[320px] rounded-full blur-3xl opacity-25"
@@ -381,17 +373,17 @@ export function DepartmentDetailPage({
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-2xl mb-8">
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-2">
               Division Blueprint
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-white">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white text-balance">
               Research Scope, Outputs &amp; Standards
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article className="group relative h-full rounded-2xl border border-[#3A3A52] hover:border-[#8B7CC7] bg-gradient-to-b from-[#2A1E4D]/65 via-[#181235]/90 to-[#0E0B1D] p-7 transition-all duration-300 shadow-[0_18px_48px_-16px_rgba(90,59,140,0.45)] overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article className="group relative h-full rounded-2xl border border-[#3A3A52] hover:border-[#8B7CC7] bg-gradient-to-b from-[#2A1E4D]/65 via-[#181235]/90 to-[#0E0B1D] p-5 sm:p-6 transition-all duration-300 shadow-[0_18px_48px_-16px_rgba(90,59,140,0.45)] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[#C9C2E3]/70 to-transparent"
@@ -402,10 +394,10 @@ export function DepartmentDetailPage({
               <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                 01 · Research &amp; Build
               </div>
-              <h3 className="font-display font-bold text-xl text-white mb-4">
+              <h3 className="font-display font-bold text-lg text-white mb-3">
                 Core Focus Areas
               </h3>
-              <ul className="space-y-3 text-sm text-[#C9C2E3]/90">
+              <ul className="space-y-2.5 text-sm text-[#C9C2E3]/90">
                 {department.focusAreas.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#8B7CC7] shrink-0 mt-0.5" />
@@ -415,7 +407,7 @@ export function DepartmentDetailPage({
               </ul>
             </article>
 
-            <article className="group relative h-full rounded-2xl border border-[#3A3A52] hover:border-[#8B7CC7] bg-gradient-to-b from-[#2A1E4D]/65 via-[#181235]/90 to-[#0E0B1D] p-7 transition-all duration-300 shadow-[0_18px_48px_-16px_rgba(90,59,140,0.45)] overflow-hidden">
+            <article className="group relative h-full rounded-2xl border border-[#3A3A52] hover:border-[#8B7CC7] bg-gradient-to-b from-[#2A1E4D]/65 via-[#181235]/90 to-[#0E0B1D] p-5 sm:p-6 transition-all duration-300 shadow-[0_18px_48px_-16px_rgba(90,59,140,0.45)] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[#C9C2E3]/70 to-transparent"
@@ -426,10 +418,10 @@ export function DepartmentDetailPage({
               <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                 02 · Production Outputs
               </div>
-              <h3 className="font-display font-bold text-xl text-white mb-4">
+              <h3 className="font-display font-bold text-lg text-white mb-3">
                 Typical Deliverables
               </h3>
-              <ul className="space-y-3 text-sm text-[#C9C2E3]/90">
+              <ul className="space-y-2.5 text-sm text-[#C9C2E3]/90">
                 {department.deliverables.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#C9C2E3] shrink-0 mt-0.5" />
@@ -439,7 +431,7 @@ export function DepartmentDetailPage({
               </ul>
             </article>
 
-            <article className="group relative h-full rounded-2xl border border-[#3A3A52] hover:border-[#8B7CC7] bg-gradient-to-b from-[#2A1E4D]/65 via-[#181235]/90 to-[#0E0B1D] p-7 transition-all duration-300 shadow-[0_18px_48px_-16px_rgba(90,59,140,0.45)] overflow-hidden">
+            <article className="group relative h-full rounded-2xl border border-[#3A3A52] hover:border-[#8B7CC7] bg-gradient-to-b from-[#2A1E4D]/65 via-[#181235]/90 to-[#0E0B1D] p-5 sm:p-6 transition-all duration-300 shadow-[0_18px_48px_-16px_rgba(90,59,140,0.45)] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[#C9C2E3]/70 to-transparent"
@@ -450,10 +442,10 @@ export function DepartmentDetailPage({
               <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                 03 · Reliability Standards
               </div>
-              <h3 className="font-display font-bold text-xl text-white mb-4">
+              <h3 className="font-display font-bold text-lg text-white mb-3">
                 Architecture Principles
               </h3>
-              <ul className="space-y-3 text-sm text-[#C9C2E3]/90">
+              <ul className="space-y-2.5 text-sm text-[#C9C2E3]/90">
                 {department.architectureHighlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#8B7CC7] shrink-0 mt-0.5" />
@@ -466,102 +458,15 @@ export function DepartmentDetailPage({
         </div>
       </section>
 
-      {/* 3. VIDEO 00:02: LAYERED LAB ARCHITECTURE BANNER + INTELLIGENT TECHNOLOGY SPLIT */}
-      <section
-        ref={techSectionRef}
-        className="relative py-20 sm:py-24 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-          {/* Scroll-Driven Layered Hardware / Lab Architecture Banner */}
-          <motion.div
-            style={prefersReduced ? undefined : { y: layeredTopY }}
-            className="relative rounded-3xl overflow-hidden border border-[#3A3A52]/90 bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D] h-56 sm:h-72 shadow-xl shadow-[#5A3B8C]/30"
-          >
-            <VioletDetailImage
-              src={labSecondaryImg}
-              alt={`${department.title} system architecture`}
-              title={department.title}
-              className="w-full h-full object-cover opacity-90"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#0E0B1D]/90 via-[#0E0B1D]/35 to-[#0E0B1D]/80"
-            />
-            <div className="absolute inset-0 flex items-center px-6 sm:px-10">
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
-                  Modular Engineering Stack
-                </div>
-                <div className="font-display font-bold text-xl sm:text-3xl text-white">
-                  {department.title} · {detailCopy.stackTags.join(' · ')}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Bottom Split: Giant Uppercase INTELLIGENT ... + Macro Zoomed Lab Render */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-3">
-                Core R&amp;D Architecture
-              </div>
-              <h2 className="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.98] text-white mb-5">
-                {detailCopy.techHeadlineLead}{' '}
-                <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
-                  {detailCopy.techHeadlineAccent}
-                </span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#C9C2E3]/85 leading-relaxed mb-7">
-                {detailCopy.techDescription}
-              </p>
-
-              <div className="grid grid-cols-2 gap-3">
-                {detailCopy.stackTags.map((tag, i) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => onOpenCollab(`${department.title}: ${tag}`)}
-                    className="px-4 py-3 rounded-xl border border-[#3A3A52]/90 bg-[#2A1E4D]/40 hover:border-[#8B7CC7] hover:bg-[#5A3B8C]/45 text-left text-xs font-semibold text-[#C9C2E3] hover:text-white transition-all cursor-pointer flex items-center justify-between"
-                  >
-                    <span className="truncate">
-                      0{i + 1} · {tag}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#8B7CC7] shrink-0" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <motion.div
-                style={prefersReduced ? undefined : { scale: macroZoomScale }}
-                className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-[#8B7CC7]/45 bg-[#0E0B1D] shadow-[0_26px_70px_-14px_rgba(90,59,140,0.55)]"
-              >
-                <VioletDetailImage
-                  src={labHeroImg}
-                  alt={`${department.title} core macro system`}
-                  title={department.title}
-                  className="w-full h-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0E0B1D]/60 via-transparent to-[#8B7CC7]/15"
-                />
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. VIDEO 00:03-00:04: HORIZONTAL APPLICATIONS CAROUSEL FOR THIS LAB */}
-      <section className="relative py-20 sm:py-24 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden">
+      {/* 3. HORIZONTAL APPLICATIONS CAROUSEL FOR THIS LAB */}
+      <section className="relative py-16 sm:py-20 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
                 {department.title} Applications
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-white">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white text-balance">
                 Specialized Focus Tracks
               </h2>
             </div>
@@ -577,7 +482,7 @@ export function DepartmentDetailPage({
           </div>
 
           <div className="relative">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout" initial={false}>
                 {visibleTracks.map((item) => (
                   <motion.button
@@ -601,11 +506,11 @@ export function DepartmentDetailPage({
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-[#0E0B1D] via-[#0E0B1D]/55 to-[#2A1E4D]/20"
                     />
-                    <div className="absolute inset-x-0 bottom-0 p-6">
+                    <div className="absolute inset-x-0 bottom-0 p-5">
                       <div className="text-xs font-semibold text-[#8B7CC7] mb-1">
                         Track 0{item.idx + 1} · {department.title}
                       </div>
-                      <h3 className="font-display font-extrabold text-lg sm:text-xl text-white leading-snug">
+                      <h3 className="font-display font-extrabold text-base sm:text-lg text-white leading-snug">
                         {item.label}
                       </h3>
                     </div>
@@ -642,22 +547,22 @@ export function DepartmentDetailPage({
         </div>
       </section>
 
-      {/* 5. VIDEO 00:05: BEYOND THE HORIZON — PARTICULAR LAB MODEL + LASER SCAN BEAM */}
+      {/* 4. BEYOND THE HORIZON — PARTICULAR LAB MODEL + LASER SCAN BEAM */}
       <section
         ref={horizonRef}
-        className="relative py-20 sm:py-24 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden"
+        className="relative py-16 sm:py-20 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="mb-6">
+          <div className="mb-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
               {detailCopy.horizonKicker}
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-white">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white text-balance">
               {detailCopy.horizonTitle}
             </h2>
           </div>
 
-          <div className="relative h-[380px] sm:h-[480px] rounded-3xl overflow-hidden border border-[#8B7CC7]/45 bg-[#0E0B1D] shadow-2xl shadow-[#5A3B8C]/40">
+          <div className="relative h-[320px] sm:h-[420px] rounded-3xl overflow-hidden border border-[#8B7CC7]/45 bg-[#0E0B1D] shadow-2xl shadow-[#5A3B8C]/40">
             <div className="absolute inset-0 pointer-events-none">
               <LabAtmosphereCanvas mode="horizon" />
             </div>
@@ -702,8 +607,8 @@ export function DepartmentDetailPage({
         </div>
       </section>
 
-      {/* 6. VIDEO 00:06-00:07: PREMIUM CTA + EXPLORE OTHER 6 LABS */}
-      <section className="relative py-20 sm:py-24 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden">
+      {/* 5. PREMIUM CTA + EXPLORE OTHER 6 LABS */}
+      <section className="relative py-16 sm:py-20 bg-[#0E0B1D] border-t border-[#3A3A52]/70 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -713,19 +618,19 @@ export function DepartmentDetailPage({
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-20">
-          <div className="rounded-3xl border border-[#8B7CC7]/45 bg-gradient-to-br from-[#2A1E4D]/75 via-[#171133]/92 to-[#0E0B1D]/98 p-7 sm:p-12 shadow-2xl shadow-[#5A3B8C]/40 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
+          <div className="rounded-3xl border border-[#8B7CC7]/45 bg-gradient-to-br from-[#2A1E4D]/75 via-[#171133]/92 to-[#0E0B1D]/98 p-6 sm:p-8 shadow-2xl shadow-[#5A3B8C]/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3] mb-3">
                 Collaborate With {department.title}
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-[1.02] text-white mb-4">
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight leading-[1.05] text-white text-balance mb-3">
                 {detailCopy.ctaTitleLead}{' '}
                 <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
                   {detailCopy.ctaTitleAccent}
                 </span>
               </h2>
-              <p className="text-sm sm:text-base text-[#C9C2E3]/85 leading-relaxed mb-7">
+              <p className="text-sm text-[#C9C2E3]/85 leading-relaxed mb-5">
                 Work directly with MindLyft AI’s {department.title} engineers from research
                 validation and architecture design to production rollout.
               </p>
@@ -734,7 +639,7 @@ export function DepartmentDetailPage({
                 <button
                   type="button"
                   onClick={() => onOpenCollab(`${department.title} R&D Collaboration`)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.75)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wide text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.75)] transition-all whitespace-normal sm:whitespace-nowrap cursor-pointer"
                 >
                   <span>Start {department.title} Project</span>
                   <ArrowRight className="w-4 h-4" />
@@ -742,7 +647,7 @@ export function DepartmentDetailPage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/rd')}
-                  className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white border border-[#8B7CC7]/50 bg-[#2A1E4D]/60 hover:bg-[#5A3B8C]/50 hover:border-[#C9C2E3] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-5 py-3 rounded-full text-xs font-semibold text-white border border-[#8B7CC7]/50 bg-[#2A1E4D]/60 hover:bg-[#5A3B8C]/50 hover:border-[#C9C2E3] transition-all whitespace-normal sm:whitespace-nowrap cursor-pointer"
                 >
                   All 7 R&amp;D Labs
                 </button>
@@ -776,7 +681,7 @@ export function DepartmentDetailPage({
                 <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9C2E3]/80 mb-1.5">
                   Explore Other Divisions
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
+                <h2 className="font-display font-bold text-xl sm:text-2xl text-white">
                   All MindLyft R&amp;D Labs
                 </h2>
               </div>
@@ -789,7 +694,7 @@ export function DepartmentDetailPage({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {otherDepartments.map((d) => {
                 const otherImg = LAB_3D_MEDIA[d.slug] ?? d.image;
                 return (

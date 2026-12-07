@@ -13,7 +13,7 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
   return (
     <section
       id="our-clients"
-      className="scroll-mt-20 relative py-20 bg-[#0E0B1D] text-white border-t border-[#3A3A52]/65 overflow-hidden"
+      className="scroll-mt-20 relative py-16 bg-[#0E0B1D] text-white border-t border-[#3A3A52]/65 overflow-hidden"
     >
       {/* Ambient Radial Violet Aura */}
       <div
@@ -26,18 +26,18 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col items-center text-center gap-6 pb-8 mb-10 border-b border-[#3A3A52]/65">
+        <div className="flex flex-col items-center text-center gap-5 pb-7 mb-8 border-b border-[#3A3A52]/65">
           <div className="max-w-2xl">
             <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9C2E3]/80 mb-3">
               Our Clients · Case Studies
             </div>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white mb-3">
               Organisations We{' '}
               <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
                 Build With
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#C9C2E3]/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#C9C2E3]/90 leading-relaxed">
               Delivering tailored AI platforms, intelligent automation, and enterprise engineering
               across industries. Click any client to open its case study.
             </p>
@@ -46,7 +46,7 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
           <button
             type="button"
             onClick={() => onOpenCollab('Client Project Inquiry')}
-            className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] border border-[#C9C2E3]/30 shadow-[0_0_24px_-6px_rgba(139,124,199,0.75)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] border border-[#C9C2E3]/30 shadow-[0_0_24px_-6px_rgba(139,124,199,0.75)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Work With Us</span>
             <ArrowRight className="w-4 h-4" />
@@ -54,7 +54,7 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
         </div>
 
         {/* Client Cards with Official Logos (2x5 Desktop Grid) — Click Opens Case Study */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {PORTFOLIO_CLIENTS.map((client, idx) => (
             <motion.button
               key={client.slug}
@@ -65,18 +65,18 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
               transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
               whileHover={prefersReduced ? undefined : { y: -4 }}
               onClick={() => onNavigate(`/case-studies/${client.slug}`)}
-              className="group relative text-center rounded-2xl border border-[#3A3A52]/80 bg-[#2A1E4D]/35 hover:bg-[#5A3B8C]/40 hover:border-[#8B7CC7] hover:shadow-[0_14px_38px_-14px_rgba(139,124,199,0.55)] transition-all duration-250 p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer"
+              className="group relative text-center rounded-2xl border border-[#3A3A52]/80 bg-[#2A1E4D]/35 hover:bg-[#5A3B8C]/40 hover:border-[#8B7CC7] hover:shadow-[0_14px_38px_-14px_rgba(139,124,199,0.55)] transition-all duration-250 p-3 flex flex-col items-center justify-between gap-3 cursor-pointer"
             >
-              <div className="h-24 w-full rounded-xl bg-white px-4 py-3 flex items-center justify-center overflow-hidden shadow-sm">
+              <div className="h-20 w-full rounded-xl bg-white px-4 py-3 flex items-center justify-center overflow-hidden shadow-sm">
                 <img
                   src={client.logo}
                   alt={`${client.name} logo`}
                   loading="lazy"
-                  className="max-h-16 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                  className="max-h-14 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
 
-              <h3 className="font-display font-bold text-sm sm:text-base text-white group-hover:text-[#C9C2E3] transition-colors leading-snug text-center w-full">
+              <h3 className="font-display font-bold text-xs sm:text-sm text-white group-hover:text-[#C9C2E3] transition-colors leading-snug text-center w-full">
                 {client.name}
               </h3>
             </motion.button>

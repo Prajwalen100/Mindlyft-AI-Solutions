@@ -27,6 +27,12 @@
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
+
+  .font-hero-italic {
+    font-family: "Inter Tight", "Manrope", sans-serif;
+    font-style: italic;
+    font-weight: 600;
+  }
 }
 
 @keyframes marquee-scroll {
@@ -66,6 +72,109 @@
   100% {
     transform: rotate(360deg);
   }
+}
+
+@keyframes team-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(5%, -3%, 0) scale(1.12);
+    opacity: 0.78;
+  }
+}
+
+@keyframes team-star-drift {
+  0%,
+  100% {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  50% {
+    background-position: 54px 38px, -45px 32px, 52px -36px, -48px -42px;
+  }
+}
+
+@keyframes team-floor-drift {
+  0%,
+  100% {
+    transform: perspective(560px) rotateX(62deg) translateY(0);
+    opacity: 0.52;
+  }
+  50% {
+    transform: perspective(560px) rotateX(62deg) translateY(12px);
+    opacity: 0.76;
+  }
+}
+
+@keyframes team-horizon-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.94);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+.team-starfield {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(201, 194, 227, 0.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 76% 22%, rgba(201, 194, 227, 0.38) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 58% 72%, rgba(139, 124, 199, 0.55) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 88% 64%, rgba(201, 194, 227, 0.35) 0 1px, transparent 1.6px);
+  background-size: 290px 250px, 360px 310px, 420px 360px, 510px 430px;
+  animation: team-star-drift 48s ease-in-out infinite;
+}
+
+.team-ambient-glow {
+  background:
+    radial-gradient(ellipse at 12% 80%, rgba(201, 194, 227, 0.22), transparent 38%),
+    radial-gradient(ellipse at 60% 48%, rgba(90, 59, 140, 0.3), transparent 48%),
+    radial-gradient(ellipse at 80% 16%, rgba(139, 124, 199, 0.18), transparent 42%);
+  filter: blur(28px);
+  animation: team-ambient-drift 18s ease-in-out infinite;
+}
+
+.team-orbit-lines {
+  border: 1px solid rgba(201, 194, 227, 0.08);
+  border-radius: 50%;
+  transform: rotate(-17deg) scale(1.35, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(139, 124, 199, 0.04),
+    inset 0 0 90px rgba(90, 59, 140, 0.06);
+}
+
+.team-horizon-glow {
+  left: 50%;
+  top: 66%;
+  width: min(86vw, 920px);
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(201, 194, 227, 0.32) 0%,
+    rgba(139, 124, 199, 0.2) 28%,
+    rgba(90, 59, 140, 0.1) 52%,
+    transparent 76%
+  );
+  filter: blur(20px);
+  animation: team-horizon-pulse 9s ease-in-out infinite;
+}
+
+.team-floor-grid {
+  height: 68%;
+  transform-origin: center top;
+  background-image:
+    radial-gradient(ellipse at 50% 2%, rgba(201, 194, 227, 0.22), transparent 62%),
+    linear-gradient(rgba(139, 124, 199, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 59, 140, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 36px, 72px 36px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  animation: team-floor-drift 12s ease-in-out infinite;
 }
 
 .animate-marquee {
@@ -113,7 +222,11 @@
   .animate-marquee,
   .animate-orbit-slow,
   .animate-gradient-text,
-  .btn-shimmer:hover::after {
+  .btn-shimmer:hover::after,
+  .team-ambient-glow,
+  .team-starfield,
+  .team-floor-grid,
+  .team-horizon-glow {
     animation: none;
   }
 }

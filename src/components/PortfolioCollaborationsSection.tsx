@@ -332,7 +332,7 @@ function CollaborationsTrack({ suffix }: { suffix: string }) {
 
 export function PortfolioCollaborationsSection() {
   return (
-    <section className="relative py-14 sm:py-16 bg-[#0E0B1D] text-white border-y border-[#3A3A52]/65 overflow-hidden">
+    <section className="relative py-12 sm:py-14 bg-[#0E0B1D] text-white border-y border-[#3A3A52]/65 overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -355,7 +355,7 @@ export function PortfolioCollaborationsSection() {
           <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9C2E3]/80 mb-3">
             Strategic Collaborations
           </div>
-          <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white">
+          <h2 className="font-display font-bold text-xl sm:text-3xl tracking-tight text-white">
             With Acknowledgement &amp;{' '}
             <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
               Institutional Support
