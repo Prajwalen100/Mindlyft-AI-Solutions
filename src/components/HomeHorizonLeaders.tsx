@@ -35,9 +35,9 @@ export function HomeHorizonLeaders({ onNavigate }: HomeHorizonLeadersProps) {
               key={`${client.slug}-${idx}`}
               type="button"
               onClick={() => onNavigate(`/case-studies/${client.slug}`)}
-              className="group inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[#3A3A52]/65 bg-[#2A1E4D]/35 hover:bg-[#5A3B8C]/45 hover:border-[#8B7CC7] transition-all shrink-0 cursor-pointer"
+              className="group inline-flex items-center gap-3 shrink-0 cursor-pointer"
             >
-              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center p-1 overflow-hidden shrink-0">
+              <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center p-1 overflow-hidden shrink-0">
                 <img
                   src={client.logo}
                   alt={client.name}
