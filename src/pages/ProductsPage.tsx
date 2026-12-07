@@ -79,9 +79,9 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
             className="max-w-2xl mx-auto pointer-events-auto"
           >
             <h1 className="font-display font-extrabold text-[clamp(26px,3.4vw,46px)] leading-[1.12] tracking-[-0.03em] text-white mb-4">
-              Intelligent products.{' '}
+              Intelligent products{' '}
               <span className="block bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
-                Built for your industry.
+                Built for your industry
               </span>
             </h1>
 
