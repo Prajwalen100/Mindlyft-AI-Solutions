@@ -406,19 +406,20 @@ export const PRODUCTS: ProductItem[] = [
   {
     slug: 'emellos',
     name: 'EMELLOS',
-    category: 'Business Communication & Digital Workflows',
+    category: 'Email Campaign & Newsletter Marketing',
     status: 'Coming Soon',
     shortDescription:
-      'A future-ready intelligent platform designed to simplify business communication and digital workflows.',
+      'Create newsletters, manage subscriber lists, send email campaigns, and see what resonates with readers.',
     longDescription:
-      'EMELLOS unifies team coordination, structured workflow routing, departmental visibility, and operational follow-through in a single intelligent workspace built for modern organizations.',
+      'EMELLOS helps institutes and companies design newsletters with ready-made templates, preview campaigns, manage subscribers, schedule delivery, and review email performance.',
     modules: [
-      'Unified Digital Workflow Routing',
-      'Company Department Monitor Integration',
-      'Sales Tracker & Placement Assistance Modules',
-      'AI-Assisted Action Summaries & Alerts',
+      'Visual Newsletter Editor & Templates',
+      'Live Campaign Preview',
+      'Subscriber Lists, CSV Import & Unsubscribe Links',
+      'Immediate or Scheduled Campaign Delivery',
+      'Open, Click, Bounce & Top-Link Analytics',
     ],
-    targetUsers: ['Operations Leaders', 'Cross-Functional Teams', 'Growing Enterprises'],
+    targetUsers: ['Institutes', 'Marketing Teams', 'Newsletter Publishers'],
     accentType: 'gradient',
   },
   {

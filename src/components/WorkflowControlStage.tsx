@@ -10,26 +10,26 @@ interface WorkflowControlStageProps {
 
 const STAGE_STYLES = [
   {
-    gradient: 'from-[#9333EA] via-[#7C3AED] to-[#5F37D7]',
-    barGradient: 'from-[#A855F7] to-[#5F37D7]',
-    nodeHex: '#A855F7',
-    glow: 'shadow-[0_24px_65px_-14px_rgba(147,51,234,0.52)]',
+    gradient: 'from-[#8B5CF6] via-[#7C3AED] to-[#5F37D7]',
+    barGradient: 'from-[#A78BFA] to-[#5F37D7]',
+    nodeHex: '#A78BFA',
+    glow: 'shadow-[0_24px_65px_-14px_rgba(139,92,246,0.5)]',
     collapsedHeightClass: 'h-[148px]',
     icon: Sliders,
   },
   {
-    gradient: 'from-[#2563EB] via-[#3B82F6] to-[#1D4ED8]',
-    barGradient: 'from-[#3B82F6] to-[#1E40AF]',
-    nodeHex: '#3B82F6',
-    glow: 'shadow-[0_24px_65px_-14px_rgba(59,130,246,0.52)]',
+    gradient: 'from-[#7C3AED] via-[#6D28D9] to-[#4C1D95]',
+    barGradient: 'from-[#8B5CF6] to-[#5F37D7]',
+    nodeHex: '#8B5CF6',
+    glow: 'shadow-[0_24px_65px_-14px_rgba(124,58,237,0.5)]',
     collapsedHeightClass: 'h-[208px]',
     icon: GitBranch,
   },
   {
-    gradient: 'from-[#10B981] via-[#059669] to-[#0D9488]',
-    barGradient: 'from-[#34D399] to-[#059669]',
-    nodeHex: '#10B981',
-    glow: 'shadow-[0_24px_65px_-14px_rgba(16,185,129,0.48)]',
+    gradient: 'from-[#6D28D9] via-[#5F37D7] to-[#2B155F]',
+    barGradient: 'from-[#7C3AED] to-[#4C1D95]',
+    nodeHex: '#7C3AED',
+    glow: 'shadow-[0_24px_65px_-14px_rgba(95,55,215,0.48)]',
     collapsedHeightClass: 'h-[268px]',
     icon: Activity,
   },
@@ -81,14 +81,13 @@ export function WorkflowControlStage({ experience }: WorkflowControlStageProps) 
         {/* Section Heading */}
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
           <SectionKicker dark align="center" className="mb-3">
-            Multiply Operational Clarity
+            Explore the Platform
           </SectionKicker>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight mb-3">
-            Deep Control Across Every Workflow
+            How {experience.displayTitle} Works
           </h2>
           <p className="text-sm sm:text-base text-[#98A4C4]">
-            Watch how {experience.displayTitle} balances structured rules, intelligent routing, and
-            real-time operational telemetry.
+            Explore the key capabilities that make up the {experience.displayTitle} experience.
           </p>
         </div>
 

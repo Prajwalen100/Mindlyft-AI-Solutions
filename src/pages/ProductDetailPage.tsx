@@ -36,6 +36,7 @@ export function ProductDetailPage({
   const prefersReduced = useReducedMotion();
   const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
   const experience = PRODUCT_EXPERIENCES[product.slug] ?? PRODUCT_EXPERIENCES.emellos;
+  const isEmellos = experience.slug === 'emellos';
   const otherProducts = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -111,7 +112,7 @@ export function ProductDetailPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(64% 68% at 72% 45%, rgba(68, 127, 231, 0.18) 0%, rgba(95, 55, 215, 0.12) 48%, rgba(3, 4, 13, 0) 80%)',
+              'radial-gradient(64% 68% at 72% 45%, rgba(139, 92, 246, 0.2) 0%, rgba(95, 55, 215, 0.14) 48%, rgba(3, 4, 13, 0) 80%)',
           }}
         />
 
@@ -119,7 +120,7 @@ export function ProductDetailPage({
           <button
             type="button"
             onClick={() => onNavigate('/products')}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#98BAFF] hover:text-white mb-7 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#C4B5FD] hover:text-white mb-7 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Products</span>
@@ -147,7 +148,7 @@ export function ProductDetailPage({
               {/* Compact Metrics Strip */}
               <div className="grid grid-cols-3 gap-3 py-4 px-4 rounded-2xl bg-white/[0.04] border border-white/10 mb-8">
                 <div>
-                  <div className="font-mono-tabular font-bold text-sm sm:text-base text-[#7DD3FC]">
+                  <div className="font-mono-tabular font-bold text-sm sm:text-base text-[#C4B5FD]">
                     10 Days Free
                   </div>
                   <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">Premium Trial</div>
@@ -156,13 +157,17 @@ export function ProductDetailPage({
                   <div className="font-mono-tabular font-bold text-sm sm:text-base text-white">
                     {experience.setupTime}
                   </div>
-                  <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">Guided Setup</div>
+                  <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">
+                    {isEmellos ? 'Campaign Setup' : 'Guided Setup'}
+                  </div>
                 </div>
                 <div className="border-l border-white/10 pl-3">
                   <div className="font-mono-tabular font-bold text-sm sm:text-base text-[#C4B5FD]">
                     {experience.trialSeats}
                   </div>
-                  <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">Trial Access</div>
+                  <div className="text-[11px] sm:text-xs text-[#8E9AB8] mt-0.5">
+                    {isEmellos ? 'Audience Tools' : 'Trial Access'}
+                  </div>
                 </div>
               </div>
 
@@ -188,16 +193,16 @@ export function ProductDetailPage({
 
             {/* Right Side: Live Walkthrough Video Player */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden bg-[#06091A] border border-[#447FE7]/35 shadow-[0_28px_80px_-18px_rgba(68,127,231,0.38)]">
+              <div className="rounded-2xl overflow-hidden bg-[#06091A] border border-[#8B5CF6]/40 shadow-[0_28px_80px_-18px_rgba(95,55,215,0.4)]">
                 <div className="relative aspect-video bg-[#040718]">
                   <video
                     ref={videoRef}
                     src={experience.videoSrc}
                     autoPlay={!prefersReduced}
                     muted
-                    loop
+                    loop={!isEmellos}
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                     className="w-full h-full object-cover object-center"
                   />
                   <div
@@ -239,14 +244,17 @@ export function ProductDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <SectionKicker align="center" className="mb-3">
-              Workflow Transformation
+              {isEmellos ? 'Campaign Workflow' : 'Workflow Transformation'}
             </SectionKicker>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
-              A Day in the Life: Without vs. With {experience.displayTitle}
+              {isEmellos
+                ? 'From Newsletter Draft to Campaign Insights'
+                : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
             </h2>
             <p className="text-sm sm:text-base text-[#525B7A]">
-              See how daily team coordination changes when scattered spreadsheets give way to one
-              connected platform.
+              {isEmellos
+                ? 'Compare manual newsletter tasks with one connected flow for editing, sending, and measuring email campaigns.'
+                : 'See how daily team coordination changes when scattered spreadsheets give way to one connected platform.'}
             </p>
           </div>
 
@@ -259,11 +267,13 @@ export function ProductDetailPage({
                     Without {experience.displayTitle}
                   </h3>
                   <p className="text-xs text-rose-700/85 mt-0.5">
-                    Spreadsheets · Ad-hoc Chat · Manual Chasing
+                    {isEmellos
+                      ? 'Manual Design · Scattered Lists · Unclear Results'
+                      : 'Spreadsheets · Ad-hoc Chat · Manual Chasing'}
                   </p>
                 </div>
                 <span className="text-xs font-mono-tabular font-semibold text-rose-700">
-                  Daily Friction
+                  {isEmellos ? 'Manual Process' : 'Daily Friction'}
                 </span>
               </div>
 
@@ -295,11 +305,13 @@ export function ProductDetailPage({
                     With {experience.displayTitle}
                   </h3>
                   <p className="text-xs text-[#447FE7] mt-0.5 font-medium">
-                    One Console · Automated Sync · Live Clarity
+                    {isEmellos
+                      ? 'Visual Editor · Subscriber Lists · Campaign Analytics'
+                      : 'One Console · Automated Sync · Live Clarity'}
                   </p>
                 </div>
                 <span className="text-xs font-mono-tabular font-semibold text-[#5F37D7]">
-                  Automated Flow
+                  {isEmellos ? 'Campaign Flow' : 'Automated Flow'}
                 </span>
               </div>
 
@@ -349,10 +361,14 @@ export function ProductDetailPage({
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
-                {experience.displayTitle} vs. Spreadsheets &amp; Generic Tools
+                {isEmellos
+                  ? 'EMELLOS vs. Manual Email Campaign Tools'
+                  : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
               </h2>
               <p className="text-sm text-[#A3AAB8]">
-                Built specifically for structured workflows without formula headaches.
+                {isEmellos
+                  ? 'Create, send, and measure newsletters without stitching together separate campaign tools.'
+                  : 'Built specifically for structured workflows without formula headaches.'}
               </p>
             </div>
 
@@ -361,7 +377,9 @@ export function ProductDetailPage({
                 <thead>
                   <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-[#98A4C4]">
                     <th className="py-3.5 px-5 font-semibold">Capability</th>
-                    <th className="py-3.5 px-5 font-semibold text-center">Spreadsheets</th>
+                    <th className="py-3.5 px-5 font-semibold text-center">
+                      {isEmellos ? 'Manual Tools' : 'Spreadsheets'}
+                    </th>
                     <th className="py-3.5 px-5 font-semibold text-center text-[#7DD3FC]">
                       {experience.displayTitle}
                     </th>
@@ -492,7 +510,9 @@ export function ProductDetailPage({
                     <span className="text-xs font-normal text-[#98A4C4]">/ user / month</span>
                   </div>
                   <p className="text-xs text-[#B9C2DF] mb-6">
-                    Built for growing teams scaling operations &amp; reporting.
+                    {isEmellos
+                      ? 'For teams growing their email campaigns and subscriber audiences.'
+                      : 'Built for growing teams scaling operations & reporting.'}
                   </p>
                   <ul className="space-y-3 text-sm text-white mb-8">
                     {experience.pricing.growthFeatures.map((feat) => (
@@ -522,7 +542,9 @@ export function ProductDetailPage({
                     {experience.pricing.enterpriseLabel}
                   </div>
                   <p className="text-xs text-[#98A4C4] mb-6">
-                    Tailored VPC deployment, custom connectors &amp; SLA.
+                    {isEmellos
+                      ? 'Talk with our team about your campaign and subscriber needs.'
+                      : 'Tailored VPC deployment, custom connectors & SLA.'}
                   </p>
                   <ul className="space-y-3 text-sm text-[#CBD5E1] mb-8">
                     {experience.pricing.enterpriseFeatures.map((feat) => (
@@ -662,7 +684,11 @@ export function ProductDetailPage({
                 <div className="flex flex-wrap items-center gap-5 text-xs text-white/75">
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-[#7DD3FC]" />
-                    <span>Ready in {experience.setupTime}</span>
+                    <span>
+                      {isEmellos
+                        ? `Campaign setup: ${experience.setupTime}`
+                        : `Ready in ${experience.setupTime}`}
+                    </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-[#7DD3FC]" />

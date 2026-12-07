@@ -12,7 +12,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
   const { visualType, visualData } = item;
 
   return (
-    <div className="relative rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[380px] p-5 sm:p-7 flex flex-col justify-center bg-gradient-to-br from-[#163694] via-[#275BE6] to-[#5F37D7] shadow-inner">
+    <div className="relative rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[380px] p-5 sm:p-7 flex flex-col justify-center bg-gradient-to-br from-[#2B155F] via-[#5F37D7] to-[#8B5CF6] shadow-inner">
       {/* Subtle architectural line grid */}
       <div
         aria-hidden="true"
@@ -27,7 +27,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
       {/* Luminous corner accent glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#7DD3FC]/25 blur-3xl"
+        className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#C4B5FD]/25 blur-3xl"
       />
 
       {/* 1. GUIDED INTAKE VISUAL */}
@@ -42,7 +42,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
           <div className="rounded-2xl bg-white/95 backdrop-blur-md p-4 shadow-xl border border-white">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#447FE7] mb-3">
               <Sparkles className="w-3.5 h-3.5 text-[#5F37D7]" />
-              <span>Smart Guided Intake</span>
+              <span>{visualData.panelLabel ?? 'Smart Guided Intake'}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
@@ -94,7 +94,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                 {visualData.headerLabel}
               </span>
               <span className="font-mono-tabular text-[11px] font-semibold text-[#447FE7]">
-                Live Sync
+                {visualData.statusLabel ?? 'Live Sync'}
               </span>
             </div>
 
@@ -162,7 +162,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                 </span>
               </div>
               <span className="font-mono-tabular text-[10px] font-semibold text-[#5F37D7]">
-                Policy Active
+                {visualData.statusLabel ?? 'Policy Active'}
               </span>
             </div>
 
@@ -189,7 +189,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
           {visualData.flowSteps && (
             <div className="rounded-2xl bg-white/95 backdrop-blur-md p-3.5 shadow-xl border border-white">
               <div className="text-[11px] font-bold text-[#0B0F26] mb-2">
-                3-Stage Verification Check
+                {visualData.processLabel ?? '3-Stage Verification Check'}
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {visualData.flowSteps.slice(0, 3).map((step) => (
@@ -222,7 +222,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
             <div className="sm:col-span-5 rounded-2xl bg-[#0B0F26] text-white p-4 shadow-xl border border-white/20">
               <div className="flex items-center gap-2 text-[11px] font-semibold text-[#7DD3FC] mb-1.5">
                 <GitBranch className="w-3.5 h-3.5" />
-                <span>Trigger Rule</span>
+                <span>{visualData.triggerLabel ?? 'Trigger Rule'}</span>
               </div>
               <div className="font-display font-bold text-sm text-white mb-1">
                 {visualData.headerLabel}
@@ -276,41 +276,42 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                 {visualData.headerLabel}
               </span>
               <span className="font-mono-tabular text-[11px] font-semibold text-[#5F37D7]">
-                Live Telemetry
+                {visualData.statusLabel ?? 'Live Telemetry'}
               </span>
             </div>
 
-            {/* Clean SVG Velocity & Trend Bars */}
-            <div className="rounded-xl bg-[#F7F8FC] border border-[#0B0F26]/8 p-3 mb-3">
-              <svg viewBox="0 0 280 76" className="w-full h-16" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ml-bar-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#5F37D7" />
-                    <stop offset="100%" stopColor="#447FE7" />
-                  </linearGradient>
-                </defs>
-                {[30, 44, 38, 56, 48, 66, 62, 72].map((h, i) => (
-                  <rect
-                    key={i}
-                    x={10 + i * 34}
-                    y={72 - h}
-                    width="18"
-                    height={h}
-                    rx="4"
-                    fill="url(#ml-bar-grad)"
-                    opacity={0.45 + i * 0.07}
+            {visualData.showTrendChart !== false && (
+              <div className="rounded-xl bg-[#F7F8FC] border border-[#0B0F26]/8 p-3 mb-3">
+                <svg viewBox="0 0 280 76" className="w-full h-16" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ml-bar-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#5F37D7" />
+                      <stop offset="100%" stopColor="#447FE7" />
+                    </linearGradient>
+                  </defs>
+                  {[30, 44, 38, 56, 48, 66, 62, 72].map((h, i) => (
+                    <rect
+                      key={i}
+                      x={10 + i * 34}
+                      y={72 - h}
+                      width="18"
+                      height={h}
+                      rx="4"
+                      fill="url(#ml-bar-grad)"
+                      opacity={0.45 + i * 0.07}
+                    />
+                  ))}
+                  <path
+                    d="M19 46 L53 32 L87 38 L121 20 L155 26 L189 12 L223 16 L257 6"
+                    fill="none"
+                    stroke="#0B0F26"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
-                ))}
-                <path
-                  d="M19 46 L53 32 L87 38 L121 20 L155 26 L189 12 L223 16 L257 6"
-                  fill="none"
-                  stroke="#0B0F26"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
+                </svg>
+              </div>
+            )}
 
             {visualData.metrics && (
               <div className="grid grid-cols-2 gap-2.5 mb-3">
@@ -366,13 +367,18 @@ export function ProductStickyFeatureStack({
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-12 sm:mb-14">
-          <SectionKicker className="mb-3">Application Features</SectionKicker>
+          <SectionKicker className="mb-3">
+            {experience.slug === 'emellos' ? 'Email Campaign Features' : 'Application Features'}
+          </SectionKicker>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
-            Built For How Teams Operate in {experience.displayTitle}
+            {experience.slug === 'emellos'
+              ? 'Create, Send, and Measure Campaigns'
+              : `Built For How Teams Operate in ${experience.displayTitle}`}
           </h2>
           <p className="text-sm sm:text-base text-[#525B7A] leading-relaxed">
-            Explore the core capabilities inside {experience.displayTitle} designed to eliminate
-            manual chasing and keep every team aligned.
+            {experience.slug === 'emellos'
+              ? 'Explore the tools for designing newsletters, managing subscribers, delivering campaigns, and reviewing results.'
+              : `Explore the core capabilities inside ${experience.displayTitle} designed to eliminate manual chasing and keep every team aligned.`}
           </p>
         </div>
 
