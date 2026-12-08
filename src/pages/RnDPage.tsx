@@ -195,11 +195,11 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
   const ActiveStageIcon = getLabIcon(activeStageLab.slug);
 
   return (
-    <div className="ml-brand-page text-white overflow-x-clip">
+    <div className="ml-rnd-page text-white overflow-x-clip">
       {/* FULL-BLEED ANIMATED 7-LAB SHOWCASE HERO (NO CARD FRAME, NO CONTROLS CLUTTER) */}
       <section
         aria-label="Research and Development Showcase"
-        className="relative w-full min-h-[84vh] sm:min-h-[90vh] flex items-end bg-[#0E0B1D] overflow-hidden"
+        className="relative w-full min-h-[84vh] sm:min-h-[90vh] flex items-end bg-[#03040D] overflow-hidden"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -233,11 +233,11 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
         {/* Contrast Scrims */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0B1D] via-[#0E0B1D]/45 to-[#0E0B1D]/45"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03040D] via-[#03040D]/45 to-[#03040D]/45"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E0B1D]/85 via-[#0E0B1D]/25 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#03040D]/85 via-[#03040D]/25 to-transparent"
         />
 
         {/* Clean Full-Width Overlay Copy */}
@@ -291,7 +291,7 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
               return (
                 <article
                   key={dept.slug}
-                  className="ml-highlight-card group w-full rounded-xl border overflow-hidden flex flex-col justify-between transition-colors"
+                  className="ml-rnd-card group w-full rounded-xl border overflow-hidden flex flex-col justify-between transition-colors"
                 >
                   <div>
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0E0B1D] border-b border-[#3A3A52]/70">

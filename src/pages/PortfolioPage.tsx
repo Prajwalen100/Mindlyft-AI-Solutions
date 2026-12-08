@@ -35,9 +35,9 @@ const PILLAR_ICONS: Record<CompanyPillarId, ComponentType<{ className?: string }
 const TRI_PILLAR_ORDER: CompanyPillarId[] = ['innovation', 'education', 'industry'];
 
 function renderMonogramGradient(accent: AboutTeamPerson['accent']) {
-  if (accent === 'purple') return 'from-[#5A3B8C] to-[#8B7CC7]';
-  if (accent === 'blue') return 'from-[#2A1E4D] to-[#8B7CC7]';
-  return 'from-[#5A3B8C] to-[#C9C2E3]';
+  if (accent === 'purple') return 'from-[#284E96] to-[#447FE7]';
+  if (accent === 'blue') return 'from-[#15203D] to-[#447FE7]';
+  return 'from-[#284E96] to-[#C9C2E3]';
 }
 
 interface HolographicPortraitCardProps {
@@ -57,7 +57,7 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
     >
       <div className="ml-highlight-card group relative h-full rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col">
         {/* Futuristic Portrait Visual Frame */}
-        <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#0E0B1D]">
+        <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#03040D]">
           {imgFailed ? (
             <div
               className={`w-full h-full bg-gradient-to-br ${renderMonogramGradient(
@@ -79,7 +79,7 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
           {/* Smooth Dark Gradient Vignette Blending Portrait into Card Body */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0E0B1D] via-[#0E0B1D]/30 to-transparent pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-[#03040D] via-[#03040D]/30 to-transparent pointer-events-none"
           />
 
           {/* Subtle Holographic Top Border Accent */}
@@ -129,7 +129,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
   );
 
   return (
-    <div className="ml-brand-page relative text-white overflow-x-clip">
+    <div className="ml-portfolio-page relative text-white overflow-x-clip">
       {/* 1. KINETIC HUMAN + CYBERNETIC HANDS CONVERGENCE HERO */}
       <PortfolioTunnelHero />
 
@@ -142,7 +142,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[720px] h-[220px] rounded-full blur-3xl opacity-25"
           style={{
-            background: 'radial-gradient(circle, #5A3B8C 0%, transparent 72%)',
+            background: 'radial-gradient(circle, #284E96 0%, transparent 72%)',
           }}
         />
         <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -194,7 +194,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
           aria-hidden="true"
           className="absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full blur-3xl opacity-30 pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, #5A3B8C 0%, #2A1E4D 52%, transparent 76%)',
+            background: 'radial-gradient(circle, #284E96 0%, #15203D 52%, transparent 76%)',
           }}
         />
 
@@ -227,8 +227,8 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
             <svg viewBox="0 0 1000 40" preserveAspectRatio="none" className="w-full h-full">
               <defs>
                 <linearGradient id="triBusGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#5A3B8C" />
-                  <stop offset="50%" stopColor="#8B7CC7" />
+                  <stop offset="0%" stopColor="#284E96" />
+                  <stop offset="50%" stopColor="#447FE7" />
                   <stop offset="100%" stopColor="#C9C2E3" />
                 </linearGradient>
               </defs>
@@ -256,7 +256,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                   <circle r="4" fill="#C9C2E3">
                     <animateMotion dur="3s" repeatCount="indefinite" path="M166,16 L834,16" />
                   </circle>
-                  <circle r="3.5" fill="#8B7CC7">
+                  <circle r="3.5" fill="#447FE7">
                     <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M834,16 L166,16" />
                   </circle>
                 </>
@@ -282,8 +282,8 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className={`ml-highlight-card ${isHighlighted ? 'ml-highlight-card--active' : ''} relative rounded-3xl p-5 border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
                     isHighlighted
-                      ? 'bg-gradient-to-br from-[#2A1E4D] via-[#5A3B8C]/60 to-[#0E0B1D] border-[#C9C2E3]/70 -translate-y-2 shadow-2xl shadow-[#8B7CC7]/40'
-                      : 'bg-gradient-to-br from-[#2A1E4D]/55 via-[#181235]/85 to-[#0E0B1D]/95 border-[#3A3A52]/80 hover:border-[#8B7CC7]'
+                      ? 'bg-gradient-to-br from-[#15203D] via-[#284E96]/60 to-[#090D1B] border-[#447FE7]/70 -translate-y-2 shadow-2xl shadow-[#447FE7]/30'
+                      : 'bg-gradient-to-br from-[#0E1428]/80 via-[#0B1024]/90 to-[#090D1B]/95 border-[#293148] hover:border-[#447FE7]'
                   }`}
                 >
                   {!prefersReduced && (
@@ -302,7 +302,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
 
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5A3B8C] to-[#8B7CC7] text-white flex items-center justify-center shadow-lg shadow-[#5A3B8C]/40">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#284E96] to-[#447FE7] text-white flex items-center justify-center shadow-lg shadow-[#284E96]/40">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="font-mono-tabular text-xs font-semibold text-[#C9C2E3]">
@@ -376,7 +376,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
           aria-hidden="true"
           className="absolute top-1/3 right-0 w-[480px] h-[480px] rounded-full blur-3xl opacity-25 pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, #5A3B8C 0%, transparent 72%)',
+            background: 'radial-gradient(circle, #284E96 0%, transparent 72%)',
           }}
         />
 
@@ -406,9 +406,9 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
           {/* Honorary Chairman Hero Spotlight Card (Compact) */}
           <DirectionalGlide from="bottom" className="mb-10 max-w-3xl mx-auto">
             <div className="ml-highlight-card rounded-2xl border shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
-              <div className="md:col-span-4 relative h-44 md:h-full min-h-[180px] bg-[#0E0B1D] overflow-hidden">
+              <div className="md:col-span-4 relative h-44 md:h-full min-h-[180px] bg-[#03040D] overflow-hidden">
                 {chairmanImgFailed ? (
-                  <div className="w-full h-full bg-gradient-to-br from-[#5A3B8C] to-[#8B7CC7] flex items-center justify-center font-display font-extrabold text-4xl text-white">
+                  <div className="w-full h-full bg-gradient-to-br from-[#284E96] to-[#447FE7] flex items-center justify-center font-display font-extrabold text-4xl text-white">
                     {PORTFOLIO_HONORARY_CHAIRMAN.initials}
                   </div>
                 ) : (
@@ -422,11 +422,11 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                 )}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#2A1E4D]/85 hidden md:block pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#03040D]/85 hidden md:block pointer-events-none"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#2A1E4D] via-transparent to-transparent md:hidden pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-t from-[#03040D] via-transparent to-transparent md:hidden pointer-events-none"
                 />
               </div>
 

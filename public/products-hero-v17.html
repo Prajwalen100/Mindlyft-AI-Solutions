@@ -10,14 +10,14 @@
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-body{margin:0;height:100%;background:#1a1238;color:#f2f6fb;font-family:Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.hero{position:relative;height:100%;min-height:560px;overflow:hidden;background:#1a1238}
+body{margin:0;height:100%;background:#03040D;color:#f2f6fb;font-family:Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{position:relative;height:100%;min-height:560px;overflow:hidden;background:#03040D}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.copy{position:absolute;z-index:3;left:0;top:0;bottom:0;width:55%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:calc(96px + env(safe-area-inset-top,0px)) 20px 30px clamp(24px,6vw,96px);pointer-events:none}
-.eye{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#b3a3ec}
+.copy{position:absolute;z-index:3;left:0;top:0;bottom:0;width:55%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:calc(108px + env(safe-area-inset-top,0px)) 20px 30px clamp(24px,6vw,96px);pointer-events:none}
+.eye{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#C9C2E3}
 h1{margin:0;font-weight:600;color:#fff;font-size:clamp(28px,4vw,56px);letter-spacing:-.025em;line-height:1.12;max-width:20ch}
-.sub{margin:10px 0 0;color:#c4b8ec;font-weight:400;font-size:clamp(14px,1.3vw,17px);max-width:40ch;line-height:1.55}
-h1{background:linear-gradient(180deg,#fff 35%,#b8abea);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;--d:150ms}
+.sub{margin:10px 0 0;color:#C9C2E3;font-weight:400;font-size:clamp(14px,1.3vw,17px);max-width:40ch;line-height:1.55}
+h1{background:linear-gradient(180deg,#fff 35%,#C9C2E3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;--d:150ms}
 .eye{--dur:1s;--d:0ms}.sub{--dur:1.4s;--d:650ms}
 .t{-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .t.in{animation:wipe var(--dur,1.7s) cubic-bezier(.6,0,.2,1) var(--d,0ms) forwards}
@@ -25,32 +25,32 @@ h1{background:linear-gradient(180deg,#fff 35%,#b8abea);-webkit-background-clip:t
 @keyframes wipe{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 .eye,h1,.sub,.feat{transition:opacity .45s ease}.gone{opacity:0}
 .hw{position:relative;display:flex;justify-content:flex-start}
-.front{position:absolute;top:-6%;bottom:-6%;width:2px;left:-25%;opacity:0;pointer-events:none;background:linear-gradient(transparent,#c4d6ff 30%,#c4d6ff 70%,transparent);box-shadow:0 0 16px 3px rgba(90,150,255,.85),0 0 46px 10px rgba(60,110,255,.45)}
+.front{position:absolute;top:-6%;bottom:-6%;width:2px;left:-25%;opacity:0;pointer-events:none;background:linear-gradient(transparent,#447FE7 30%,#447FE7 70%,transparent);box-shadow:0 0 16px 3px rgba(68,127,231,.85),0 0 46px 10px rgba(40,78,150,.45)}
 .front.go{animation:frl 1.7s cubic-bezier(.6,0,.2,1) 150ms forwards,fro 1.7s linear 150ms forwards}
 @keyframes frl{from{left:-25%}to{left:125%}}
 @keyframes fro{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.t.in{animation-duration:.01s;animation-delay:0s!important}.front{display:none}}
 .steps{position:absolute;z-index:4;left:clamp(24px,6vw,96px);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;width:min(520px,44vw)}
-.steps button{flex:1;background:none;border:0;padding:12px 0 0;color:#9b8fc8;font:400 12px Sora,system-ui,sans-serif;cursor:pointer;position:relative;text-align:left}
-.steps button::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(196,184,236,.25)}
-.bar{position:absolute;top:0;left:0;height:2px;width:0;background:#a898dc}
+.steps button{flex:1;background:none;border:0;padding:12px 0 0;color:#C9C2E3;font:400 12px Sora,system-ui,sans-serif;cursor:pointer;position:relative;text-align:left}
+.steps button::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(201,194,227,.25)}
+.bar{position:absolute;top:0;left:0;height:2px;width:0;background:#447FE7}
 .steps button[aria-current=true]{color:#fff}
 .steps button[aria-current=true] .bar{animation:fill 6s linear forwards}
 .still .steps button[aria-current=true] .bar{animation:none;width:100%}
 @keyframes fill{to{width:100%}}
-@media(max-aspect-ratio:11/10){.feat li:nth-child(n+6){display:none}.feat{align-self:center;max-width:min(92vw,46ch);text-align:left}.copy{left:0;right:0;width:auto;bottom:auto;align-items:center;justify-content:flex-start;text-align:center;padding:calc(80px + env(safe-area-inset-top,0px)) 20px 0}.hw{justify-content:center}h1{font-size:clamp(26px,6vw,40px)}.actions{width:100%;max-width:100%;flex-wrap:wrap;justify-content:center}.actions a{padding:12px 16px;font-size:13px}.steps{left:50%;transform:translateX(-50%);width:min(560px,90vw)}}
-.feat{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:46ch;text-align:left;color:#d6cdf5;font-size:clamp(13px,1.05vw,15px);line-height:1.35}
+@media(max-aspect-ratio:11/10){.feat li:nth-child(n+6){display:none}.feat{align-self:center;max-width:min(92vw,46ch);text-align:left}.copy{left:0;right:0;width:auto;bottom:auto;align-items:center;justify-content:flex-start;text-align:center;padding:calc(90px + env(safe-area-inset-top,0px)) 20px 0}.hw{justify-content:center}h1{font-size:clamp(26px,6vw,40px)}.actions{width:100%;max-width:100%;flex-wrap:wrap;justify-content:center}.actions a{padding:12px 16px;font-size:13px}.steps{left:50%;transform:translateX(-50%);width:min(560px,90vw)}}
+.feat{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:46ch;text-align:left;color:#C9C2E3;font-size:clamp(13px,1.05vw,15px);line-height:1.35}
 .feat li{display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
-.feat li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:#a898dc;box-shadow:0 0 10px rgba(168,152,220,.9)}
+.feat li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:#447FE7;box-shadow:0 0 10px rgba(68,127,231,.9)}
 .feat.show li{opacity:1;transform:none}
 .actions{pointer-events:auto;display:flex;flex-wrap:nowrap;gap:12px;width:max-content;margin-top:18px}
 .actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 22px;border-radius:999px;font-size:clamp(12px,1vw,15px);font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
 .actions svg{width:16px;height:16px;flex:none}
-.action-primary{background:rgba(90,59,140,.9);border:1px solid rgba(201,194,227,.35);color:#fff}
-.action-primary:hover{background:#6b4aa6;transform:translateY(-1px)}
-.action-secondary{background:rgba(14,11,29,.75);border:1px solid rgba(255,255,255,.2);color:#fff}
-.action-secondary:hover{background:rgba(14,11,29,.9);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
-.actions a:focus-visible{outline:2px solid #a898dc;outline-offset:3px}
+.action-primary{background:linear-gradient(135deg,#284E96,#447FE7);border:1px solid rgba(68,127,231,.55);color:#fff}
+.action-primary:hover{background:linear-gradient(135deg,#315EAF,#528CF0);transform:translateY(-1px)}
+.action-secondary{background:rgba(14,20,40,.86);border:1px solid #293148;color:#fff}
+.action-secondary:hover{background:#15203D;border-color:#447FE7;transform:translateY(-1px)}
+.actions a:focus-visible{outline:2px solid #447FE7;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -80,12 +80,12 @@ h1{background:linear-gradient(180deg,#fff 35%,#b8abea);-webkit-background-clip:t
 const TAU=Math.PI*2,N=(innerWidth<760||(navigator.hardwareConcurrency||8)<=4)?16000:28000,NW=900,rnd=Math.random,g3=()=>rnd()+rnd()+rnd()-1.5;
 // y:1 = gentle sway (flat icon shapes); otherwise slow spin
 const ph=[
- {n:'CALIBUPX',f:['Timed aptitude, technical and coding tests','Question bank and test creation','Automatic evaluation and scoring','Rankings and detailed performance reports','Dashboards for colleges and trainers'],e:'Placement assessment software',s:'Timed aptitude, technical and coding tests with automatic scoring and detailed reports.',c:[0xf0ecff,0x7a5ad0],rx:0,spin:0,y:1},
- {n:'Emellos',f:['Visual newsletter editor with ready-made templates','Live preview','Subscriber lists, CSV import and unsubscribe links','Send immediately or schedule campaigns','Analytics: open rate, click rate, bounces and top-clicked links'],e:'Email campaigning & newsletters',s:'Design newsletters, send campaigns to your subscribers and see exactly what works.',c:[0xd9d0f5,0x8d7bc9],rx:0,spin:0,y:1},
- {n:'Awficio',f:['Employee profiles and documents','Attendance and leave management','Payroll and payslips','Employee onboarding','Employee self-service portal'],e:'Human resource management system',s:'Employee records, attendance, payroll and onboarding in one system.',c:[0xe9e2fc,0x6a4fc4],rx:0,spin:0,y:1},
- {n:'AwfisHub',f:['Unified dashboard across departments','Task and project tracking','KPIs and individual and team performance monitoring','Reports and alerts','Role-based access'],e:'Unified enterprise management',s:'One workspace to run teams and track company-wide performance.',c:[0xc4b8ec,0x7a5ad0],rx:0,spin:0,y:1},
- {n:'MindLyft Finance',f:['Invoice and receipt capture','Automatic categorisation of transactions','Bank reconciliation','Ledgers and financial reports','Reminders and an accounting assistant'],e:'AI accountant',s:'Invoice capture, categorisation and bank reconciliation, automated.',c:[0xf0ecff,0x8d7bc9],rx:0,spin:0,y:1},
- {n:'AI-Powered Recruitment Platform',f:['Job posting and application pipeline','AI resume screening and candidate ranking','Interview scheduling','Candidate communication','Hiring analytics'],e:'AI recruitment',s:'AI resume screening and candidate ranking to shortlist the right people faster.',c:[0xe9e2fc,0x7a5ad0],rx:0,spin:0,y:1},
+ {n:'CALIBUPX',f:['Timed aptitude, technical and coding tests','Question bank and test creation','Automatic evaluation and scoring','Rankings and detailed performance reports','Dashboards for colleges and trainers'],e:'Placement assessment software',s:'Timed aptitude, technical and coding tests with automatic scoring and detailed reports.',c:[0xc9c2e3,0x447fe7],rx:0,spin:0,y:1},
+ {n:'Emellos',f:['Visual newsletter editor with ready-made templates','Live preview','Subscriber lists, CSV import and unsubscribe links','Send immediately or schedule campaigns','Analytics: open rate, click rate, bounces and top-clicked links'],e:'Email campaigning & newsletters',s:'Design newsletters, send campaigns to your subscribers and see exactly what works.',c:[0xc9c2e3,0x447fe7],rx:0,spin:0,y:1},
+ {n:'Awficio',f:['Employee profiles and documents','Attendance and leave management','Payroll and payslips','Employee onboarding','Employee self-service portal'],e:'Human resource management system',s:'Employee records, attendance, payroll and onboarding in one system.',c:[0xc9c2e3,0x447fe7],rx:0,spin:0,y:1},
+ {n:'AwfisHub',f:['Unified dashboard across departments','Task and project tracking','KPIs and individual and team performance monitoring','Reports and alerts','Role-based access'],e:'Unified enterprise management',s:'One workspace to run teams and track company-wide performance.',c:[0xc9c2e3,0x447fe7],rx:0,spin:0,y:1},
+ {n:'MindLyft Finance',f:['Invoice and receipt capture','Automatic categorisation of transactions','Bank reconciliation','Ledgers and financial reports','Reminders and an accounting assistant'],e:'AI accountant',s:'Invoice capture, categorisation and bank reconciliation, automated.',c:[0xc9c2e3,0x447fe7],rx:0,spin:0,y:1},
+ {n:'AI-Powered Recruitment Platform',f:['Job posting and application pipeline','AI resume screening and candidate ranking','Interview scheduling','Candidate communication','Hiring analytics'],e:'AI recruitment',s:'AI resume screening and candidate ranking to shortlist the right people faster.',c:[0xc9c2e3,0x447fe7],rx:0,spin:0,y:1},
 ].map(p=>Object.assign({p:[0,-.7,0],sc:1,K:1,sw:0},p));
 const poly=v=>{const i=(rnd()*v.length)|0,k=rnd(),a=v[i],b=v[(i+1)%v.length];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
 const seg=(a,b)=>{const k=rnd();return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
@@ -116,7 +116,7 @@ const build=[
 ].map(f=>{const arr=new Float32Array(N*3),o=[0,0,0];for(let i=0;i<N;i++){f(i,o);arr.set(o,i*3)}return arr});
 
 const cv=document.getElementById('c'),hero=document.getElementById('hero');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:false});R.setPixelRatio(1);R.setClearColor(0x000000,1);
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:false});R.setPixelRatio(1);R.setClearColor(0x03040D,1);
 let qf=1,PR=Math.min(devicePixelRatio||1,1.5);const PR0=PR,HT=R.capabilities.isWebGL2?THREE.HalfFloatType:THREE.UnsignedByteType;
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);
 const from=new Float32Array(build[0].length);for(let i=0;i<from.length;i++)from[i]=build[0][i]*.02;
@@ -145,7 +145,7 @@ const warp=new THREE.LineSegments(wg,new THREE.ShaderMaterial({uniforms:U,transp
 vertexShader:`uniform float uT,uW;attribute vec3 aS;attribute float aD;varying vec3 vC;
 void main(){float a=aS.x*6.2832,r=1.2+aS.y*10.,z=mod(aS.z*70.+uT*70.,70.)-60.+aD*(1.+uW*16.);
 gl_Position=projectionMatrix*modelViewMatrix*vec4(cos(a)*r,sin(a)*r,z,1.);
-vC=mix(vec3(.55,.45,.9),vec3(.85,.78,1.),aS.x)*(1.-aD*.85)*uW*1.4;}`,
+vC=mix(vec3(.16,.31,.59),vec3(.27,.5,.91),aS.x)*(1.-aD*.85)*uW*1.4;}`,
 fragmentShader:`varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`}));
 warp.frustumCulled=false;warp.visible=false;S.add(warp);
 
@@ -164,11 +164,11 @@ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 u=vUv,c=u-.5;float r2=dot(c,c);vec2 o=c*r2*.002;
 vec3 col=vec3(texture2D(s,u+o).r,texture2D(s,u).g,texture2D(s,u-o).b);
 col+=texture2D(b1,u).rgb*.9+texture2D(b2,u).rgb*1.5;
-col+=vec3(.36,.24,.8)*.5*smoothstep(.8,0.,distance(u,vec2(0.,1.)));
-col+=vec3(.36,.24,.8)*.3*smoothstep(.6,0.,distance(u*vec2(1.,1.9),vec2(.5,-.1)));
-col+=vec3(.5,.4,.9)*uW*.12;
+col+=vec3(.16,.31,.59)*.5*smoothstep(.8,0.,distance(u,vec2(0.,1.)));
+col+=vec3(.16,.31,.59)*.3*smoothstep(.6,0.,distance(u*vec2(1.,1.9),vec2(.5,-.1)));
+col+=vec3(.27,.5,.91)*uW*.12;
 col=1.-exp(-col*1.3);col*=1.-.6*smoothstep(.3,.95,length(c)*1.5);
-col+=vec3(.102,.071,.22)*(1.-.45*smoothstep(.3,.95,length(c)*1.5));col+=(h(u*uR+uT)-.5)*.022;gl_FragColor=vec4(col,1.);}`});
+col+=vec3(.012,.016,.051)*(1.-.45*smoothstep(.3,.95,length(c)*1.5));col+=(h(u*uR+uT)-.5)*.022;gl_FragColor=vec4(col,1.);}`});
 function run(m,tex,dx,dy,thr,tg){m.uniforms.t.value=tex;m.uniforms.d.value.set(dx,dy);m.uniforms.thr.value=thr;quad.material=m;R.setRenderTarget(tg);R.render(qs,oc)}
 
 const eye=document.getElementById('e'),Fr=document.getElementById('f'),H=document.getElementById('h'),Sub=document.getElementById('s'),Ls=document.getElementById('l');

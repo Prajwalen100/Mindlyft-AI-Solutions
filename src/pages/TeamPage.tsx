@@ -23,13 +23,13 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
   };
 
   return (
-    <div className="ml-brand-page text-[#C9C2E3]">
+    <div className="ml-team-page text-[#C9C2E3]">
       {/* FUTURISTIC 3D NEURAL CONSTELLATION HERO */}
       <TeamNeuralHero onOpenCollab={onOpenCollab} onScrollToTeam={scrollToTeam} />
 
       {/* SECTION 01: DIRECTOR FEATURED CARD */}
       {director && (
-        <section id="team-leadership" className="scroll-mt-20 py-12 bg-[#2A1E4D]/45 border-b border-white/10">
+        <section id="team-leadership" className="scroll-mt-20 py-12 bg-transparent border-b border-white/10">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <DirectionalGlide from="left">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-6">
@@ -50,7 +50,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                 {/* Director Portrait */}
                 <div className="md:col-span-4 relative bg-transparent aspect-[4/3] lg:aspect-square lg:self-start overflow-hidden">
                   {failedImages[director.id] ? (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0E0B1D] via-[#2A1E4D] to-[#5A3B8C] text-white font-display font-extrabold text-4xl">
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0E1428] via-[#0B1024] to-[#090D1B] text-white font-display font-extrabold text-4xl">
                       {director.initials}
                     </div>
                   ) : (
@@ -116,7 +116,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       {director.expertise.map((skill) => (
                         <span
                           key={skill}
-                          className="text-[11px] font-semibold text-[#C9C2E3] bg-[#2A1E4D] border border-white/10 px-2.5 py-1 rounded-lg"
+                          className="text-[11px] font-semibold text-[#C9C2E3] bg-[#0E1428] border border-[#293148] px-2.5 py-1 rounded-lg"
                         >
                           {skill}
                         </span>
@@ -130,7 +130,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${director.name} LinkedIn`}
-                          className="w-9 h-9 rounded-lg bg-[#2A1E4D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
+                          className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
                         >
                           <Linkedin className="w-4 h-4" />
                         </a>
@@ -141,7 +141,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${director.name} Website`}
-                          className="w-9 h-9 rounded-lg bg-[#2A1E4D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
+                          className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
                         >
                           <Globe className="w-4 h-4" />
                         </a>
@@ -179,7 +179,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                   {/* Member Portrait Header */}
                   <div className="relative h-[220px] sm:h-[260px] bg-[#0E0B1D] overflow-hidden shrink-0">
                     {failedImages[member.id] ? (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0E0B1D] via-[#2A1E4D] to-[#5A3B8C] text-white font-display font-extrabold text-3xl">
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0E1428] via-[#0B1024] to-[#090D1B] text-white font-display font-extrabold text-3xl">
                         {member.initials}
                       </div>
                     ) : (
@@ -251,7 +251,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                         {member.expertise.map((skill) => (
                           <span
                             key={skill}
-                            className="text-[11px] font-semibold text-[#C9C2E3] bg-[#0E0B1D] border border-white/10 px-2.5 py-1 rounded-md"
+                            className="text-[11px] font-semibold text-[#C9C2E3] bg-[#0E1428] border border-[#293148] px-2.5 py-1 rounded-md"
                           >
                             {skill}
                           </span>
@@ -265,7 +265,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${member.name} LinkedIn`}
-                            className="w-9 h-9 rounded-lg bg-[#0E0B1D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
+                            className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
                           >
                             <Linkedin className="w-4 h-4" />
                           </a>
@@ -276,7 +276,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${member.name} GitHub`}
-                            className="w-9 h-9 rounded-lg bg-[#0E0B1D] border border-white/10 flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#8B7CC7]/70 transition-colors"
+                            className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
                           >
                             <Github className="w-4 h-4" />
                           </a>
@@ -307,7 +307,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
           <button
             type="button"
             onClick={() => onOpenCollab('Team & Careers Inquiry')}
-            className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 transition-all cursor-pointer"
+            className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#284E96] to-[#447FE7] hover:brightness-110 transition-all cursor-pointer"
           >
             Connect With Our Team
             <ArrowRight className="w-4 h-4" />

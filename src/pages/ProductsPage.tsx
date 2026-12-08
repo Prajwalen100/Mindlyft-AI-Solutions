@@ -36,14 +36,14 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="ml-brand-page text-white overflow-x-hidden">
+    <div className="ml-products-page text-white overflow-x-hidden">
       {/* 1. INTERACTIVE VIOLET 3D WAVE HERO */}
       <section
         aria-label="MindLyft AI Products Introduction"
         className="relative min-h-[650px] h-[100svh] max-h-[1000px] text-white border-b border-[#3A3A52]/70 overflow-hidden"
         style={{
           background:
-            'radial-gradient(70% 80% at 75% 55%, #2A1E4D 0%, #171133 50%, #0E0B1D 88%)',
+            'radial-gradient(70% 80% at 75% 55%, #131B38 0%, #0B1024 50%, #03040D 88%)',
         }}
       >
         <iframe
@@ -100,7 +100,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                   whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.35, delay: idx * 0.07 }}
-                  className="ml-highlight-card rounded-2xl border p-5 transition-colors"
+                  className="ml-products-card rounded-2xl border p-5 transition-colors"
                 >
                   <div className="font-mono-tabular text-xs font-bold text-[#8B7CC7] mb-2">
                     {item.num}
@@ -143,7 +143,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                   whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.18 }}
                   transition={{ duration: 0.42, delay: Math.min(idx * 0.06, 0.3), ease: [0.16, 1, 0.3, 1] }}
-                  className="ml-highlight-card group scroll-mt-28 relative flex h-full flex-col overflow-hidden rounded-2xl border p-4 sm:p-5 lg:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8B7CC7]/60 hover:shadow-[0_20px_48px_-28px_rgba(139,124,199,0.65)]"
+                  className="ml-products-card group scroll-mt-28 relative flex h-full flex-col overflow-hidden rounded-2xl border p-4 sm:p-5 lg:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#447FE7]/70 hover:shadow-[0_20px_48px_-28px_rgba(68,127,231,0.65)]"
                 >
                   <div
                     aria-hidden="true"

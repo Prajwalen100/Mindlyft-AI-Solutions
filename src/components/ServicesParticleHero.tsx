@@ -895,7 +895,7 @@ export function ServicesParticleHero({
           '--c4': '#C9C2E3',
           fontFamily: 'Sora, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
           background:
-            'radial-gradient(80% 60% at 70% 45%, rgba(90, 59, 140, 0.35), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(42, 30, 77, 0.72), transparent 70%), #0E0B1D',
+            'radial-gradient(80% 60% at 70% 45%, rgba(68, 127, 231, 0.16), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(28, 48, 96, 0.45), transparent 70%), #03040D',
         } as React.CSSProperties
       }
     >

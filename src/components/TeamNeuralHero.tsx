@@ -479,10 +479,10 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     <section
       ref={heroRef}
       aria-label="Leadership and Engineering Constellation"
-      className="relative w-full min-h-[660px] h-[100dvh] bg-[#0E0B1D] text-white overflow-hidden border-b border-white/10"
+      className="relative w-full min-h-[660px] h-[100dvh] bg-[#03040D] text-white overflow-hidden border-b border-white/10"
       style={{
         background:
-          'radial-gradient(64% 58% at 72% 48%, rgba(90, 59, 140, 0.28), transparent 72%), radial-gradient(48% 44% at 18% 82%, rgba(139, 124, 199, 0.22), transparent 72%), #0E0B1D',
+          'radial-gradient(64% 58% at 72% 48%, rgba(68, 127, 231, 0.14), transparent 72%), radial-gradient(48% 44% at 18% 82%, rgba(28, 48, 96, 0.3), transparent 72%), #03040D',
       }}
     >
       {/* Interactive 3D Neural Constellation Canvas */}
@@ -500,7 +500,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
         className="pointer-events-none absolute inset-0 z-[2]"
         style={{
           background:
-            'linear-gradient(to right, rgba(14, 11, 29, 0.92) 0%, rgba(14, 11, 29, 0.72) 42%, rgba(14, 11, 29, 0.14) 76%, transparent 100%), linear-gradient(to top, rgba(14, 11, 29, 0.9) 0%, transparent 32%)',
+            'linear-gradient(to right, rgba(3, 4, 13, 0.92) 0%, rgba(3, 4, 13, 0.72) 42%, rgba(3, 4, 13, 0.14) 76%, transparent 100%), linear-gradient(to top, rgba(3, 4, 13, 0.9) 0%, transparent 32%)',
         }}
       />
 
@@ -518,7 +518,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
         <div className="max-w-2xl mx-auto">
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-tight text-white text-balance mb-4">
             Minds Engineering{' '}
-            <span className="bg-gradient-to-r from-[#8B7CC7] via-[#C9C2E3] to-[#5A3B8C] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#447FE7] via-[#C9C2E3] to-[#284E96] bg-clip-text text-transparent">
               Intelligent Systems
             </span>
           </h1>
@@ -531,7 +531,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
             <button
               type="button"
               onClick={onScrollToTeam}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(139,124,199,0.58)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#284E96] to-[#447FE7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(68,127,231,0.42)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Meet Leadership &amp; Team</span>
               <ArrowDown className="w-4 h-4" />

@@ -43,6 +43,58 @@
     linear-gradient(160deg, #111126 0%, #0E0B1D 52%, #0B1020 100%);
 }
 
+.ml-products-page,
+.ml-services-page,
+.ml-rnd-page,
+.ml-team-page,
+.ml-portfolio-page {
+  background:
+    radial-gradient(54rem 38rem at 50% 38%, rgba(40, 78, 150, 0.12), transparent 72%),
+    #03040D;
+}
+
+.ml-products-card,
+.ml-services-card,
+.ml-rnd-card,
+.ml-team-page .ml-highlight-card,
+.ml-portfolio-page .ml-highlight-card {
+  background: linear-gradient(145deg, #0E1428 0%, #0B1024 58%, #090D1B 100%);
+  border-color: #293148;
+  box-shadow: 0 18px 48px -30px rgba(0, 0, 0, 0.9);
+}
+
+.ml-products-card:hover,
+.ml-services-card:hover,
+.ml-rnd-card:hover,
+.ml-team-page .ml-highlight-card:hover,
+.ml-portfolio-page .ml-highlight-card:hover {
+  border-color: rgba(68, 127, 231, 0.72);
+  box-shadow: 0 22px 54px -28px rgba(68, 127, 231, 0.42);
+}
+
+.ml-services-card--active {
+  background: linear-gradient(145deg, #15203D 0%, #0D142A 58%, #090D1B 100%);
+  border-color: #447FE7;
+  box-shadow: 0 24px 60px -24px rgba(68, 127, 231, 0.5);
+}
+
+.ml-portfolio-page .ml-highlight-card--active {
+  background: linear-gradient(145deg, #15203D 0%, #0D142A 58%, #090D1B 100%);
+  border-color: #447FE7;
+  box-shadow: 0 24px 60px -24px rgba(68, 127, 231, 0.5);
+}
+
+.ml-portfolio-page #our-clients .grid > button {
+  background: linear-gradient(145deg, #0E1428 0%, #0B1024 58%, #090D1B 100%);
+  border-color: #293148;
+}
+
+.ml-portfolio-page #our-clients .grid > button:hover {
+  background: linear-gradient(145deg, #15203D 0%, #0D142A 58%, #090D1B 100%);
+  border-color: #447FE7;
+  box-shadow: 0 22px 54px -28px rgba(68, 127, 231, 0.42);
+}
+
 .ml-highlight-card {
   background: linear-gradient(145deg, #4B3474 0%, #422D65 52%, #171124 100%);
   border-color: rgba(201, 194, 227, 0.48);
@@ -189,8 +241,8 @@
 .team-ambient-glow {
   background:
     radial-gradient(ellipse at 12% 80%, rgba(201, 194, 227, 0.22), transparent 38%),
-    radial-gradient(ellipse at 60% 48%, rgba(90, 59, 140, 0.3), transparent 48%),
-    radial-gradient(ellipse at 80% 16%, rgba(139, 124, 199, 0.18), transparent 42%);
+    radial-gradient(ellipse at 60% 48%, rgba(40, 78, 150, 0.3), transparent 48%),
+    radial-gradient(ellipse at 80% 16%, rgba(68, 127, 231, 0.18), transparent 42%);
   filter: blur(28px);
   animation: team-ambient-drift 18s ease-in-out infinite;
 }
@@ -200,8 +252,8 @@
   border-radius: 50%;
   transform: rotate(-17deg) scale(1.35, 0.72);
   box-shadow:
-    0 0 0 1px rgba(139, 124, 199, 0.04),
-    inset 0 0 90px rgba(90, 59, 140, 0.06);
+    0 0 0 1px rgba(68, 127, 231, 0.04),
+    inset 0 0 90px rgba(40, 78, 150, 0.06);
 }
 
 .team-horizon-glow {
@@ -213,8 +265,8 @@
   background: radial-gradient(
     ellipse,
     rgba(201, 194, 227, 0.32) 0%,
-    rgba(139, 124, 199, 0.2) 28%,
-    rgba(90, 59, 140, 0.1) 52%,
+    rgba(68, 127, 231, 0.2) 28%,
+    rgba(40, 78, 150, 0.1) 52%,
     transparent 76%
   );
   filter: blur(20px);
@@ -226,8 +278,8 @@
   transform-origin: center top;
   background-image:
     radial-gradient(ellipse at 50% 2%, rgba(201, 194, 227, 0.22), transparent 62%),
-    linear-gradient(rgba(139, 124, 199, 0.2) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(90, 59, 140, 0.22) 1px, transparent 1px);
+    linear-gradient(rgba(68, 127, 231, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 78, 150, 0.22) 1px, transparent 1px);
   background-size: 100% 100%, 72px 36px, 72px 36px;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
   animation: team-floor-drift 12s ease-in-out infinite;

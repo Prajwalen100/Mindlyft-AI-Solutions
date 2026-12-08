@@ -130,13 +130,13 @@ export function PortfolioTunnelHero() {
       const cycle = (Math.sin(t * ((Math.PI * 2) / 4.8) - Math.PI * 0.5) + 1) * 0.5;
       const contactFlash = Math.pow(cycle, 5);
 
-      // 1. Deep Futuristic Violet Ambient Glow (#0E0B1D -> #2A1E4D -> #5A3B8C)
+      // 1. Deep navy and cobalt ambient glow
       const bgGlow = ctx.createRadialGradient(cx, cy, baseR * 0.05, cx, cy, baseR * 2.3);
       bgGlow.addColorStop(0, `rgba(201, 194, 227, ${0.14 + contactFlash * 0.22})`);
-      bgGlow.addColorStop(0.24, `rgba(139, 124, 199, ${0.22 + contactFlash * 0.18})`);
-      bgGlow.addColorStop(0.5, 'rgba(90, 59, 140, 0.24)');
-      bgGlow.addColorStop(0.78, 'rgba(42, 30, 77, 0.20)');
-      bgGlow.addColorStop(1, 'rgba(14, 11, 29, 0)');
+      bgGlow.addColorStop(0.24, `rgba(68, 127, 231, ${0.22 + contactFlash * 0.18})`);
+      bgGlow.addColorStop(0.5, 'rgba(40, 78, 150, 0.24)');
+      bgGlow.addColorStop(0.78, 'rgba(21, 32, 61, 0.20)');
+      bgGlow.addColorStop(1, 'rgba(3, 4, 13, 0)');
       ctx.fillStyle = bgGlow;
       ctx.fillRect(0, 0, width, height);
 
@@ -150,12 +150,12 @@ export function PortfolioTunnelHero() {
       );
       contactBloom.addColorStop(0, `rgba(255, 255, 255, ${contactFlash * 0.42})`);
       contactBloom.addColorStop(0.24, `rgba(201, 194, 227, ${contactFlash * 0.34})`);
-      contactBloom.addColorStop(0.62, `rgba(139, 124, 199, ${contactFlash * 0.16})`);
-      contactBloom.addColorStop(1, 'rgba(90, 59, 140, 0)');
+      contactBloom.addColorStop(0.62, `rgba(68, 127, 231, ${contactFlash * 0.16})`);
+      contactBloom.addColorStop(1, 'rgba(40, 78, 150, 0)');
       ctx.fillStyle = contactBloom;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Futuristic Perspective Hyperspace Floor Grid (#3A3A52 & #5A3B8C)
+      // 2. Futuristic perspective floor grid in navy and cobalt
       const horizonY = height * 0.62;
       const floorH = height - horizonY;
       ctx.save();
@@ -169,9 +169,9 @@ export function PortfolioTunnelHero() {
         const spread = i / numRays;
         const bottomX = cx + spread * width * 1.45;
         const grad = ctx.createLinearGradient(cx, horizonY, bottomX, height);
-        grad.addColorStop(0, 'rgba(139, 124, 199, 0)');
-        grad.addColorStop(0.35, 'rgba(90, 59, 140, 0.26)');
-        grad.addColorStop(1, 'rgba(58, 58, 82, 0.06)');
+        grad.addColorStop(0, 'rgba(68, 127, 231, 0)');
+        grad.addColorStop(0.35, 'rgba(40, 78, 150, 0.26)');
+        grad.addColorStop(1, 'rgba(41, 49, 72, 0.06)');
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -188,7 +188,7 @@ export function PortfolioTunnelHero() {
         const eased = Math.pow(p, 2.2);
         const y = horizonY + eased * floorH;
         const alpha = Math.sin(p * Math.PI) * 0.34;
-        ctx.strokeStyle = `rgba(139, 124, 199, ${alpha})`;
+        ctx.strokeStyle = `rgba(68, 127, 231, ${alpha})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, y);
@@ -199,11 +199,11 @@ export function PortfolioTunnelHero() {
 
       // Glowing horizon laser line
       const horizonGrad = ctx.createLinearGradient(0, horizonY, width, horizonY);
-      horizonGrad.addColorStop(0, 'rgba(14, 11, 29, 0)');
-      horizonGrad.addColorStop(0.3, 'rgba(90, 59, 140, 0.35)');
+      horizonGrad.addColorStop(0, 'rgba(3, 4, 13, 0)');
+      horizonGrad.addColorStop(0.3, 'rgba(40, 78, 150, 0.35)');
       horizonGrad.addColorStop(0.5, `rgba(201, 194, 227, ${0.42 + contactFlash * 0.4})`);
-      horizonGrad.addColorStop(0.7, 'rgba(90, 59, 140, 0.35)');
-      horizonGrad.addColorStop(1, 'rgba(14, 11, 29, 0)');
+      horizonGrad.addColorStop(0.7, 'rgba(40, 78, 150, 0.35)');
+      horizonGrad.addColorStop(1, 'rgba(3, 4, 13, 0)');
       ctx.strokeStyle = horizonGrad;
       ctx.lineWidth = 1.25;
       ctx.beginPath();
@@ -221,7 +221,7 @@ export function PortfolioTunnelHero() {
         ctx.strokeStyle =
           w === 0
             ? `rgba(201, 194, 227, ${waveAlpha})`
-            : `rgba(139, 124, 199, ${waveAlpha * 0.85})`;
+            : `rgba(68, 127, 231, ${waveAlpha * 0.85})`;
         ctx.lineWidth = 1.6 - waveProg * 0.9;
         ctx.stroke();
       }
@@ -245,7 +245,7 @@ export function PortfolioTunnelHero() {
       ctx.save();
       ctx.rotate(0.32 + (prefersReduced ? 0 : Math.sin(t * 0.35) * 0.08));
       ctx.scale(1, 0.42);
-      ctx.strokeStyle = 'rgba(139, 124, 199, 0.38)';
+      ctx.strokeStyle = 'rgba(68, 127, 231, 0.38)';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([18, 12]);
       ctx.beginPath();
@@ -269,8 +269,8 @@ export function PortfolioTunnelHero() {
       const coreGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, baseR * (0.42 + contactFlash * 0.25));
       coreGlow.addColorStop(0, `rgba(255, 255, 255, ${0.42 + contactFlash * 0.48})`);
       coreGlow.addColorStop(0.28, `rgba(201, 194, 227, ${0.32 + contactFlash * 0.32})`);
-      coreGlow.addColorStop(0.62, 'rgba(139, 124, 199, 0.16)');
-      coreGlow.addColorStop(1, 'rgba(90, 59, 140, 0)');
+      coreGlow.addColorStop(0.62, 'rgba(68, 127, 231, 0.16)');
+      coreGlow.addColorStop(1, 'rgba(40, 78, 150, 0)');
       ctx.fillStyle = coreGlow;
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 0.7, 0, Math.PI * 2);
@@ -314,7 +314,7 @@ export function PortfolioTunnelHero() {
         ctx.strokeStyle =
           idx % 2 === 0
             ? `rgba(201, 194, 227, ${st.alpha * fade})`
-            : `rgba(139, 124, 199, ${st.alpha * fade})`;
+            : `rgba(68, 127, 231, ${st.alpha * fade})`;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
@@ -337,7 +337,7 @@ export function PortfolioTunnelHero() {
             ? `rgba(255, 255, 255, ${p.alpha * pulse})`
             : idx % 3 === 1
               ? `rgba(201, 194, 227, ${p.alpha * pulse})`
-              : `rgba(139, 124, 199, ${p.alpha * pulse})`;
+              : `rgba(68, 127, 231, ${p.alpha * pulse})`;
         ctx.fill();
       });
 
@@ -365,7 +365,7 @@ export function PortfolioTunnelHero() {
     <section
       ref={heroRef}
       aria-label="Our portfolio"
-      className="relative w-full h-[100dvh] min-h-[680px] overflow-hidden bg-[#0E0B1D] text-white"
+      className="relative w-full h-[100dvh] min-h-[680px] overflow-hidden bg-[#03040D] text-white"
     >
       {/* Living Futuristic Canvas: Perspective Cyber-Grid, Gyroscopic Rings, Synapse Arcs & Vortex */}
       <motion.div
@@ -381,7 +381,7 @@ export function PortfolioTunnelHero() {
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(14, 11, 29, 0.78) 0px, transparent 130px), linear-gradient(to top, rgba(14, 11, 29, 0.94) 0%, rgba(14, 11, 29, 0.42) 24%, transparent 52%)',
+            'linear-gradient(to bottom, rgba(3, 4, 13, 0.78) 0px, transparent 130px), linear-gradient(to top, rgba(3, 4, 13, 0.94) 0%, rgba(3, 4, 13, 0.42) 24%, transparent 52%)',
         }}
       />
 
@@ -394,7 +394,7 @@ export function PortfolioTunnelHero() {
           className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.03em] leading-[1.06] max-w-4xl text-white [text-shadow:0_6px_32px_rgba(14,11,29,0.95)]"
         >
           Crafting Tomorrow’s{' '}
-          <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#C9C2E3] via-[#447FE7] to-white bg-clip-text text-transparent">
             Autonomous Intelligence
           </span>
         </motion.h1>

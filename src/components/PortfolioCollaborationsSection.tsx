@@ -307,7 +307,7 @@ function CollaborationsTrack({ suffix }: { suffix: string }) {
       {COLLABORATION_PARTNERS.map((partner) => (
         <div
           key={`${partner.id}-${suffix}`}
-          className="group w-[205px] shrink-0 rounded-xl bg-gradient-to-b from-[#2A1E4D]/45 to-[#0E0B1D]/95 border border-[#3A3A52]/80 hover:border-[#8B7CC7] p-2.5 shadow-md shadow-[#5A3B8C]/20 transition-all duration-200 flex flex-col justify-between"
+          className="group w-[205px] shrink-0 rounded-xl bg-gradient-to-b from-[#0E1428] to-[#090D1B] border border-[#293148] hover:border-[#447FE7] p-2.5 shadow-md shadow-black/20 transition-all duration-200 flex flex-col justify-between"
         >
           {/* High-contrast luminous white stage for official emblems */}
           <div className="h-14 w-full rounded-lg bg-white/95 px-3 py-1.5 flex items-center justify-center overflow-hidden shadow-inner">
@@ -332,13 +332,13 @@ function CollaborationsTrack({ suffix }: { suffix: string }) {
 
 export function PortfolioCollaborationsSection() {
   return (
-    <section className="relative py-12 sm:py-14 bg-[#0E0B1D] text-white border-y border-[#3A3A52]/65 overflow-hidden">
+    <section className="relative py-12 sm:py-14 bg-[#03040D] text-white border-y border-[#293148]/65 overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(65% 65% at 50% 50%, rgba(90, 59, 140, 0.28) 0%, rgba(139, 124, 199, 0.14) 45%, rgba(14, 11, 29, 0) 80%)',
+            'radial-gradient(65% 65% at 50% 50%, rgba(40, 78, 150, 0.2) 0%, rgba(68, 127, 231, 0.1) 45%, rgba(3, 4, 13, 0) 80%)',
         }}
       />
       <div
@@ -364,14 +364,14 @@ export function PortfolioCollaborationsSection() {
         </div>
 
         {/* Compact Continuous Logo Carousel Container */}
-        <div className="relative rounded-2xl border border-[#8B7CC7]/35 bg-gradient-to-b from-[#2A1E4D]/65 to-[#0E0B1D]/95 py-4 shadow-xl shadow-[#5A3B8C]/25 overflow-hidden">
+        <div className="relative rounded-2xl border border-[#293148] bg-gradient-to-b from-[#0E1428] to-[#090D1B] py-4 shadow-xl shadow-black/25 overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-[#0E0B1D] to-transparent z-10"
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-[#03040D] to-transparent z-10"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 bg-gradient-to-l from-[#0E0B1D] to-transparent z-10"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 bg-gradient-to-l from-[#03040D] to-transparent z-10"
           />
 
           <div className="flex w-max animate-marquee items-stretch">

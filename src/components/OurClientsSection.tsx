@@ -13,7 +13,7 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
   return (
     <section
       id="our-clients"
-      className="scroll-mt-20 relative py-16 bg-[#0E0B1D] text-white border-t border-[#3A3A52]/65 overflow-hidden"
+      className="scroll-mt-20 relative py-16 bg-[#03040D] text-white border-t border-[#293148]/65 overflow-hidden"
     >
       {/* Ambient Radial Violet Aura */}
       <div
@@ -65,7 +65,7 @@ export function OurClientsSection({ onNavigate, onOpenCollab }: OurClientsSectio
               transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
               whileHover={prefersReduced ? undefined : { y: -4 }}
               onClick={() => onNavigate(`/case-studies/${client.slug}`)}
-              className="group relative text-center rounded-2xl border border-[#3A3A52]/80 bg-[#2A1E4D]/35 hover:bg-[#5A3B8C]/40 hover:border-[#8B7CC7] hover:shadow-[0_14px_38px_-14px_rgba(139,124,199,0.55)] transition-all duration-250 p-3 flex flex-col items-center justify-between gap-3 cursor-pointer"
+              className="group relative text-center rounded-2xl border border-[#293148] bg-gradient-to-br from-[#0E1428] to-[#090D1B] hover:from-[#15203D] hover:to-[#0D142A] hover:border-[#447FE7] hover:shadow-[0_14px_38px_-14px_rgba(68,127,231,0.42)] transition-all duration-250 p-3 flex flex-col items-center justify-between gap-3 cursor-pointer"
             >
               <div className="h-20 w-full rounded-xl bg-white px-4 py-3 flex items-center justify-center overflow-hidden shadow-sm">
                 <img
