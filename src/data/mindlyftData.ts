@@ -12,7 +12,7 @@ import ashishPhoto from '../assets/images/people/ashish_pandey.jpg';
 import tusharPhoto from '../assets/images/people/tushar_kute.png';
 import lucianPhoto from '../assets/images/people/lucian_ngeze.jpg';
 import abhishekPhoto from '../assets/images/client_portrait_one_1796040812741.jpg';
-import prajwalPhoto from '../assets/images/client_portrait_three_1796040813119.jpg';
+import prajwalPhoto from '../assets/images/people/prajwal_gulhane.png';
 
 import aboutCoreImg from '../assets/images/about_ai_core_1795861591658.jpg';
 import aiLabImg from '../assets/images/dept_ai_lab_1795861592932.jpg';

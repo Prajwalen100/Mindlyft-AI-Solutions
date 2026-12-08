@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Github, Globe, Linkedin, MapPin } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Linkedin, MapPin } from 'lucide-react';
 import { DirectionalGlide } from '../components/EurekaAnimations';
 import { Reveal, SectionKicker } from '../components/MotionPrimitives';
 import { TeamNeuralHero } from '../components/TeamNeuralHero';
@@ -29,26 +29,15 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
 
       {/* SECTION 01: DIRECTOR FEATURED CARD */}
       {director && (
-        <section id="team-leadership" className="scroll-mt-20 py-12 bg-transparent border-b border-white/10">
+        <section id="team-leadership" className="scroll-mt-20 py-8 sm:py-10 bg-transparent border-b border-white/10">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
-            <DirectionalGlide from="left">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-6">
-                <div>
-                  <SectionKicker className="mb-2">01 · Executive Leadership</SectionKicker>
-                  <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#C9C2E3]">
-                    Director
-                  </h2>
-                </div>
-                <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B7CC7]">
-                  Director · Software Engineer | SGI
-                </span>
-              </div>
-            </DirectionalGlide>
-
             <Reveal>
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white mb-4">
+                Director
+              </h2>
               <article className="ml-highlight-card rounded-2xl border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 {/* Director Portrait */}
-                <div className="md:col-span-4 relative bg-transparent aspect-[4/3] lg:aspect-square lg:self-start overflow-hidden">
+                <div className="lg:col-span-5 relative bg-[#03040D] aspect-[586/640] lg:aspect-auto lg:min-h-[360px] overflow-hidden">
                   {failedImages[director.id] ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0E1428] via-[#0B1024] to-[#090D1B] text-white font-display font-extrabold text-4xl">
                       {director.initials}
@@ -61,31 +50,15 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [director.id]: true }))
                       }
-                      className="absolute inset-0 w-full h-full object-cover object-top scale-[1.08]"
+                      className="absolute inset-0 w-full h-full object-cover object-center"
                     />
                   )}
-
-                  <div className="absolute top-4 right-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs text-white/95 bg-[#0E0B1D]/80 border border-white/15 px-3 py-1.5 rounded-lg backdrop-blur-sm">
-                      <MapPin className="w-3.5 h-3.5 text-[#C9C2E3]" />
-                      {director.location}
-                    </span>
-                  </div>
                 </div>
 
                 {/* Director Bio & Details */}
-                <div className="md:col-span-8 p-5 sm:p-6 lg:p-8 flex flex-col justify-between">
+                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                      <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B7CC7]">
-                        {director.role}
-                      </span>
-                      <span className="text-xs font-medium text-[#C9C2E3]/75">
-                        {director.affiliation}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-extrabold text-2xl text-white mb-2">
+                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white mb-2">
                       {director.name}
                     </h3>
 
@@ -93,7 +66,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       {director.bio}
                     </p>
 
-                    <div className="mb-4">
+                    <div>
                       <h4 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-3">
                         Leadership Focus
                       </h4>
@@ -110,44 +83,6 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       </ul>
                     </div>
                   </div>
-
-                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {director.expertise.map((skill) => (
-                        <span
-                          key={skill}
-                          className="text-[11px] font-semibold text-[#C9C2E3] bg-[#0E1428] border border-[#293148] px-2.5 py-1 rounded-lg"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      {director.socials.linkedin && (
-                        <a
-                          href={director.socials.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${director.name} LinkedIn`}
-                          className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
-                        >
-                          <Linkedin className="w-4 h-4" />
-                        </a>
-                      )}
-                      {director.socials.website && (
-                        <a
-                          href={director.socials.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${director.name} Website`}
-                          className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
-                        >
-                          <Globe className="w-4 h-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
                 </div>
               </article>
             </Reveal>
@@ -161,14 +96,10 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
           <DirectionalGlide from="left">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-8">
               <div>
-                <SectionKicker className="mb-2">02 · Core Engineering Specialists</SectionKicker>
                 <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#C9C2E3]">
                   Engineering Team Members
                 </h2>
               </div>
-              <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8B7CC7]">
-                AI Systems · Robotics &amp; Software
-              </span>
             </div>
           </DirectionalGlide>
 
@@ -177,7 +108,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
               <Reveal key={member.id} delay={idx * 0.08}>
                 <article className="ml-highlight-card group h-full rounded-3xl border transition-all duration-300 overflow-hidden flex flex-col">
                   {/* Member Portrait Header */}
-                  <div className="relative h-[220px] sm:h-[260px] bg-[#0E0B1D] overflow-hidden shrink-0">
+                  <div className="relative aspect-square bg-[#0E0B1D] overflow-hidden shrink-0">
                     {failedImages[member.id] ? (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0E1428] via-[#0B1024] to-[#090D1B] text-white font-display font-extrabold text-3xl">
                         {member.initials}
@@ -190,7 +121,11 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [member.id]: true }))
                         }
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] block"
+                        className={`w-full h-full block ${
+                          member.id === 'prajwal'
+                            ? 'object-contain'
+                            : 'object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]'
+                        }`}
                       />
                     )}
 
@@ -199,25 +134,15 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       className="absolute inset-0 bg-gradient-to-t from-[#0E0B1D]/95 via-[#0E0B1D]/25 to-transparent pointer-events-none"
                     />
 
-                    <div className="absolute top-4 right-4 font-mono-tabular text-xs font-bold text-white/90 bg-[#0E0B1D]/80 border border-white/15 px-3 py-1 rounded-lg backdrop-blur-sm">
-                      Member · {member.index}
-                    </div>
-
                     <div className="absolute bottom-4 left-5 right-5 text-white">
-                      <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-1">
-                        {member.affiliation}
-                      </div>
                       <h3 className="font-display font-extrabold text-lg sm:text-xl text-white">
                         {member.name}
                       </h3>
-                      <div className="text-xs font-medium text-[#C9C2E3] mt-0.5">
-                        {member.role}
-                      </div>
                     </div>
                   </div>
 
                   {/* Member Structured Information */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
                     <div>
                       <div className="flex items-center gap-1.5 text-xs font-medium text-[#C9C2E3]/75 mb-3">
                         <MapPin className="w-3.5 h-3.5 text-[#8B7CC7]" />
@@ -228,7 +153,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                         {member.bio}
                       </p>
 
-                      <div className="mb-4">
+                      <div>
                         <h4 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-2">
                           Key Engineering Focus
                         </h4>
@@ -246,18 +171,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {member.expertise.map((skill) => (
-                          <span
-                            key={skill}
-                            className="text-[11px] font-semibold text-[#C9C2E3] bg-[#0E1428] border border-[#293148] px-2.5 py-1 rounded-md"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-
+                    <div className="flex items-center justify-end">
                       <div className="flex items-center gap-2 shrink-0">
                         {member.socials.linkedin && (
                           <a
@@ -268,17 +182,6 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                             className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
                           >
                             <Linkedin className="w-4 h-4" />
-                          </a>
-                        )}
-                        {member.socials.github && (
-                          <a
-                            href={member.socials.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${member.name} GitHub`}
-                            className="w-9 h-9 rounded-lg bg-[#0E1428] border border-[#293148] flex items-center justify-center text-[#C9C2E3]/80 hover:text-white hover:border-[#447FE7]/70 transition-colors"
-                          >
-                            <Github className="w-4 h-4" />
                           </a>
                         )}
                       </div>
