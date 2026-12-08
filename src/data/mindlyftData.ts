@@ -11,7 +11,7 @@ import maheshPhoto from '../assets/images/people/mahesh_shinde.jpg';
 import ashishPhoto from '../assets/images/people/ashish_pandey.jpg';
 import tusharPhoto from '../assets/images/people/tushar_kute.png';
 import lucianPhoto from '../assets/images/people/lucian_ngeze.jpg';
-import abhishekPhoto from '../assets/images/client_portrait_one_1796040812741.jpg';
+import abhishekPhoto from '../assets/images/people/abhishek_mane.png';
 import prajwalPhoto from '../assets/images/people/prajwal_gulhane.png';
 
 import aboutCoreImg from '../assets/images/about_ai_core_1795861591658.jpg';
@@ -844,7 +844,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'abhishek',
     index: '02',
     group: 'Team Members',
-    name: 'Abhishek',
+    name: 'Abhishek Mane',
     initials: 'AB',
     role: 'Lead AI & Full-Stack Systems Engineer',
     affiliation: 'Core Engineering · Enterprise AI & Cloud Systems',
