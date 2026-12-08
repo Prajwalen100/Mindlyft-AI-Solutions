@@ -13,12 +13,18 @@ const PRODUCT_PREVIEW_HEADINGS: Record<string, string> = {
   'ai-powered-recruitment-platform': 'AI recruitment workspace',
 };
 
+const PRODUCT_DEMO_VIDEOS: Record<string, string> = {
+  calibupx: '/videos/calibupx-demo.mp4',
+  hrms: '/videos/awficio-launch.mp4',
+};
+
 export function ProductDashboardMockup({ product, compact = false }: ProductDashboardMockupProps) {
   const prefersReduced = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.05 });
   const shouldShow = Boolean(prefersReduced || inView);
   const sizeClass = compact ? 'h-48' : 'aspect-video';
+  const demoVideo = compact ? undefined : PRODUCT_DEMO_VIDEOS[product.slug];
 
   return (
     <div
@@ -60,6 +66,22 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         </div>
         <span className="text-[10px] font-mono-tabular text-white/60">Preview Interface</span>
       </div>
+
+      {demoVideo && (
+        <div className="relative z-10 mt-3 min-h-0 flex-1 overflow-hidden rounded-lg border border-[#8B7CC7]/35 bg-gradient-to-br from-[#24173F] via-[#182344] to-[#14112C]">
+          <video
+            src={demoVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls={!compact}
+            preload="metadata"
+            aria-label={`${product.name} product demonstration`}
+            className="block h-full w-full object-contain"
+          />
+        </div>
+      )}
 
       {/* Product-specific animated visual schematic */}
       {product.slug === 'emellos' && (
@@ -111,7 +133,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         </div>
       )}
 
-      {product.slug === 'hrms' && (
+      {product.slug === 'hrms' && !demoVideo && (
         <div className="relative z-10 grid grid-cols-3 gap-2.5 my-auto pt-3">
           {['Employee Directory', 'Attendance', 'Payroll'].map((col, idx) => (
             <div key={col} className="rounded-lg bg-white/5 border border-white/10 p-2.5">
@@ -249,7 +271,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         </div>
       )}
 
-      {product.slug === 'calibupx' && (
+      {product.slug === 'calibupx' && !demoVideo && (
         <div className="relative z-10 rounded-lg bg-white/5 border border-white/10 p-3 my-auto mt-3">
           <div className="flex items-center justify-between text-[10px] text-white/65 mb-1">
             <span>Assessment Performance</span>

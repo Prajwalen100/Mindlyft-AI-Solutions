@@ -80,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/mindlyftai"
+                href="https://www.instagram.com/mindlyft_ai_official"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MindLyft AI on Instagram"
@@ -91,7 +91,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="https://www.facebook.com/mindlyftai"
+                href="https://www.facebook.com/mindlyftaiofficial?rdid=1HGIfPNcBlwnTk6i&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1E32JpTGkt%2F#"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MindLyft AI on Facebook"
@@ -99,6 +99,17 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
+                </svg>
+              </a>
+              <a
+                href="https://x.com/MindlyftAI"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MindLyft AI on X"
+                className="w-9 h-9 rounded-xl bg-[#2A1E4D]/55 border border-[#3A3A52] hover:border-[#8B7CC7] hover:bg-[#5A3B8C]/45 flex items-center justify-center text-[#C9C2E3] hover:text-white transition-all"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.9 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z" />
                 </svg>
               </a>
               <a

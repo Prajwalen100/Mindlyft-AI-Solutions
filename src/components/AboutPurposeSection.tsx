@@ -28,7 +28,7 @@ export function AboutPurposeSection({
       className="relative py-14 sm:py-16 text-white overflow-hidden"
       style={{
         background: isPortfolio
-          ? 'linear-gradient(160deg, #0E0B1D 0%, #2A1E4D 48%, #1B133A 82%, #0E0B1D 100%)'
+          ? 'linear-gradient(160deg, #111126 0%, #21164D 48%, #19254A 82%, #0E0B1D 100%)'
           : 'linear-gradient(155deg, #130B3B 0%, #1F1458 50%, #0D1940 85%, #080B1A 100%)',
       }}
     >
@@ -44,7 +44,7 @@ export function AboutPurposeSection({
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background: isPortfolio
-            ? 'radial-gradient(66% 58% at 50% 44%, rgba(90, 59, 140, 0.38) 0%, rgba(139, 124, 199, 0.16) 46%, rgba(14, 11, 29, 0.48) 100%)'
+            ? 'radial-gradient(66% 58% at 50% 44%, rgba(95, 55, 215, 0.36) 0%, rgba(68, 127, 231, 0.18) 46%, rgba(14, 11, 29, 0.48) 100%)'
             : 'radial-gradient(66% 58% at 50% 44%, rgba(95, 55, 215, 0.34) 0%, rgba(68, 127, 231, 0.16) 46%, rgba(8, 11, 26, 0.45) 100%)',
         }}
       />

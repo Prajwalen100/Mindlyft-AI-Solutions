@@ -195,7 +195,7 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
   const ActiveStageIcon = getLabIcon(activeStageLab.slug);
 
   return (
-    <div className="bg-[#0E0B1D] text-white overflow-x-clip">
+    <div className="ml-brand-page text-white overflow-x-clip">
       {/* FULL-BLEED ANIMATED 7-LAB SHOWCASE HERO (NO CARD FRAME, NO CONTROLS CLUTTER) */}
       <section
         aria-label="Research and Development Showcase"
@@ -263,7 +263,7 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
       <section
         id="departments-section"
         aria-label="All Research and Development Labs"
-        className="relative py-16 sm:py-20 bg-[#0E0B1D] border-t border-[#3A3A52]/70"
+        className="relative py-16 sm:py-20 bg-transparent border-t border-[#3A3A52]/70"
       >
         <div
           aria-hidden="true"

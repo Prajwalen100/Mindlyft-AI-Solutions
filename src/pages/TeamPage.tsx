@@ -23,7 +23,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
   };
 
   return (
-    <div className="bg-[#0E0B1D] text-[#C9C2E3]">
+    <div className="ml-brand-page text-[#C9C2E3]">
       {/* FUTURISTIC 3D NEURAL CONSTELLATION HERO */}
       <TeamNeuralHero onOpenCollab={onOpenCollab} onScrollToTeam={scrollToTeam} />
 
@@ -48,7 +48,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
             <Reveal>
               <article className="ml-highlight-card rounded-2xl border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 {/* Director Portrait */}
-                <div className="md:col-span-4 relative bg-[#0E0B1D] aspect-[4/3] md:aspect-auto md:min-h-[320px]">
+                <div className="md:col-span-4 relative bg-transparent aspect-[4/3] lg:aspect-square lg:self-start overflow-hidden">
                   {failedImages[director.id] ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0E0B1D] via-[#2A1E4D] to-[#5A3B8C] text-white font-display font-extrabold text-4xl">
                       {director.initials}
@@ -61,7 +61,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [director.id]: true }))
                       }
-                      className="absolute inset-0 w-full h-full object-contain"
+                      className="absolute inset-0 w-full h-full object-cover object-top scale-[1.08]"
                     />
                   )}
 
@@ -156,7 +156,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       )}
 
       {/* SECTION 02: CORE TEAM MEMBERS (ABHISHEK & PRAJWAL) */}
-      <section className="py-16 bg-[#0E0B1D]">
+      <section className="py-16 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <DirectionalGlide from="left">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-8">
@@ -292,7 +292,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       </section>
 
       {/* COLLABORATION CTA BAND */}
-      <section className="py-14 sm:py-16 bg-[#0E0B1D] text-white border-t border-white/10">
+      <section className="py-14 sm:py-16 bg-transparent text-white border-t border-white/10">
         <DirectionalGlide from="bottom" className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <SectionKicker dark align="center" className="mb-3">
             Build With MindLyft AI

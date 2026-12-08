@@ -129,14 +129,14 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
   );
 
   return (
-    <div className="relative bg-[#0E0B1D] text-white overflow-x-clip">
+    <div className="ml-brand-page relative text-white overflow-x-clip">
       {/* 1. KINETIC HUMAN + CYBERNETIC HANDS CONVERGENCE HERO */}
       <PortfolioTunnelHero />
 
       {/* 1B. VERIFIED PORTFOLIO IMPACT METRICS STRIP */}
       <section
         id="portfolio-metrics"
-        className="relative py-10 sm:py-12 bg-[#0E0B1D] border-b border-[#3A3A52]/55 overflow-hidden"
+        className="relative py-10 sm:py-12 bg-transparent border-b border-[#3A3A52]/55 overflow-hidden"
       >
         <div
           aria-hidden="true"
@@ -189,7 +189,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
       <AboutPurposeSection id="about" variant="portfolio" onNavigate={onNavigate} />
 
       {/* 3. FUTURISTIC THREE-PILLAR MATRIX — Innovation · Education · Industry Solutions */}
-      <section id="journey" className="relative py-16 sm:py-20 bg-[#0E0B1D] text-white overflow-hidden">
+      <section id="journey" className="relative py-16 sm:py-20 bg-transparent text-white overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full blur-3xl opacity-30 pointer-events-none"
@@ -371,7 +371,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
       <PortfolioCollaborationsSection />
 
       {/* 6. LEADERSHIP, EXECUTIVE DIRECTORS & ADVISORY BOARD WITH REAL PORTRAITS */}
-      <section className="relative py-16 sm:py-20 bg-[#0E0B1D] overflow-hidden">
+      <section className="relative py-16 sm:py-20 bg-transparent overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute top-1/3 right-0 w-[480px] h-[480px] rounded-full blur-3xl opacity-25 pointer-events-none"

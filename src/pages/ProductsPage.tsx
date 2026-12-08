@@ -36,7 +36,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="bg-[#0E0B1D] text-white overflow-x-hidden">
+    <div className="ml-brand-page text-white overflow-x-hidden">
       {/* 1. INTERACTIVE VIOLET 3D WAVE HERO */}
       <section
         aria-label="MindLyft AI Products Introduction"
@@ -57,7 +57,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
       {/* 2. FUTURISTIC SUITE ARCHITECTURE + 6 GLASS-FRAMED PRODUCT CARDS */}
       <section
         id="products-showcase"
-        className="scroll-mt-20 relative py-12 sm:py-16 bg-[#0E0B1D] overflow-hidden"
+        className="scroll-mt-20 relative py-12 sm:py-16 bg-transparent overflow-hidden"
       >
         {/* Subtle Ambient Background Aura */}
         <div
@@ -235,7 +235,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
       </section>
 
       {/* 3. QUIET CONSULTATION CTA CLOSING BAND */}
-      <section className="py-20 bg-[#0E0B1D] border-t border-[#3A3A52]/70">
+      <section className="py-20 bg-transparent border-t border-[#3A3A52]/70">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
             Built to Turn Complex Workflows Into Clear Execution

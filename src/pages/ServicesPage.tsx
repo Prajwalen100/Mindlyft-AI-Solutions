@@ -120,7 +120,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
   const [selectedServiceId, setSelectedServiceId] = useState<string>(SERVICES[0].id);
 
   return (
-    <div className="bg-[#0E0B1D] text-white overflow-x-clip">
+    <div className="ml-brand-page text-white overflow-x-clip">
       {/* 1. INTERACTIVE 3D LINE-ART PARTICLE SERVICES HERO */}
       <ServicesParticleHero
         onSelectService={setSelectedServiceId}
@@ -130,7 +130,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
       {/* 2. FUTURISTIC 12-SERVICE ARCHITECTURE DIRECTORY */}
       <section
         id="services-showcase"
-        className="scroll-mt-20 relative py-20 sm:py-24 bg-[#0E0B1D] text-white overflow-hidden"
+        className="scroll-mt-20 relative py-20 sm:py-24 bg-transparent text-white overflow-hidden"
       >
         <div
           aria-hidden="true"
@@ -248,7 +248,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
       </section>
 
       {/* 3. FUTURISTIC VERTICAL-AXIS ALTERNATING DELIVERY SHOWCASE */}
-      <section className="py-20 sm:py-28 bg-[#0E0B1D] text-white border-y border-[#3A3A52]/80">
+      <section className="py-20 sm:py-28 bg-transparent text-white border-y border-[#3A3A52]/80">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-white tracking-tight text-balance mb-4">
