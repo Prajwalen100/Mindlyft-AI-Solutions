@@ -35,6 +35,54 @@
   }
 }
 
+.ml-highlight-card {
+  background: linear-gradient(145deg, #4B3474 0%, #422D65 52%, #171124 100%);
+  border-color: rgba(201, 194, 227, 0.48);
+  box-shadow: 0 18px 48px -26px rgba(139, 124, 199, 0.72);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.ml-highlight-card:hover {
+  border-color: rgba(228, 223, 245, 0.85);
+  box-shadow: 0 24px 56px -24px rgba(139, 124, 199, 0.88);
+  transform: translateY(-2px);
+}
+
+.ml-highlight-card--active {
+  background: linear-gradient(145deg, #5A4184 0%, #4B3474 52%, #211830 100%);
+  border-color: rgba(228, 223, 245, 0.9);
+  box-shadow: 0 24px 64px -22px rgba(139, 124, 199, 0.9);
+}
+
+.ml-highlight-card li {
+  color: #EAE6FA;
+}
+
+.ml-highlight-card li > svg {
+  color: #E4DFF5;
+  filter: drop-shadow(0 0 5px rgba(201, 194, 227, 0.55));
+}
+
+.ml-highlight-card li > span.rounded-full {
+  background-color: #E4DFF5;
+  box-shadow: 0 0 8px rgba(201, 194, 227, 0.7);
+}
+
+.ml-product-point {
+  background: linear-gradient(135deg, #F5F1FC 0%, #FFFFFF 100%);
+  border-color: rgba(139, 124, 199, 0.38);
+  box-shadow: inset 3px 0 0 #8B7CC7;
+}
+
+.ml-product-point-badge {
+  border-radius: 9999px;
+  background: #EAE4F8;
+  padding: 2px 8px;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);

@@ -7,17 +7,23 @@ interface ProductDashboardMockupProps {
   compact?: boolean;
 }
 
+const PRODUCT_PREVIEW_HEADINGS: Record<string, string> = {
+  rillet: 'Finance operations workspace',
+  'placement-assistance-software': 'Placement management workspace',
+  'ai-powered-recruitment-platform': 'AI recruitment workspace',
+};
+
 export function ProductDashboardMockup({ product, compact = false }: ProductDashboardMockupProps) {
   const prefersReduced = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { once: true, amount: 0.05 });
   const shouldShow = Boolean(prefersReduced || inView);
-  const heightClass = compact ? 'h-48' : 'h-64 md:h-72';
+  const sizeClass = compact ? 'h-48' : 'aspect-video';
 
   return (
     <div
       ref={ref}
-      className={`relative w-full ${heightClass} rounded-xl border border-[#3A3A52] bg-[#0E0B1D] overflow-hidden p-4 flex flex-col justify-between text-white select-none`}
+      className={`relative w-full ${sizeClass} rounded-xl border border-[#3A3A52] bg-[#0E0B1D] overflow-hidden p-3 sm:p-4 flex flex-col justify-between text-white select-none`}
     >
       {/* Animated purple-blue ambient glow */}
       <motion.div
@@ -48,7 +54,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
           <span className="w-2 h-2 rounded-full bg-white/30" />
           <span className="w-2 h-2 rounded-full bg-[#8B7CC7]/70" />
           <span className="w-2 h-2 rounded-full bg-[#5A3B8C]/80" />
-          <span className="ml-2 text-[11px] font-medium text-white/75 tracking-wide">
+          <span className="ml-2 text-[11px] font-medium text-white/75 tracking-normal">
             {product.name}
           </span>
         </div>
@@ -107,7 +113,7 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
 
       {product.slug === 'hrms' && (
         <div className="relative z-10 grid grid-cols-3 gap-2.5 my-auto pt-3">
-          {['Directory', 'Attendance', 'Workflows'].map((col, idx) => (
+          {['Employee Directory', 'Attendance', 'Payroll'].map((col, idx) => (
             <div key={col} className="rounded-lg bg-white/5 border border-white/10 p-2.5">
               <div className="text-[10px] text-white/65 mb-2">{col}</div>
               <div className="space-y-1.5">
@@ -219,8 +225,8 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
       {product.slug === 'department-monitoring-system' && (
         <div className="relative z-10 rounded-lg bg-white/5 border border-white/10 p-3 my-auto mt-3">
           <div className="flex items-center justify-between text-[10px] text-white/65 mb-2">
-            <span>Department Activity Overview</span>
-            <span className="font-mono-tabular">6 Units</span>
+            <span>Department Performance</span>
+            <span className="font-mono-tabular">Company View</span>
           </div>
           <div className="flex items-end gap-2 h-14">
             {[55, 82, 68, 92, 74, 88].map((val, i) => (
@@ -243,22 +249,22 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         </div>
       )}
 
-      {product.slug === 'sales-tracker' && (
+      {product.slug === 'calibupx' && (
         <div className="relative z-10 rounded-lg bg-white/5 border border-white/10 p-3 my-auto mt-3">
           <div className="flex items-center justify-between text-[10px] text-white/65 mb-1">
-            <span>Pipeline Velocity</span>
-            <span className="font-mono-tabular text-[#8B7CC7]">Forecast View</span>
+            <span>Assessment Performance</span>
+            <span className="font-mono-tabular text-[#8B7CC7]">Results View</span>
           </div>
           <svg viewBox="0 0 240 60" className="w-full h-14">
             <defs>
-              <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="calibupxFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#8B7CC7" stopOpacity="0.45" />
                 <stop offset="100%" stopColor="#5A3B8C" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path
               d="M0 50 L40 42 L80 46 L120 26 L160 30 L200 14 L240 8 L240 60 L0 60 Z"
-              fill="url(#salesFill)"
+              fill="url(#calibupxFill)"
             />
             <motion.path
               d="M0 50 L40 42 L80 46 L120 26 L160 30 L200 14 L240 8"
@@ -274,11 +280,37 @@ export function ProductDashboardMockup({ product, compact = false }: ProductDash
         </div>
       )}
 
-      {/* Bottom meta bar */}
-      <div className="relative z-10 flex items-center justify-between pt-2 text-[10px] text-white/55 border-t border-white/10">
-        <span>MindLyft AI Product Suite</span>
-        <span>{product.status}</span>
-      </div>
+      {PRODUCT_PREVIEW_HEADINGS[product.slug] && (
+        <div className="relative z-10 rounded-lg bg-white/5 border border-white/10 p-3 my-auto mt-3">
+          <div className="flex items-center justify-between text-[10px] text-white/65 mb-2">
+            <span>{PRODUCT_PREVIEW_HEADINGS[product.slug]}</span>
+            <span className="font-mono-tabular text-[#C9C2E3]">Overview</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {product.modules.slice(0, 4).map((module, index) => (
+              <div
+                key={module}
+                className="rounded-md bg-white/5 border border-white/10 px-2.5 py-2"
+              >
+                <div className="text-[9px] leading-snug text-white/75">{module}</div>
+                <div className="h-1.5 rounded bg-white/10 mt-2 overflow-hidden">
+                  <div
+                    className="h-full rounded bg-gradient-to-r from-[#5A3B8C] to-[#C9C2E3]"
+                    style={{ width: `${78 - index * 9}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {!compact && (
+        <div className="relative z-10 flex items-center justify-between pt-2 text-[10px] text-white/55 border-t border-white/10">
+          <span>MindLyft AI Product Suite</span>
+          <span>{product.status}</span>
+        </div>
+      )}
     </div>
   );
 }

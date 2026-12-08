@@ -21,7 +21,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do I need technical expertise to use your platforms?',
     answer:
-      'No technical expertise is required. We design intuitive, role-ready software interfaces across EMELLOS, HRMS, CRMS, and ERP, backed by guided team onboarding, clear documentation, and responsive support.',
+      'No technical expertise is required. We design intuitive, role-ready software interfaces across CALIBUPX, EMELLOS, AWFICIO HRMS, AWFISHUB, CRM, and ERP, backed by guided team onboarding, clear documentation, and responsive support.',
   },
   {
     question: 'How do you ensure data security and privacy?',
@@ -56,15 +56,11 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What's the difference between your software suite and custom R&D engineering?",
     answer:
-      'Our software suite—including EMELLOS, HRMS, CRMS, ERP, Department Monitoring, and Sales Tracker—gives organizations ready-to-deploy platforms, while our Services and R&D Labs engineer custom AI, computer vision, robotics, and UAV systems built for specialized applications.',
+      'Our software suite—including EMELLOS, CALIBUPX, AWFICIO, AWFISHUB, Mindlyft Finance, Placement Assistance Software, AI-Powered Recruitment Platform, CRM, and ERP—gives organizations ready-to-deploy platforms, while our Services and R&D Labs engineer custom AI, computer vision, robotics, and UAV systems built for specialized applications.',
   },
 ];
 
-interface FaqSectionProps {
-  onOpenCollab: (topic?: string) => void;
-}
-
-export function FaqSection({ onOpenCollab }: FaqSectionProps) {
+export function FaqSection() {
   const prefersReduced = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -111,14 +107,15 @@ export function FaqSection({ onOpenCollab }: FaqSectionProps) {
               <p className="text-xs sm:text-sm text-[#C9C2E3]/85 leading-relaxed mb-5">
                 Speak directly with our engineering team to plan a tailored workflow walkthrough.
               </p>
-              <button
-                type="button"
-                onClick={() => onOpenCollab('Schedule a Call')}
+              <a
+                href="https://calendly.com/solutions-mindlyftai/30min"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] border border-[#C9C2E3]/30 shadow-[0_0_24px_-4px_rgba(139,124,199,0.65)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Schedule a Call</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 

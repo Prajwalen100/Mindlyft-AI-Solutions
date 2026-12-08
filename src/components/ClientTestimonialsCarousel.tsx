@@ -5,8 +5,8 @@ import {
   ChevronRight,
   Pause,
   Play,
+  Quote,
   RotateCcw,
-  Video,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -820,7 +820,8 @@ export function ClientTestimonialsCarousel() {
   }, []);
 
   const gapPx = 24;
-  const visibleCount = viewportWidth >= 1024 ? 3 : viewportWidth >= 640 ? 2 : 1;
+  const visibleCount =
+    viewportWidth >= 1440 ? 4 : viewportWidth >= 1024 ? 3 : viewportWidth >= 640 ? 2 : 1;
   const cardWidth = Math.max(260, (viewportWidth - gapPx * (visibleCount - 1)) / visibleCount);
   const stepPx = cardWidth + gapPx;
   const cycleWidth = CLIENT_REVIEWS.length * stepPx;
@@ -1015,36 +1016,6 @@ export function ClientTestimonialsCarousel() {
     targetJumpRef.current = offsetRef.current + direction * stepPx;
   };
 
-  const handleCardHoverEnter = (instanceKey: string, review: ClientReviewItem) => {
-    if (flippedKey === instanceKey) return;
-    setFlippedKey(instanceKey);
-    startVideoReview(review);
-  };
-
-  const handleCardHoverLeave = (instanceKey: string) => {
-    if (flippedKey === instanceKey) {
-      stopSpeech();
-      setFlippedKey(null);
-      setActiveWordIndex(-1);
-    }
-  };
-
-  const handleCardClickToggle = (instanceKey: string, review: ClientReviewItem) => {
-    if (flippedKey === instanceKey) {
-      if (!isSpeaking || voiceBlocked) {
-        setAudioMuted(false);
-        startVideoReview(review, true);
-      } else {
-        stopSpeech();
-        setFlippedKey(null);
-        setActiveWordIndex(-1);
-      }
-      return;
-    }
-    setFlippedKey(instanceKey);
-    startVideoReview(review, true);
-  };
-
   const duplicatedItems = useMemo(
     () => [
       ...CLIENT_REVIEWS.map((review) => ({ instanceKey: `a-${review.id}`, review })),
@@ -1070,14 +1041,14 @@ export function ClientTestimonialsCarousel() {
             kicker="Client Testimonials"
             title="Real Experiences."
             highlight="Real Impact."
-            description="Hover over any partner review card to flip it open and watch an AI-generated talking executive video testimonial."
+            description="Read how our partners have transformed their teams and workflows with MindLyft AI."
             dark
             align="center"
             className="max-w-2xl"
           />
         </div>
 
-        {/* Simultaneous 3-Card Scrolling Track */}
+        {/* Responsive testimonial scrolling track */}
         <div ref={viewportRef} className="relative overflow-hidden py-3 -mx-1 px-1">
           <div
             aria-hidden="true"
@@ -1113,44 +1084,22 @@ export function ClientTestimonialsCarousel() {
                   style={{
                     width: `${cardWidth}px`,
                     minWidth: `${cardWidth}px`,
-                    perspective: 1400,
                   }}
-                  onMouseEnter={() => handleCardHoverEnter(instanceKey, review)}
-                  onMouseLeave={() => handleCardHoverLeave(instanceKey)}
-                  className="shrink-0 h-[415px] sm:h-[425px]"
+                  className="shrink-0 h-[350px] sm:h-[360px]"
                 >
-                  <motion.div
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isFlipped}
-                    aria-label={`${review.name}, ${review.company} testimonial. Hover or click to play AI talking video review.`}
-                    onClick={() => handleCardClickToggle(instanceKey, review)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleCardClickToggle(instanceKey, review);
-                      }
-                    }}
-                    animate={{ rotateY: isFlipped ? 180 : 0 }}
-                    transition={{
-                      duration: prefersReduced ? 0.15 : 0.6,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    style={{ transformStyle: 'preserve-3d' }}
-                    className="relative w-full h-full cursor-pointer select-none focus:outline-none"
-                  >
+                  <div className="relative w-full h-full select-none">
                     {/* FRONT FACE: Dark Obsidian & Violet Partner Identity & Quote */}
                     <div
                       style={{
                         backfaceVisibility: 'hidden',
                         WebkitBackfaceVisibility: 'hidden',
                       }}
-                      className="group absolute inset-0 rounded-2xl bg-gradient-to-br from-[#16122B] via-[#0E0B1D] to-[#2A1E4D]/70 border border-[#3A3A52] hover:border-[#8B7CC7] hover:shadow-2xl hover:shadow-[#5A3B8C]/35 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between"
+                      className="group absolute inset-0 rounded-2xl bg-gradient-to-br from-[#16122B] via-[#0E0B1D] to-[#2A1E4D]/70 border border-[#3A3A52] hover:border-[#8B7CC7] hover:shadow-2xl hover:shadow-[#5A3B8C]/35 transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center gap-4 mb-4">
+                        <div className="flex items-center gap-3 mb-3">
                           <div
-                            className="w-14 h-14 rounded-2xl text-white font-display font-bold text-base flex items-center justify-center shrink-0 shadow-md border border-[#8B7CC7]/40 relative overflow-hidden"
+                            className="w-12 h-12 rounded-xl text-white font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-md border border-[#8B7CC7]/40 relative overflow-hidden"
                             style={{
                               background: `linear-gradient(135deg, #2A1E4D 0%, #5A3B8C 65%, ${review.avatar.studioAccent} 100%)`,
                             }}
@@ -1159,7 +1108,7 @@ export function ClientTestimonialsCarousel() {
                           </div>
 
                           <div className="min-w-0">
-                            <div className="font-display font-bold text-base sm:text-lg text-white truncate">
+                            <div className="font-display font-bold text-sm sm:text-base text-white truncate">
                               {review.name}
                             </div>
                             <div className="text-xs sm:text-sm text-[#C9C2E3]/80 truncate">
@@ -1171,35 +1120,30 @@ export function ClientTestimonialsCarousel() {
                           </div>
                         </div>
 
-                        <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-3">
+                        <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#C9C2E3] mb-2">
                           {review.outcomeHighlight}
                         </div>
 
-                        <p className="text-[13.5px] sm:text-sm text-white/90 leading-relaxed font-medium line-clamp-6">
+                        <p className="text-xs sm:text-[13px] text-white/90 leading-relaxed font-medium line-clamp-5">
                           &ldquo;{review.quote}&rdquo;
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-[#3A3A52]/75 flex items-center justify-between gap-3">
+                      <div className="pt-3 border-t border-[#3A3A52]/75">
                         <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9C2E3] group-hover:text-white transition-colors">
-                          <span className="w-7 h-7 rounded-full bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] text-white inline-flex items-center justify-center shadow-sm">
-                            <Video className="w-3.5 h-3.5" />
+                          <span className="w-6 h-6 rounded-full bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] text-white inline-flex items-center justify-center shadow-sm">
+                            <Quote className="w-3 h-3" />
                           </span>
-                          Hover for AI talking video
-                        </span>
-
-                        <span className="text-[11px] font-mono-tabular font-semibold uppercase tracking-wider text-[#8B7CC7]">
-                          {review.durationLabel}
+                          Client testimonial
                         </span>
                       </div>
                     </div>
 
                     {/* BACK FACE: Real-Time Talking AI Video Presenter + Lip-Sync Captions */}
                     <div
+                      aria-hidden="true"
                       style={{
-                        backfaceVisibility: 'hidden',
-                        WebkitBackfaceVisibility: 'hidden',
-                        transform: 'rotateY(180deg)',
+                        display: 'none',
                       }}
                       className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#0B0F26] via-[#13193F] to-[#1E1657] text-white border border-[#63A2FF]/55 shadow-2xl shadow-[#5F37D7]/30 p-4 sm:p-5 flex flex-col justify-between overflow-hidden"
                     >
@@ -1367,7 +1311,7 @@ export function ClientTestimonialsCarousel() {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               );
             })}

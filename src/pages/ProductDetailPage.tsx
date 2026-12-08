@@ -17,10 +17,12 @@ import {
   X,
 } from 'lucide-react';
 import { SectionKicker } from '../components/MotionPrimitives';
+import { ProductDashboardMockup } from '../components/ProductDashboardMockup';
 import { ProductStickyFeatureStack } from '../components/ProductStickyFeatureStack';
 import { WorkflowControlStage } from '../components/WorkflowControlStage';
-import { PRODUCT_EXPERIENCES } from '../data/productExperiences';
+import { CATALOG_PRODUCT_EXPERIENCES } from '../data/catalogProductExperiences';
 import { PRODUCTS } from '../data/mindlyftData';
+import { FORMSPREE_ENDPOINT, submitFormspree } from '../lib/formspree';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -34,16 +36,20 @@ export function ProductDetailPage({
   onOpenCollab,
 }: ProductDetailPageProps) {
   const prefersReduced = useReducedMotion();
-  const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
-  const experience = PRODUCT_EXPERIENCES[product.slug] ?? PRODUCT_EXPERIENCES.emellos;
+  const requestedSlug = slug === 'sales-tracker' ? 'department-monitoring-system' : slug;
+  const product = PRODUCTS.find((p) => p.slug === requestedSlug) || PRODUCTS[0];
+  const experience =
+    CATALOG_PRODUCT_EXPERIENCES[product.slug] ?? CATALOG_PRODUCT_EXPERIENCES.emellos;
   const isEmellos = experience.slug === 'emellos';
   const isCrms = experience.slug === 'crms';
   const isErp = experience.slug === 'erp';
-  const isDepartmentMonitoring = experience.slug === 'department-monitoring-system';
+  const isAwficio = experience.slug === 'hrms';
+  const hasPublishedPricing = experience.pricing.growthPriceMonthly !== 'Contact us';
   const otherProducts = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoPlaying, setVideoPlaying] = useState<boolean>(!prefersReduced);
+  const [videoError, setVideoError] = useState(false);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
@@ -54,16 +60,19 @@ export function ProductDetailPage({
   const [teamSize, setTeamSize] = useState('11–50');
   const [formError, setFormError] = useState('');
   const [trialSubmitted, setTrialSubmitted] = useState(false);
+  const [trialSubmitting, setTrialSubmitting] = useState(false);
 
   // Reset interactive states when navigating between products
   useEffect(() => {
     setOpenFaqIdx(0);
     setTrialSubmitted(false);
+    setTrialSubmitting(false);
     setFormError('');
   }, [product.slug]);
 
   useEffect(() => {
     const vid = videoRef.current;
+    setVideoError(false);
     if (!vid) return;
     if (prefersReduced) {
       vid.pause();
@@ -91,18 +100,43 @@ export function ProductDetailPage({
     }
   };
 
-  const handleTrialSubmit = (e: FormEvent) => {
+  const handleTrialSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setFormError('');
-    if (!fullName.trim() || !workEmail.trim() || !company.trim()) {
+    const trimmedName = fullName.trim();
+    const trimmedEmail = workEmail.trim().toLowerCase();
+    const trimmedCompany = company.trim();
+    if (!trimmedName || !trimmedEmail || !trimmedCompany) {
       setFormError('Please fill in your full name, work email, and organization.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setFormError('Please enter a valid work email address.');
       return;
     }
-    setTrialSubmitted(true);
+
+    setTrialSubmitting(true);
+    try {
+      await submitFormspree({
+        name: trimmedName,
+        email: trimmedEmail,
+        _replyto: trimmedEmail,
+        company: trimmedCompany,
+        team_size: teamSize,
+        product: experience.displayTitle,
+        request_type: '10-Day Premium Trial & 15-Min Demo',
+        _subject: `Trial request: ${experience.displayTitle}`,
+      });
+      setTrialSubmitted(true);
+    } catch (submitError) {
+      setFormError(
+        submitError instanceof Error
+          ? submitError.message
+          : 'Could not submit your trial request. Please try again.'
+      );
+    } finally {
+      setTrialSubmitting(false);
+    }
   };
 
   return (
@@ -136,7 +170,7 @@ export function ProductDetailPage({
                 {product.category}
               </SectionKicker>
 
-              <h1 className="font-display font-extrabold text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.03em] text-white mb-4">
+              <h1 className="font-display font-extrabold text-[clamp(1.75rem,3.8vw,2.85rem)] leading-[1.1] tracking-[-0.03em] text-white mb-4">
                 {experience.displayTitle}
               </h1>
 
@@ -165,7 +199,7 @@ export function ProductDetailPage({
                       ? 'Campaign Setup'
                       : isCrms || isErp
                         ? 'Setup Support'
-                        : isDepartmentMonitoring
+                        : isAwficio
                           ? 'Setup Support'
                         : 'Guided Setup'}
                   </div>
@@ -181,8 +215,8 @@ export function ProductDetailPage({
                         ? 'Lead Capture'
                         : isErp
                           ? 'Institute Scope'
-                          : isDepartmentMonitoring
-                            ? 'Department Scope'
+                          : isAwficio
+                            ? 'HR Operations'
                           : 'Trial Access'}
                   </div>
                 </div>
@@ -208,48 +242,64 @@ export function ProductDetailPage({
               </div>
             </div>
 
-            {/* Right Side: Live Walkthrough Video Player */}
+            {/* Right Side: Product Demo or Live Interface Preview */}
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden bg-[#06091A] border border-[#8B5CF6]/40 shadow-[0_28px_80px_-18px_rgba(95,55,215,0.4)]">
-                <div className="relative aspect-video bg-[#040718]">
-                  <video
-                    ref={videoRef}
-                    src={experience.videoSrc}
-                    autoPlay={!prefersReduced}
-                    muted
-                    loop={!isEmellos && !isCrms && !isErp && !isDepartmentMonitoring}
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-cover object-center"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#040718]/92 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between gap-3">
-                    <div className="text-xs font-medium text-white/90 truncate">
-                      {experience.videoCaption}
+                {experience.videoSrc && !videoError ? (
+                  <div className="relative aspect-video bg-[#040718]">
+                    <video
+                      ref={videoRef}
+                      src={experience.videoSrc}
+                      autoPlay={!prefersReduced}
+                      muted
+                      loop={!isEmellos && !isCrms && !isErp && !isAwficio}
+                      playsInline
+                      preload="metadata"
+                      onError={() => {
+                        setVideoError(true);
+                        setVideoPlaying(false);
+                      }}
+                      className="w-full h-full object-contain object-center"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#040718]/92 to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between gap-3">
+                      <div className="text-xs font-medium text-white/90 truncate">
+                        {experience.videoCaption}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={toggleVideoPlayback}
+                        aria-label={videoPlaying ? 'Pause walkthrough video' : 'Play walkthrough video'}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {videoPlaying ? (
+                          <>
+                            <Pause className="w-3.5 h-3.5" />
+                            <span>Pause</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3.5 h-3.5" />
+                            <span>Play</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={toggleVideoPlayback}
-                      aria-label={videoPlaying ? 'Pause walkthrough video' : 'Play walkthrough video'}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      {videoPlaying ? (
-                        <>
-                          <Pause className="w-3.5 h-3.5" />
-                          <span>Pause</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="w-3.5 h-3.5" />
-                          <span>Play</span>
-                        </>
-                      )}
-                    </button>
                   </div>
-                </div>
+                ) : experience.videoSrc ? (
+                  <div className="relative aspect-video bg-[#040718] flex items-center justify-center px-6 text-center">
+                    <div className="space-y-2">
+                      <Play className="w-6 h-6 mx-auto text-[#C4B5FD]" aria-hidden="true" />
+                      <p className="text-sm font-semibold text-white">Video preview unavailable</p>
+                      <p className="text-xs text-white/65">Please try again later.</p>
+                    </div>
+                  </div>
+                ) : (
+                  <ProductDashboardMockup product={product} />
+                )}
               </div>
             </div>
           </div>
@@ -267,8 +317,8 @@ export function ProductDetailPage({
                   ? 'Admissions Workflow'
                   : isErp
                     ? 'Institute Operations'
-                    : isDepartmentMonitoring
-                      ? 'Department Operations'
+                    : isAwficio
+                      ? 'HR Operations'
                     : 'Workflow Transformation'}
             </SectionKicker>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
@@ -278,8 +328,8 @@ export function ProductDetailPage({
                   ? 'From Enquiry to Admission with CRM'
                   : isErp
                     ? 'One System for Life After Admission'
-                    : isDepartmentMonitoring
-                      ? 'One View Across Your Departments'
+                    : isAwficio
+                      ? 'One Workspace for Everyday HR'
                     : `A Day in the Life: Without vs. With ${experience.displayTitle}`}
             </h2>
             <p className="text-sm sm:text-base text-[#525B7A]">
@@ -289,8 +339,8 @@ export function ProductDetailPage({
                   ? 'See how one admissions CRM connects lead capture, counsellor assignment, follow-ups, and outreach.'
                   : isErp
                     ? 'Manage student and academic work alongside fee collection, invoices, and attendance in one institute system.'
-                    : isDepartmentMonitoring
-                      ? 'Track department dashboards, tasks, projects, KPIs, reports, and alerts from one shared workspace.'
+                    : isAwficio
+                      ? 'Manage employee records, attendance, leave, payroll, onboarding, and self-service in one HR system.'
                     : 'See how daily team coordination changes when scattered spreadsheets give way to one connected platform.'}
             </p>
           </div>
@@ -310,8 +360,8 @@ export function ProductDetailPage({
                         ? 'Scattered Enquiries · Manual Assignment · Missed Follow-Ups'
                         : isErp
                           ? 'Scattered Records · Manual Fee Tracking · Attendance Sheets'
-                          : isDepartmentMonitoring
-                            ? 'Siloed Updates · Disconnected Tasks · Separate Reports'
+                          : isAwficio
+                            ? 'Scattered Employee Records · Manual HR Work · Separate Payroll Tools'
                           : 'Spreadsheets · Ad-hoc Chat · Manual Chasing'}
                   </p>
                 </div>
@@ -354,8 +404,8 @@ export function ProductDetailPage({
                         ? 'Multi-Channel Capture · Smart Assignment · Tracked Follow-Ups'
                         : isErp
                           ? 'Student Records · Fees & Invoices · Courses & Attendance'
-                          : isDepartmentMonitoring
-                            ? 'Shared Dashboard · Task Tracking · Team KPIs'
+                          : isAwficio
+                            ? 'Employee Records · Attendance & Leave · Payroll'
                           : 'One Console · Automated Sync · Live Clarity'}
                   </p>
                 </div>
@@ -416,8 +466,8 @@ export function ProductDetailPage({
                     ? 'CRM vs. Manual Admission Lead Tracking'
                     : isErp
                       ? 'ERP vs. Disconnected Institute Tools'
-                      : isDepartmentMonitoring
-                        ? 'Department Monitoring vs. Disconnected Tools'
+                      : isAwficio
+                        ? 'AWFICIO HRMS vs. Disconnected Tools'
                       : `${experience.displayTitle} vs. Spreadsheets & Generic Tools`}
               </h2>
               <p className="text-sm text-[#A3AAB8]">
@@ -427,8 +477,8 @@ export function ProductDetailPage({
                     ? 'Capture and follow up on prospective students from one CRM instead of coordinating separate lead sources and communication channels.'
                     : isErp
                       ? 'Bring student administration, fees, courses, and attendance into one institute system.'
-                      : isDepartmentMonitoring
-                        ? 'Bring department dashboards, task and project tracking, performance KPIs, reports, and alerts into one workspace.'
+                      : isAwficio
+                        ? 'Bring employee profiles, attendance, leave, payroll, onboarding, and self-service together in one HR system.'
                       : 'Built specifically for structured workflows without formula headaches.'}
               </p>
             </div>
@@ -439,7 +489,7 @@ export function ProductDetailPage({
                   <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-[#98A4C4]">
                     <th className="py-3.5 px-5 font-semibold">Capability</th>
                     <th className="py-3.5 px-5 font-semibold text-center">
-                      {isEmellos || isCrms || isErp || isDepartmentMonitoring
+                      {isEmellos || isCrms || isErp || isAwficio
                         ? 'Manual Tools'
                         : 'Spreadsheets'}
                     </th>
@@ -493,11 +543,14 @@ export function ProductDetailPage({
                 Start With a 10-Day Free Premium Trial
               </h2>
               <p className="text-sm sm:text-base text-[#A3AAB8] mb-6">
-                Zero setup fees. Full access for 10 days before selecting a scaling plan.
+                {hasPublishedPricing
+                  ? 'Zero setup fees. Full access for 10 days before selecting a scaling plan.'
+                  : 'Talk with our team about product access and plan options.'}
               </p>
 
               {/* Billing Toggle */}
-              <div className="inline-flex items-center p-1 rounded-full bg-white/[0.05] border border-white/12">
+              {hasPublishedPricing && (
+                <div className="inline-flex items-center p-1 rounded-full bg-white/[0.05] border border-white/12">
                 <button
                   type="button"
                   onClick={() => setBillingCycle('monthly')}
@@ -520,7 +573,8 @@ export function ProductDetailPage({
                 >
                   Annual · Save 25%
                 </button>
-              </div>
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
@@ -564,13 +618,17 @@ export function ProductDetailPage({
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
                       Growth Plan
                     </span>
-                    <span className="text-[11px] font-semibold text-[#7DD3FC]">Most Popular</span>
+                    <span className="text-[11px] font-semibold text-[#7DD3FC]">
+                      {hasPublishedPricing ? 'Most Popular' : 'Contact for pricing'}
+                    </span>
                   </div>
                   <div className="font-display font-extrabold text-3xl text-white mb-1">
                     {billingCycle === 'monthly'
                       ? experience.pricing.growthPriceMonthly
-                      : experience.pricing.growthPriceAnnual}{' '}
-                    <span className="text-xs font-normal text-[#98A4C4]">/ user / month</span>
+                      : experience.pricing.growthPriceAnnual}
+                    {hasPublishedPricing && (
+                      <span className="text-xs font-normal text-[#98A4C4]"> / user / month</span>
+                    )}
                   </div>
                   <p className="text-xs text-[#B9C2DF] mb-6">
                     {isEmellos
@@ -579,8 +637,8 @@ export function ProductDetailPage({
                         ? 'For admissions teams managing more leads and follow-ups.'
                         : isErp
                           ? 'For institutes managing growing student and academic operations.'
-                          : isDepartmentMonitoring
-                            ? 'For organizations coordinating performance across departments.'
+                          : isAwficio
+                            ? 'For organizations coordinating employee and HR workflows.'
                           : 'Built for growing teams scaling operations & reporting.'}
                   </p>
                   <ul className="space-y-3 text-sm text-white mb-8">
@@ -597,7 +655,7 @@ export function ProductDetailPage({
                   onClick={() => scrollToSection('trial-activation')}
                   className="w-full btn-shimmer py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-110 transition-all cursor-pointer"
                 >
-                  Try Free for 10 Days
+                  {hasPublishedPricing ? 'Try Free for 10 Days' : 'Request Plan Details'}
                 </button>
               </div>
 
@@ -617,8 +675,8 @@ export function ProductDetailPage({
                         ? 'Talk with our team about your admissions workflow and lead volume.'
                         : isErp
                           ? 'Talk with our team about your institute administration needs.'
-                          : isDepartmentMonitoring
-                            ? 'Talk with our team about department structure and monitoring needs.'
+                          : isAwficio
+                            ? 'Talk with our team about employee records and HR workflow needs.'
                           : 'Tailored VPC deployment, custom connectors & SLA.'}
                   </p>
                   <ul className="space-y-3 text-sm text-[#CBD5E1] mb-8">
@@ -766,7 +824,7 @@ export function ProductDetailPage({
                           ? `Lead setup: ${experience.setupTime}`
                           : isErp
                             ? `ERP setup: ${experience.setupTime}`
-                            : isDepartmentMonitoring
+                            : isAwficio
                               ? `Department setup: ${experience.setupTime}`
                             : `Ready in ${experience.setupTime}`}
                     </span>
@@ -809,7 +867,12 @@ export function ProductDetailPage({
                       </button>
                     </div>
                   ) : (
-                    <form onSubmit={handleTrialSubmit} className="space-y-4">
+                    <form
+                      action={FORMSPREE_ENDPOINT}
+                      method="POST"
+                      onSubmit={handleTrialSubmit}
+                      className="space-y-4"
+                    >
                       <div>
                         <h3 className="font-display font-bold text-xl text-[#0B0F26]">
                           Start 10-Day Trial &amp; 15-Min Demo
@@ -834,7 +897,9 @@ export function ProductDetailPage({
                         </label>
                         <input
                           id="detail-trial-name"
+                          name="name"
                           type="text"
+                          required
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Aarav Kulkarni"
@@ -851,7 +916,9 @@ export function ProductDetailPage({
                         </label>
                         <input
                           id="detail-trial-email"
+                          name="email"
                           type="email"
+                          required
                           value={workEmail}
                           onChange={(e) => setWorkEmail(e.target.value)}
                           placeholder="name@company.com"
@@ -869,7 +936,9 @@ export function ProductDetailPage({
                           </label>
                           <input
                             id="detail-trial-company"
+                            name="company"
                             type="text"
+                            required
                             value={company}
                             onChange={(e) => setCompany(e.target.value)}
                             placeholder="Company name"
@@ -886,6 +955,7 @@ export function ProductDetailPage({
                           </label>
                           <select
                             id="detail-trial-size"
+                            name="team_size"
                             value={teamSize}
                             onChange={(e) => setTeamSize(e.target.value)}
                             className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B0F26]/15 text-sm text-[#0B0F26] bg-white focus:outline-none focus:border-[#5F37D7]"
@@ -900,9 +970,12 @@ export function ProductDetailPage({
 
                       <button
                         type="submit"
-                        className="w-full btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-105 transition-all cursor-pointer"
+                        disabled={trialSubmitting}
+                        className="w-full btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-105 transition-all disabled:opacity-60 cursor-pointer"
                       >
-                        <span>Activate 10-Day Premium Trial</span>
+                        <span>
+                          {trialSubmitting ? 'Submitting...' : 'Activate 10-Day Premium Trial'}
+                        </span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
@@ -932,7 +1005,7 @@ export function ProductDetailPage({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {otherProducts.map((p) => {
-              const cfg = PRODUCT_EXPERIENCES[p.slug];
+              const cfg = CATALOG_PRODUCT_EXPERIENCES[p.slug];
               return (
                 <button
                   key={p.slug}

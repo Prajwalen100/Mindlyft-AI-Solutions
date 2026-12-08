@@ -219,6 +219,11 @@ export function PortalPage({ onNavigate, onOpenCollab }: PortalPageProps) {
                             {inq.status} · {inq.createdAt}
                           </span>
                         </div>
+                        <p className="text-xs text-[#525B7A] mb-2">
+                          {[inq.name, inq.email, inq.mobile, inq.organisation]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
                         <p className="text-sm text-[#525B7A] leading-relaxed">{inq.message}</p>
                       </div>
                     </CascadeWaveItem>

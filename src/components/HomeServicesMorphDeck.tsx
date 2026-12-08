@@ -288,7 +288,7 @@ export function HomeServicesMorphDeck({
               <span className="w-2 h-2 rounded-full bg-[#8B7CC7] animate-pulse" />
               Vision &amp; Future Capabilities
             </div>
-            <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight leading-[1.12] text-white text-center">
+            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-[1.12] text-white text-center">
               How MindLyft AI{' '}
               <span className="bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-[#C9C2E3] bg-clip-text text-transparent animate-gradient-text">
                 Sees the Future
@@ -301,7 +301,7 @@ export function HomeServicesMorphDeck({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 text-xs sm:text-sm text-[#C9C2E3] max-w-xl leading-relaxed text-center"
+            className="mt-3 text-sm sm:text-base text-[#C9C2E3] max-w-xl leading-relaxed text-center"
           >
             Five foundational pillars uniting applied artificial intelligence, autonomous robotics,
             and cloud platforms into practical enterprise intelligence.
@@ -355,7 +355,7 @@ export function HomeServicesMorphDeck({
             onMouseLeave={() => setPaused(false)}
             onFocusCapture={() => setPaused(true)}
             onBlurCapture={() => setPaused(false)}
-            className="lg:col-span-6 w-full max-w-sm mx-auto"
+            className="lg:col-span-6 w-full max-w-xl mx-auto"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -381,17 +381,17 @@ export function HomeServicesMorphDeck({
                     onNavigate(activeItem.route);
                   }
                 }}
-                className="relative rounded-2xl border border-[#8B7CC7]/75 bg-gradient-to-br from-[#2A1E4D]/98 via-[#5A3B8C]/88 to-[#0E0B1D]/96 p-4 sm:p-5 shadow-[0_24px_65px_-18px_rgba(90,59,140,0.7)] backdrop-blur-xl hover:border-[#C9C2E3]/70 transition-colors cursor-pointer overflow-hidden flex flex-col justify-between min-h-[220px] sm:min-h-[240px]"
+                className="relative rounded-2xl border border-[#C9C2E3]/65 bg-gradient-to-br from-[#4B3474] via-[#422D65] to-[#171124] p-6 sm:p-8 shadow-[0_24px_65px_-18px_rgba(90,59,140,0.7)] backdrop-blur-xl hover:border-[#C9C2E3]/85 transition-colors cursor-pointer overflow-hidden flex flex-col justify-between min-h-[260px] sm:min-h-[300px]"
               >
                 <div className="space-y-2">
                   <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C9C2E3]/75">
                     Capability · {activeItem.num}
                   </div>
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug">
+                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
                     {activeItem.title}
                   </h3>
 
-                  <p className="text-sm font-medium text-[#E4DFF5] leading-relaxed">
+                  <p className="text-sm sm:text-base font-medium text-[#E4DFF5] leading-relaxed">
                     {activeItem.summary}
                   </p>
 

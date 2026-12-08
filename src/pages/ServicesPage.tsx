@@ -167,7 +167,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
                   key={service.id}
                   id={service.id}
                   onMouseEnter={() => setSelectedServiceId(service.id)}
-                  className={`scroll-mt-24 group relative rounded-3xl border p-7 transition-all flex flex-col justify-between overflow-hidden ${
+                  className={`ml-highlight-card ${isHighlighted ? 'ml-highlight-card--active' : ''} scroll-mt-24 group relative rounded-3xl border p-7 transition-all flex flex-col justify-between overflow-hidden ${
                     isHighlighted
                       ? 'bg-gradient-to-b from-[#2A1E4D]/90 via-[#191237]/95 to-[#0E0B1D] border-[#8B7CC7] shadow-[0_24px_64px_-20px_rgba(90,59,140,0.55)]'
                       : 'bg-gradient-to-b from-[#2A1E4D]/50 via-[#171133]/90 to-[#0E0B1D] border-[#3A3A52] hover:border-[#8B7CC7]/85'
@@ -323,7 +323,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
               {DELIVERY_STANDARDS.map((item) => (
                 <div
                   key={item.title}
-                  className="group relative rounded-2xl border border-[#3A3A52] bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D] hover:border-[#8B7CC7] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_-16px_rgba(90,59,140,0.48)] transition-all duration-300 p-7 sm:p-8 overflow-hidden"
+                  className="ml-highlight-card group relative rounded-2xl border transition-all duration-300 p-7 sm:p-8 overflow-hidden"
                 >
                   <div
                     aria-hidden="true"
@@ -349,7 +349,7 @@ export function ServicesPage({ onOpenCollab }: ServicesPageProps) {
               {PROVEN_VERTICALS.map((item) => (
                 <div
                   key={item.title}
-                  className="group relative rounded-xl border border-[#3A3A52] bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D] hover:border-[#8B7CC7] hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(90,59,140,0.48)] transition-all duration-300 p-4 sm:p-5 overflow-hidden"
+                  className="ml-highlight-card group relative rounded-xl border transition-all duration-300 p-4 sm:p-5 overflow-hidden"
                 >
                   <div className="flex items-start gap-3 mb-3">
                     <CheckCircle2

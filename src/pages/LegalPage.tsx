@@ -36,7 +36,7 @@ const LEGAL_COPY = {
       },
       {
         heading: 'Upcoming Products & Roadmap',
-        body: 'Products labelled Coming Soon—including EMELLOS, HRMS, CRMS, ERP, Department Monitoring System, and Sales Tracker—are showcased for informational preview and early-access inquiries.',
+        body: 'Products labelled Coming Soon—including EMELLOS, CALIBUPX, AWFICIO, AWFISHUB, Mindlyft Finance, Placement Assistance Software, AI-Powered Recruitment Platform, CRM, and ERP—are showcased for informational preview and early-access inquiries.',
       },
       {
         heading: 'Intellectual Property',

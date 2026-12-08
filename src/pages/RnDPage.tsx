@@ -291,7 +291,7 @@ export function RnDPage({ onNavigate }: RnDPageProps) {
               return (
                 <article
                   key={dept.slug}
-                  className="group w-full rounded-xl bg-gradient-to-b from-[#2A1E4D]/55 via-[#181235]/90 to-[#0E0B1D] border border-[#3A3A52] hover:border-[#8B7CC7] overflow-hidden flex flex-col justify-between transition-colors shadow-[0_14px_36px_-16px_rgba(90,59,140,0.45)]"
+                  className="ml-highlight-card group w-full rounded-xl border overflow-hidden flex flex-col justify-between transition-colors"
                 >
                   <div>
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0E0B1D] border-b border-[#3A3A52]/70">

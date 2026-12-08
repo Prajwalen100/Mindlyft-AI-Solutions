@@ -21,11 +21,11 @@ export function HomePage({ onNavigate, onOpenCollab }: HomePageProps) {
       {/* 5. WHY CHOOSE MINDLYFT AI */}
       <WhyChooseSection />
 
-      {/* 6. FREQUENTLY ASKED QUESTIONS */}
-      <FaqSection onOpenCollab={onOpenCollab} />
-
-      {/* 7. CLIENT TESTIMONIALS */}
+      {/* 6. CLIENT TESTIMONIALS */}
       <ClientTestimonialsCarousel />
+
+      {/* 7. FREQUENTLY ASKED QUESTIONS */}
+      <FaqSection />
     </div>
   );
 }

@@ -46,7 +46,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
             </DirectionalGlide>
 
             <Reveal>
-              <article className="rounded-2xl bg-[#0E0B1D] border border-white/10 shadow-xl shadow-black/25 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <article className="ml-highlight-card rounded-2xl border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 {/* Director Portrait */}
                 <div className="md:col-span-4 relative bg-[#0E0B1D] aspect-[4/3] md:aspect-auto md:min-h-[320px]">
                   {failedImages[director.id] ? (
@@ -175,7 +175,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
             {engineers.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
-                <article className="group h-full rounded-3xl bg-gradient-to-br from-[#2A1E4D] to-[#0E0B1D] border border-[#3A3A52] hover:border-[#8B7CC7]/70 hover:shadow-2xl hover:shadow-[#5A3B8C]/25 transition-all duration-300 overflow-hidden flex flex-col">
+                <article className="ml-highlight-card group h-full rounded-3xl border transition-all duration-300 overflow-hidden flex flex-col">
                   {/* Member Portrait Header */}
                   <div className="relative h-[220px] sm:h-[260px] bg-[#0E0B1D] overflow-hidden shrink-0">
                     {failedImages[member.id] ? (

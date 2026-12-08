@@ -184,7 +184,7 @@ const ARCHITECTURE_LAYERS = [
     id: 'execution',
     badge: 'Layer 04',
     title: 'Intelligent Enterprise Applications',
-    subtitle: 'EMELLOS, HRMS, CRMS, ERP, Monitoring & Custom Portals',
+    subtitle: 'CALIBUPX, EMELLOS, AWFICIO, AWFISHUB, MINDLYFT FINANCE, CRM, ERP & Custom Portals',
     detail:
       'Role-aware software workspaces, autonomous mission consoles, and executive dashboards that translate intelligence into measurable daily clarity.',
     icon: Layers,

@@ -39,6 +39,7 @@ db.exec(`
     user_id INTEGER,
     name TEXT NOT NULL,
     email TEXT NOT NULL,
+    mobile TEXT NOT NULL DEFAULT '',
     organisation TEXT NOT NULL DEFAULT '',
     topic TEXT NOT NULL,
     message TEXT NOT NULL,
@@ -47,6 +48,13 @@ db.exec(`
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
   );
 `);
+
+const inquiryColumns = db
+  .prepare('PRAGMA table_info(inquiries)')
+  .all() as Array<{ name: string }>;
+if (!inquiryColumns.some((column) => column.name === 'mobile')) {
+  db.exec("ALTER TABLE inquiries ADD COLUMN mobile TEXT NOT NULL DEFAULT ''");
+}
 
 const ALLOWED_USER_TYPES = new Set([
   'Enterprise Client',
@@ -317,7 +325,7 @@ async function startServer() {
     const user = req.authUser!;
     const rows = db
       .prepare(
-        `SELECT id, name, email, organisation, topic, message, status, created_at
+        `SELECT id, name, email, mobile, organisation, topic, message, status, created_at
          FROM inquiries
          WHERE user_id = ? OR LOWER(email) = ?
          ORDER BY id DESC
@@ -330,6 +338,7 @@ async function startServer() {
         id: Number(r.id),
         name: String(r.name),
         email: String(r.email),
+        mobile: String(r.mobile || ''),
         organisation: String(r.organisation || ''),
         topic: String(r.topic),
         message: String(r.message),
@@ -344,16 +353,29 @@ async function startServer() {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const mobile = typeof body.mobile === 'string' ? body.mobile.trim() : '';
     const organisation = typeof body.organisation === 'string' ? body.organisation.trim() : '';
-    const topic = typeof body.topic === 'string' ? body.topic.trim() : 'General Collaboration';
+    const topic = typeof body.topic === 'string' ? body.topic.trim() : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
 
     if (name.length < 2 || name.length > 100) {
       res.status(400).json({ error: 'Please enter your full name.' });
       return;
     }
-    if (!EMAIL_RE.test(email)) {
+    if (!EMAIL_RE.test(email) || email.length > 160) {
       res.status(400).json({ error: 'Please enter a valid email address.' });
+      return;
+    }
+    if (!MOBILE_RE.test(mobile)) {
+      res.status(400).json({ error: 'Please enter a valid mobile number.' });
+      return;
+    }
+    if (organisation.length > 160) {
+      res.status(400).json({ error: 'Please keep your organisation name under 160 characters.' });
+      return;
+    }
+    if (topic.length === 0 || topic.length > 120) {
+      res.status(400).json({ error: 'Please select an inquiry focus.' });
       return;
     }
     if (message.length < 10 || message.length > 2000) {
@@ -363,10 +385,10 @@ async function startServer() {
 
     const result = db
       .prepare(
-        `INSERT INTO inquiries (user_id, name, email, organisation, topic, message)
-         VALUES (?, ?, ?, ?, ?, ?)`
+        `INSERT INTO inquiries (user_id, name, email, mobile, organisation, topic, message)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
       )
-      .run(auth ? auth.user.id : null, name, email, organisation, topic.slice(0, 120), message);
+      .run(auth ? auth.user.id : null, name, email, mobile, organisation, topic, message);
 
     res.status(201).json({
       id: Number(result.lastInsertRowid),

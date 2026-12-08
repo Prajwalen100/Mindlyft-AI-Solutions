@@ -1,23 +1,13 @@
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { SectionKicker } from '../components/MotionPrimitives';
 import { ProductDashboardMockup } from '../components/ProductDashboardMockup';
-import { ProductsWaveCanvas } from '../components/ProductsWaveCanvas';
 import { PRODUCTS } from '../data/mindlyftData';
 
 interface ProductsPageProps {
   onNavigate: (path: string) => void;
   onOpenCollab: (topic?: string) => void;
 }
-
-const PRODUCT_SHORT_LABELS: Record<string, string> = {
-  emellos: 'EMELLOS',
-  hrms: 'HRMS',
-  crms: 'CRM',
-  erp: 'ERP',
-  'department-monitoring-system': 'Dept Monitor',
-  'sales-tracker': 'Sales Tracker',
-};
 
 const SUITE_CONTEXT_CAPABILITIES = [
   {
@@ -45,72 +35,23 @@ const SUITE_CONTEXT_CAPABILITIES = [
 export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
   const prefersReduced = useReducedMotion();
 
-  const handleJumpTo = (elementId: string) => {
-    const el = document.getElementById(elementId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <div className="bg-[#0E0B1D] text-white overflow-x-hidden">
       {/* 1. INTERACTIVE VIOLET 3D WAVE HERO */}
       <section
         aria-label="MindLyft AI Products Introduction"
-        className="relative min-h-[600px] h-[90svh] max-h-[920px] flex items-center text-white border-b border-[#3A3A52]/70 overflow-hidden"
+        className="relative min-h-[650px] h-[100svh] max-h-[1000px] text-white border-b border-[#3A3A52]/70 overflow-hidden"
         style={{
           background:
             'radial-gradient(70% 80% at 75% 55%, #2A1E4D 0%, #171133 50%, #0E0B1D 88%)',
         }}
       >
-        <ProductsWaveCanvas className="absolute inset-0 w-full h-full z-0" />
-
-        {/* Subtle bottom edge blend into the Suite Context band */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#0E0B1D] z-[1]"
+        <iframe
+          title="MindLyft AI product animation"
+          src="/products-hero-v17.html"
+          loading="eager"
+          className="absolute inset-0 h-full w-full border-0"
         />
-
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-24 pb-10 flex flex-col items-center text-center pointer-events-none">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-2xl mx-auto pointer-events-auto"
-          >
-            <h1 className="font-display font-extrabold text-[clamp(26px,3.4vw,46px)] leading-[1.12] tracking-[-0.03em] text-white mb-4">
-              Intelligent products{' '}
-              <span className="block bg-gradient-to-r from-[#C9C2E3] via-[#8B7CC7] to-white bg-clip-text text-transparent">
-                Built for your industry
-              </span>
-            </h1>
-
-            <p className="text-[#C9C2E3]/90 text-[clamp(14px,1.15vw,16px)] leading-[1.6] max-w-[46ch] mx-auto mb-7">
-              We design and build AI products, deliver solutions shaped around your industry, and
-              run the IT services behind them.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => handleJumpTo('products-showcase')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] shadow-[0_0_28px_rgba(90,59,140,0.4)] hover:shadow-[0_0_44px_rgba(139,124,199,0.55)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Browse Platforms</span>
-                <ArrowDown className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenCollab('Product Suite Consultation')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white border border-[#8B7CC7]/50 hover:border-[#C9C2E3] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Book a Consultation</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </motion.div>
-        </div>
       </section>
 
       {/* 2. FUTURISTIC SUITE ARCHITECTURE + 6 GLASS-FRAMED PRODUCT CARDS */}
@@ -159,7 +100,7 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                   whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.35, delay: idx * 0.07 }}
-                  className="rounded-2xl border border-[#3A3A52] bg-gradient-to-br from-[#2A1E4D]/55 to-[#0E0B1D] p-5 hover:border-[#8B7CC7]/60 transition-colors"
+                  className="ml-highlight-card rounded-2xl border p-5 transition-colors"
                 >
                   <div className="font-mono-tabular text-xs font-bold text-[#8B7CC7] mb-2">
                     {item.num}
@@ -191,17 +132,9 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
             </p>
           </div>
 
-          {/* 6 Alternating Futuristic Glass-Framed Product Panels */}
-          <div className="space-y-10 sm:space-y-12">
+          {/* Compact Product Cards */}
+          <div className="grid grid-cols-1 gap-5 lg:gap-6">
             {PRODUCTS.map((prod, idx) => {
-              const previewOnLeft = idx % 2 === 0;
-              const displayName =
-                prod.name === 'DEPARTMENT MONITORING SYSTEM'
-                  ? 'Department Monitoring System'
-                  : prod.name === 'SALES TRACKER'
-                    ? 'Sales Tracker'
-                    : prod.name;
-
               return (
                 <motion.div
                   id={`product-${prod.slug}`}
@@ -210,88 +143,88 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
                   whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.18 }}
                   transition={{ duration: 0.42, delay: Math.min(idx * 0.06, 0.3), ease: [0.16, 1, 0.3, 1] }}
-                  className="scroll-mt-28 relative rounded-3xl border border-[#3A3A52] bg-gradient-to-br from-[#2A1E4D]/60 via-[#181235]/90 to-[#0E0B1D] p-6 sm:p-8 lg:p-10 shadow-[0_24px_72px_-24px_rgba(90,59,140,0.4)] hover:border-[#8B7CC7]/60 transition-colors overflow-hidden"
+                  className="ml-highlight-card group scroll-mt-28 relative flex h-full flex-col overflow-hidden rounded-2xl border p-4 sm:p-5 lg:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8B7CC7]/60 hover:shadow-[0_20px_48px_-28px_rgba(139,124,199,0.65)]"
                 >
-                  {/* Subtle Corner Radial Glow Inside Panel */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -top-24 ${
-                      previewOnLeft ? '-left-24' : '-right-24'
-                    } w-72 h-72 rounded-full blur-3xl opacity-25`}
+                    className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-35"
                     style={{
                       background:
-                        idx % 2 === 0
-                          ? 'radial-gradient(circle, #8B7CC7 0%, transparent 70%)'
-                          : 'radial-gradient(circle, #5A3B8C 0%, transparent 70%)',
+                        'radial-gradient(circle, #8B7CC7 0%, transparent 70%)',
                     }}
                   />
 
-                  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    {/* Crisp UI Preview Frame */}
-                    <div className={`lg:col-span-6 ${previewOnLeft ? 'lg:order-1' : 'lg:order-2'}`}>
-                      <div
-                        onClick={() => onNavigate(`/products/${prod.slug}`)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            onNavigate(`/products/${prod.slug}`);
-                          }
-                        }}
-                        className="rounded-2xl border border-[#8B7CC7]/30 bg-[#0E0B1D] p-2 hover:border-[#C9C2E3]/60 shadow-[0_18px_48px_-14px_rgba(14,11,29,0.85)] transition-colors cursor-pointer"
-                      >
-                        <ProductDashboardMockup product={prod} />
-                      </div>
-                    </div>
-
-                    {/* Structured Editorial Copy + Actions */}
-                    <div className={`lg:col-span-6 ${previewOnLeft ? 'lg:order-2' : 'lg:order-1'}`}>
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#C9C2E3]/75 mb-3">
-                        <span className="font-mono-tabular font-semibold text-[#8B7CC7]">
-                          0{idx + 1}
+                  <div className="relative z-10 grid h-full grid-cols-1 items-center gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                    <div
+                      className={`flex h-full flex-col ${
+                        idx % 2 === 0 ? 'md:order-1' : 'md:order-2'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 text-xs font-medium text-[#C9C2E3]/80">
+                        <span className="font-mono-tabular font-semibold text-[#A994E8]">
+                          {String(idx + 1).padStart(2, '0')} ·
                         </span>
-                        <span aria-hidden="true">·</span>
                         <span>{prod.category}</span>
                       </div>
 
-                      <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-[1.14] tracking-tight mb-4">
-                        <span className="bg-gradient-to-r from-white via-[#EAE6FA] to-[#A78BFA] bg-clip-text text-transparent">
-                          {displayName}
-                        </span>
-                      </h2>
+                      <h3 className="mt-2 line-clamp-2 font-display text-xl sm:text-2xl font-bold leading-tight tracking-normal text-white">
+                        {prod.name}
+                      </h3>
 
-                      <p className="text-base text-[#C9C2E3]/90 leading-relaxed mb-6">
-                        {prod.longDescription}
+                      <p className="mt-2 text-sm sm:text-base leading-relaxed tracking-normal text-[#E2D9F3]">
+                        {prod.shortDescription}
                       </p>
 
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-[13px] text-[#C9C2E3] mb-8">
-                        {prod.modules.map((mod) => (
-                          <li key={mod} className="flex items-start gap-2">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#8B7CC7] shrink-0" />
-                            <span>{mod}</span>
+                      <ul className="mt-4 mb-5 space-y-3 text-sm sm:text-base leading-snug text-[#F3EEFF]">
+                        {prod.modules.slice(0, 3).map((mod) => (
+                          <li
+                            key={mod}
+                            className="flex items-start gap-2.5"
+                          >
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 rounded-full bg-[#8B7CC7]/20 p-0.5 text-[#D8C8FF] drop-shadow-[0_0_5px_rgba(201,194,227,0.45)]" />
+                            <span className="text-[#F3EEFF]">{mod}</span>
                           </li>
                         ))}
                       </ul>
 
-                      <div className="flex flex-wrap items-center gap-4">
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
                         <button
                           type="button"
                           onClick={() => onNavigate(`/products/${prod.slug}`)}
-                          className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] text-white shadow-[0_0_24px_-6px_rgba(90,59,140,0.75)] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                          aria-label={`Explore ${prod.name}`}
+                          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-12px_rgba(139,124,199,0.9)] transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_28px_-10px_rgba(139,124,199,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C8FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211830] active:translate-y-0 cursor-pointer"
                         >
-                          <span>Explore {PRODUCT_SHORT_LABELS[prod.slug] ?? prod.name}</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <span>Explore</span>
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                         </button>
-
                         <button
                           type="button"
                           onClick={() => onOpenCollab(`10-Day Premium Trial: ${prod.name}`)}
-                          className="text-sm font-semibold text-[#C9C2E3] hover:text-white underline underline-offset-4 decoration-[#8B7CC7]/40 hover:decoration-[#C9C2E3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          aria-label={`Start a 10-day trial for ${prod.name}`}
+                          className="inline-flex items-center gap-2 rounded-full border border-[#B9A5F0]/45 bg-[#8B7CC7]/10 px-3.5 py-2.5 text-xs font-semibold text-[#EAE6FA] transition-all hover:-translate-y-0.5 hover:border-[#D8C8FF] hover:bg-[#8B7CC7]/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C8FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211830] active:translate-y-0 cursor-pointer"
                         >
+                          <CalendarDays className="h-4 w-4 text-[#D8C8FF]" />
                           Start 10-Day Trial
                         </button>
                       </div>
+                    </div>
+
+                    <div
+                      onClick={() => onNavigate(`/products/${prod.slug}`)}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Preview ${prod.name}`}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onNavigate(`/products/${prod.slug}`);
+                        }
+                      }}
+                      className={`overflow-hidden rounded-xl border border-[#8B7CC7]/25 bg-[#0E0B1D] p-1.5 transition-colors hover:border-[#C9C2E3]/60 cursor-pointer ${
+                        idx % 2 === 0 ? 'md:order-2' : 'md:order-1'
+                      }`}
+                    >
+                      <ProductDashboardMockup product={prod} compact />
                     </div>
                   </div>
                 </motion.div>
@@ -311,14 +244,15 @@ export function ProductsPage({ onNavigate, onOpenCollab }: ProductsPageProps) {
             Explore any platform above with a full 10-day premium trial or connect with our
             engineering team in Pune for a guided enterprise walkthrough.
           </p>
-          <button
-            type="button"
-            onClick={() => onOpenCollab('Product Suite Consultation')}
+          <a
+            href="https://calendly.com/solutions-mindlyftai/30min"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#5A3B8C] to-[#8B7CC7] text-white hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Book a Consultation</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </div>
       </section>
     </div>

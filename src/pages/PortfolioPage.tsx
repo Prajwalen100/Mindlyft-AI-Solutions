@@ -55,7 +55,7 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
       tiltDirection={index % 2 === 0 ? 'left' : 'right'}
       className="h-full"
     >
-      <div className="group relative h-full rounded-2xl bg-gradient-to-b from-[#2A1E4D]/55 to-[#0E0B1D]/95 border border-[#3A3A52]/80 hover:border-[#8B7CC7] hover:shadow-xl hover:shadow-[#5A3B8C]/40 transition-all duration-300 overflow-hidden flex flex-col">
+      <div className="ml-highlight-card group relative h-full rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col">
         {/* Futuristic Portrait Visual Frame */}
         <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#0E0B1D]">
           {imgFailed ? (
@@ -105,7 +105,7 @@ function HolographicPortraitCard({ person, index, badgeLabel }: HolographicPortr
         </div>
 
         {/* Credentials & Bio */}
-        <div className="px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5 flex-1 flex flex-col justify-between bg-[#0E0B1D]/90">
+        <div className="px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5 flex-1 flex flex-col justify-between">
           <div>
             <div className="text-[11px] font-medium text-[#8B7CC7] mb-2.5 pb-2.5 border-b border-[#3A3A52]/70">
               {person.affiliation}
@@ -154,7 +154,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={prefersReduced ? undefined : { y: -3 }}
-              className="relative rounded-2xl bg-[#2A1E4D]/35 border border-[#3A3A52]/80 px-5 py-4 text-center hover:border-[#8B7CC7] transition-all overflow-hidden shadow-[0_12px_36px_-14px_rgba(90,59,140,0.4)]"
+              className="ml-highlight-card relative rounded-2xl border px-5 py-4 text-center transition-all overflow-hidden"
             >
               <div
                 aria-hidden="true"
@@ -280,7 +280,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className={`relative rounded-3xl p-5 border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+                  className={`ml-highlight-card ${isHighlighted ? 'ml-highlight-card--active' : ''} relative rounded-3xl p-5 border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
                     isHighlighted
                       ? 'bg-gradient-to-br from-[#2A1E4D] via-[#5A3B8C]/60 to-[#0E0B1D] border-[#C9C2E3]/70 -translate-y-2 shadow-2xl shadow-[#8B7CC7]/40'
                       : 'bg-gradient-to-br from-[#2A1E4D]/55 via-[#181235]/85 to-[#0E0B1D]/95 border-[#3A3A52]/80 hover:border-[#8B7CC7]'
@@ -405,7 +405,7 @@ export function PortfolioPage({ onNavigate, onOpenCollab }: PortfolioPageProps) 
 
           {/* Honorary Chairman Hero Spotlight Card (Compact) */}
           <DirectionalGlide from="bottom" className="mb-10 max-w-3xl mx-auto">
-            <div className="rounded-2xl bg-gradient-to-br from-[#2A1E4D]/90 via-[#1B133A]/95 to-[#0E0B1D] border border-[#8B7CC7]/55 shadow-xl shadow-[#5A3B8C]/30 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+            <div className="ml-highlight-card rounded-2xl border shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
               <div className="md:col-span-4 relative h-44 md:h-full min-h-[180px] bg-[#0E0B1D] overflow-hidden">
                 {chairmanImgFailed ? (
                   <div className="w-full h-full bg-gradient-to-br from-[#5A3B8C] to-[#8B7CC7] flex items-center justify-center font-display font-extrabold text-4xl text-white">

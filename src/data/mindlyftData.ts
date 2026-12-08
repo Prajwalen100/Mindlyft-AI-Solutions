@@ -404,6 +404,25 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 
 export const PRODUCTS: ProductItem[] = [
   {
+    slug: 'calibupx',
+    name: 'CALIBUPX',
+    category: 'Placement Assessment Software',
+    status: 'Coming Soon',
+    shortDescription:
+      'Online assessments that measure student skills and readiness for placements.',
+    longDescription:
+      'CALIBUPX helps colleges and trainers create timed aptitude, technical, and coding assessments, evaluate results, and review placement readiness.',
+    modules: [
+      'Timed aptitude, technical, and coding tests',
+      'Question bank and test creation',
+      'Automatic evaluation and scoring',
+      'Rankings and detailed performance reports',
+      'Dashboards for colleges and trainers',
+    ],
+    targetUsers: ['Colleges', 'Trainers', 'Placement Teams'],
+    accentType: 'gradient',
+  },
+  {
     slug: 'emellos',
     name: 'EMELLOS',
     category: 'Email Campaign & Newsletter Marketing',
@@ -424,20 +443,97 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'hrms',
-    name: 'HRMS',
-    category: 'Human Resource Management',
+    name: 'AWFICIO',
+    category: 'Human Resource Management System (HRMS)',
     status: 'Coming Soon',
     shortDescription:
-      'A human resource management platform designed to streamline employee management, attendance, and organisational processes.',
+      'Handle employee records and day-to-day HR work in one system.',
     longDescription:
-      'Built to bring clarity to people operations, MindLyft HRMS centralizes onboarding, attendance logs, leave approvals, role structures, and performance records in one cohesive interface.',
+      'AWFICIO brings employee profiles and documents, attendance and leave, payroll, onboarding, and employee self-service into one HR system.',
     modules: [
-      'Employee Directory & Role Hierarchy',
-      'Attendance & Shift Synchronization',
-      'Leave & Approval Workflows',
-      'Organisational Compliance Records',
+      'Employee profiles and documents',
+      'Attendance and leave management',
+      'Payroll and payslips',
+      'Employee onboarding',
+      'Employee self-service portal',
     ],
-    targetUsers: ['HR Teams', 'People Operations', 'Department Heads'],
+    targetUsers: ['HR Teams', 'Employees', 'People Operations'],
+    accentType: 'purple',
+  },
+  {
+    slug: 'department-monitoring-system',
+    name: 'AWFISHUB',
+    category: 'Unified Enterprise Management & Performance Monitoring',
+    status: 'Coming Soon',
+    shortDescription:
+      'One workspace to run teams and track company-wide performance.',
+    longDescription:
+      'AWFISHUB brings department dashboards, task and project tracking, performance KPIs, reports, alerts, and role-based access into one workspace.',
+    modules: [
+      'Unified dashboard across departments',
+      'Task and project tracking',
+      'KPIs and individual and team performance monitoring',
+      'Reports and alerts',
+      'Role-based access',
+    ],
+    targetUsers: ['Company Leaders', 'Department Managers', 'Teams'],
+    accentType: 'purple',
+  },
+  {
+    slug: 'rillet',
+    name: 'Mindlyft Finance',
+    category: 'AI Accountant',
+    status: 'Coming Soon',
+    shortDescription:
+      'Automate routine accounting so finance teams can save time.',
+    longDescription:
+      'Mindlyft Finance helps teams capture invoices and receipts, categorize transactions, reconcile bank activity, and organize financial reporting.',
+    modules: [
+      'Invoice and receipt capture',
+      'Automatic categorisation of transactions',
+      'Bank reconciliation',
+      'Ledgers and financial reports',
+      'Reminders and an accounting assistant',
+    ],
+    targetUsers: ['Accounting Teams', 'Finance Professionals', 'Small Businesses'],
+    accentType: 'gradient',
+  },
+  {
+    slug: 'placement-assistance-software',
+    name: 'PLACEMENT ASSISTANCE SOFTWARE',
+    category: 'Placement Management',
+    status: 'Coming Soon',
+    shortDescription:
+      'Manage the placement process from student profiles through job offers.',
+    longDescription:
+      'Placement Assistance Software helps coordinators manage student profiles, company drives, applications, interviews, and placement reporting.',
+    modules: [
+      'Student profiles and resumes',
+      'Company and drive management',
+      'Applications and shortlisting tracker',
+      'Interview scheduling and notifications',
+      'Placement statistics and reports',
+    ],
+    targetUsers: ['College Placement Cells', 'Students', 'Placement Coordinators'],
+    accentType: 'blue',
+  },
+  {
+    slug: 'ai-powered-recruitment-platform',
+    name: 'AI-POWERED RECRUITMENT PLATFORM',
+    category: 'AI Recruitment',
+    status: 'Coming Soon',
+    shortDescription:
+      'Help recruiters find and shortlist the right candidates faster with AI.',
+    longDescription:
+      'The AI-Powered Recruitment Platform brings job postings, applications, candidate review, interview scheduling, communication, and hiring analytics together.',
+    modules: [
+      'Job posting and application pipeline',
+      'AI resume screening and candidate ranking',
+      'Interview scheduling',
+      'Candidate communication',
+      'Hiring analytics',
+    ],
+    targetUsers: ['Recruiters', 'Hiring Teams', 'Talent Acquisition Teams'],
     accentType: 'purple',
   },
   {
@@ -477,43 +573,6 @@ export const PRODUCTS: ProductItem[] = [
     ],
     targetUsers: ['Education Institutes', 'Institute Administrators', 'Academic & Finance Teams'],
     accentType: 'gradient',
-  },
-  {
-    slug: 'department-monitoring-system',
-    name: 'DEPARTMENT MONITORING SYSTEM',
-    category: 'Department Management & Performance Monitoring',
-    status: 'Coming Soon',
-    shortDescription:
-      'One workspace to run teams and track company-wide performance.',
-    longDescription:
-      'Bring department dashboards, task and project tracking, team and individual KPIs, reports, and alerts together with role-based access.',
-    modules: [
-      'Unified Dashboard Across Departments',
-      'Task and Project Tracking',
-      'Individual and Team KPI Monitoring',
-      'Reports and Alerts',
-      'Role-Based Access',
-    ],
-    targetUsers: ['Executive Leadership', 'Project Directors', 'Department Leads'],
-    accentType: 'purple',
-  },
-  {
-    slug: 'sales-tracker',
-    name: 'SALES TRACKER',
-    category: 'Sales Intelligence & Pipeline Analytics',
-    status: 'Coming Soon',
-    shortDescription:
-      'A sales intelligence platform designed to monitor leads, sales activities, performance, and business growth.',
-    longDescription:
-      'Built for revenue clarity, MindLyft Sales Tracker turns daily outreach, stage conversions, and deal progression into clean visual forecasts and actionable team insights.',
-    modules: [
-      'Real-Time Pipeline Stage Analytics',
-      'Rep Activity & Conversion Attribution',
-      'Target Attainment & Forecast Views',
-      'Automated Deal Follow-Up Reminders',
-    ],
-    targetUsers: ['Sales Directors', 'Revenue Teams', 'Founders'],
-    accentType: 'blue',
   },
 ];
 
@@ -1012,7 +1071,7 @@ export interface PortfolioPlatformItem {
 export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
   {
     number: '01',
-    name: 'CALIBIUPX',
+    name: 'CALIBUPX',
     category: 'Placement Assessment Software',
     summary: 'Online assessments that measure student skills and readiness for placements.',
     features: [
@@ -1022,6 +1081,7 @@ export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
       'Rankings and detailed performance reports',
       'Dashboards for colleges and trainers',
     ],
+    productSlug: 'calibupx',
   },
   {
     number: '02',
@@ -1068,7 +1128,7 @@ export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
   },
   {
     number: '05',
-    name: 'RILLET',
+    name: 'Mindlyft Finance',
     category: 'AI Accountant',
     summary: 'Automates routine accounting so finance teams save time.',
     features: [
@@ -1078,6 +1138,7 @@ export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
       'Ledgers and financial reports',
       'Reminders and an accounting assistant',
     ],
+    productSlug: 'rillet',
   },
   {
     number: '06',
@@ -1091,6 +1152,7 @@ export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
       'Interview scheduling and notifications',
       'Placement statistics and reports',
     ],
+    productSlug: 'placement-assistance-software',
   },
   {
     number: '07',
@@ -1104,6 +1166,7 @@ export const PORTFOLIO_NINE_PLATFORMS: PortfolioPlatformItem[] = [
       'Candidate communication',
       'Hiring analytics',
     ],
+    productSlug: 'ai-powered-recruitment-platform',
   },
   {
     number: '08',
@@ -2092,7 +2155,7 @@ export const PORTFOLIO_COMPANY_PILLARS: CompanyPillar[] = [
     summary:
       'Our internal R&D hub turns deep technical research into proprietary SaaS platforms, multi-agent engines, robotics telemetry, and autonomous UAV perception.',
     highlights: [
-      'Nine proprietary platforms including EMELLOS, CALIBIUPX, AWFICIO, AWFISHUB & RILLET',
+      'Nine proprietary platforms including CALIBUPX, EMELLOS, AWFICIO, AWFISHUB, and Mindlyft Finance',
       'Multidisciplinary experimentation across AI Lab, Robotics, Drones & Rapid Prototyping',
       'Real R&D breakthroughs cycle straight back into MindLyft curriculum & client systems',
     ],
@@ -2116,7 +2179,7 @@ export const PORTFOLIO_COMPANY_PILLARS: CompanyPillar[] = [
       {
         step: '04',
         title: 'Platform Scale & Sync',
-        detail: 'Ship flagship products (EMELLOS, RILLET, ERP) and feed insights into live training.',
+        detail: 'Ship flagship products (EMELLOS, Mindlyft Finance, ERP) and feed insights into live training.',
       },
     ],
     outcomeMetric: '9 Proprietary Platforms · 6 R&D Labs',

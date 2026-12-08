@@ -12,7 +12,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
   const { visualType, visualData } = item;
 
   return (
-    <div className="relative rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[380px] p-5 sm:p-7 flex flex-col justify-center bg-gradient-to-br from-[#2B155F] via-[#5F37D7] to-[#8B5CF6] shadow-inner">
+    <div className="relative rounded-2xl overflow-hidden min-h-[300px] sm:min-h-[320px] p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-br from-[#2B155F] via-[#5F37D7] to-[#8B5CF6] shadow-inner">
       {/* Subtle architectural line grid */}
       <div
         aria-hidden="true"
@@ -46,14 +46,10 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
-              {visualData.cards.slice(0, 2).map((card, i) => (
+              {visualData.cards.slice(0, 2).map((card) => (
                 <div
                   key={card.title}
-                  className={`rounded-xl border p-3 ${
-                    i === 0
-                      ? 'border-[#447FE7]/40 bg-[#F4F8FF]'
-                      : 'border-[#0B0F26]/10 bg-white'
-                  }`}
+                  className="ml-product-point rounded-xl border p-3"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="font-display font-bold text-xs text-[#0B0F26] truncate">
@@ -64,7 +60,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                     {card.subtitle}
                   </p>
                   {card.badge && (
-                    <span className="font-mono-tabular text-[10px] font-semibold text-[#5F37D7]">
+                    <span className="ml-product-point-badge font-mono-tabular text-[10px] font-semibold text-[#5F37D7]">
                       {card.badge}
                     </span>
                   )}
@@ -99,14 +95,10 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
             </div>
 
             <div className="space-y-2 mb-3.5">
-              {visualData.cards.slice(0, 3).map((card, i) => (
+              {visualData.cards.slice(0, 3).map((card) => (
                 <div
                   key={card.title}
-                  className={`rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 ${
-                    i === 0
-                      ? 'border-[#447FE7] bg-[#F4F8FF]'
-                      : 'border-[#0B0F26]/10 bg-[#FAFBFF]'
-                  }`}
+                  className="ml-product-point rounded-xl border px-3 py-2 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="font-display font-bold text-xs text-[#0B0F26] truncate">
@@ -117,7 +109,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                     </div>
                   </div>
                   {card.badge && (
-                    <span className="font-mono-tabular text-[11px] font-semibold text-[#5F37D7] shrink-0">
+                    <span className="ml-product-point-badge font-mono-tabular text-[11px] font-semibold text-[#5F37D7] shrink-0">
                       {card.badge}
                     </span>
                   )}
@@ -170,14 +162,14 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
               {visualData.cards.slice(0, 3).map((row) => (
                 <div
                   key={row.title}
-                  className="flex items-center justify-between gap-3 rounded-lg bg-[#F7F8FC] px-3 py-2 text-xs"
+                  className="ml-product-point flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-semibold text-[#0B0F26] truncate">{row.title}</div>
                     <div className="text-[11px] text-[#525B7A] truncate">{row.subtitle}</div>
                   </div>
                   {row.badge && (
-                    <span className="font-mono-tabular text-[11px] font-bold text-[#1D4ED8] shrink-0">
+                    <span className="ml-product-point-badge font-mono-tabular text-[11px] font-bold text-[#1D4ED8] shrink-0">
                       {row.badge}
                     </span>
                   )}
@@ -195,7 +187,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                 {visualData.flowSteps.slice(0, 3).map((step) => (
                   <div
                     key={step.role}
-                    className="rounded-xl bg-[#F4F8FF] border border-[#447FE7]/25 p-2.5 text-center"
+                    className="ml-product-point rounded-xl border p-2.5 text-center"
                   >
                     <div className="w-5 h-5 rounded-full bg-[#447FE7] text-white flex items-center justify-center mx-auto mb-1.5">
                       <Check className="w-3 h-3" />
@@ -237,7 +229,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
               {(visualData.flowSteps ?? []).slice(0, 3).map((step) => (
                 <div
                   key={step.role}
-                  className="rounded-xl bg-white px-3.5 py-2.5 shadow-lg border border-white flex items-center justify-between gap-2"
+                  className="ml-product-point rounded-xl border px-3 py-2 shadow-lg flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="font-display font-bold text-xs text-[#0B0F26] truncate">
@@ -318,7 +310,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
                 {visualData.metrics.slice(0, 2).map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-xl bg-[#F4F8FF] border border-[#447FE7]/20 px-3 py-2"
+                    className="ml-product-point rounded-xl border px-3 py-2"
                   >
                     <div className="font-mono-tabular font-extrabold text-base text-[#0B0F26]">
                       {m.value}
@@ -333,7 +325,7 @@ function FeatureVisualStage({ item }: { item: ProductFeatureCardItem }) {
               {visualData.cards.slice(0, 2).map((c) => (
                 <div
                   key={c.title}
-                  className="flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-lg bg-[#FAFBFF] border border-[#0B0F26]/8"
+                  className="ml-product-point flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-lg border"
                 >
                   <div className="min-w-0">
                     <span className="font-semibold text-[#0B0F26]">{c.title}</span>
@@ -374,19 +366,19 @@ export function ProductStickyFeatureStack({
                 ? 'Education CRM Features'
                 : experience.slug === 'erp'
                   ? 'Institute ERP Features'
-                    : experience.slug === 'department-monitoring-system'
-                      ? 'Department Monitoring Features'
+                    : experience.slug === 'hrms'
+                      ? 'AWFICIO HRMS Features'
                 : 'Application Features'}
           </SectionKicker>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0B0F26] tracking-tight mb-3">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B0F26] tracking-tight mb-3">
             {experience.slug === 'emellos'
               ? 'Create, Send, and Measure Campaigns'
               : experience.slug === 'crms'
                 ? 'Capture, Assign, and Follow Up'
                 : experience.slug === 'erp'
                   ? 'Manage Students, Fees, Courses, and Attendance'
-                    : experience.slug === 'department-monitoring-system'
-                      ? 'Track Departments, Tasks, and Performance'
+                    : experience.slug === 'hrms'
+                      ? 'Manage Employee and HR Workflows'
               : `Built For How Teams Operate in ${experience.displayTitle}`}
           </h2>
           <p className="text-sm sm:text-base text-[#525B7A] leading-relaxed">
@@ -396,14 +388,14 @@ export function ProductStickyFeatureStack({
                 ? 'Explore the admissions tools for capturing enquiries, assigning leads, following up, and reaching prospective students.'
                 : experience.slug === 'erp'
                   ? 'Explore institute workflows for student management, fees, courses, batches, attendance, and Super Admin.'
-                    : experience.slug === 'department-monitoring-system'
-                      ? 'Explore the shared dashboard, task and project tracking, team KPIs, reports, alerts, and role-based access.'
+                    : experience.slug === 'hrms'
+                      ? 'Explore employee records, attendance, leave, payroll, onboarding, and self-service capabilities.'
               : `Explore the core capabilities inside ${experience.displayTitle} designed to eliminate manual chasing and keep every team aligned.`}
           </p>
         </div>
 
         {/* Sticky Stacking Cards Deck */}
-        <div className="relative space-y-8 lg:space-y-10 pb-8">
+        <div className="relative space-y-6 lg:space-y-8 pb-6">
           {experience.featureStack.map((item, idx) => {
             const textOnLeft = idx % 2 === 0;
             const stickyTopPx = 92 + idx * 14;
@@ -414,7 +406,7 @@ export function ProductStickyFeatureStack({
                 style={prefersReduced ? undefined : { top: `${stickyTopPx}px`, zIndex: 10 + idx }}
                 className={`${
                   prefersReduced ? 'relative' : 'lg:sticky'
-                } rounded-3xl bg-white border border-[#0B0F26]/10 p-6 sm:p-8 lg:p-10 shadow-[0_-16px_42px_-18px_rgba(11,15,38,0.16),0_24px_54px_-18px_rgba(11,15,38,0.12)] transition-shadow`}
+                } rounded-2xl bg-white border border-[#0B0F26]/10 p-5 sm:p-6 lg:p-7 shadow-[0_-16px_42px_-18px_rgba(11,15,38,0.16),0_24px_54px_-18px_rgba(11,15,38,0.12)] transition-shadow`}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Editorial Copy Column */}
@@ -423,24 +415,24 @@ export function ProductStickyFeatureStack({
                       textOnLeft ? 'lg:order-1' : 'lg:order-2'
                     } sm:px-2`}
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#5F37D7] mb-3">
+                    <div                     className="inline-flex items-center gap-2 rounded-full border border-[#8B7CC7]/30 bg-[#F5F1FC] px-3 py-1 text-[11px] font-semibold text-[#5F37D7] mb-3">
                       <span className="font-mono-tabular">0{idx + 1}</span>
                       <span aria-hidden="true">·</span>
                       <span>{experience.displayTitle} Feature</span>
                     </div>
 
-                    <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-[1.14] tracking-tight text-[#0B0F26] mb-4">
+                    <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-[1.2] tracking-tight text-[#0B0F26] mb-3">
                       {item.title}
                     </h3>
 
-                    <p className="text-sm sm:text-base text-[#4B5572] leading-relaxed mb-7 max-w-xl">
+                    <p className="text-sm text-[#4B5572] leading-relaxed mb-5 max-w-xl">
                       {item.description}
                     </p>
 
                     <button
                       type="button"
                       onClick={() => onExplore(item)}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-110 transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#5F37D7] to-[#447FE7] hover:brightness-110 transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>{item.ctaLabel}</span>
                       <ArrowRight className="w-4 h-4" />

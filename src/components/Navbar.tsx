@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, LogIn, LogOut, Menu, User as UserIcon, X } from 'lucide-react';
+import { LogOut, Menu, User as UserIcon, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
@@ -106,9 +106,9 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right: Desktop Auth CTA (Login Only when signed out) */}
+        {/* Right: Desktop Account Actions */}
         <div className="flex-1 hidden lg:flex items-center justify-end gap-2.5 shrink-0">
-          {isAuthenticated && user ? (
+          {isAuthenticated && user && (
             <>
               <button
                 type="button"
@@ -134,14 +134,6 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
                 Sign Out
               </button>
             </>
-          ) : (
-            <button
-              type="button"
-              onClick={() => go('/login')}
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-[14px] font-semibold text-white bg-gradient-to-r from-[#6A3DE8] via-[#515AE4] to-[#2F84F6] hover:brightness-110 shadow-[0_0_26px_-6px_rgba(95,55,215,0.72)] hover:shadow-[0_0_30px_-4px_rgba(47,132,246,0.8)] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Login
-            </button>
           )}
         </div>
 
@@ -181,8 +173,8 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
               );
             })}
 
-            <div className="pt-3 mt-2 border-t border-[#0B0F26]/10">
-              {isAuthenticated && user ? (
+            {isAuthenticated && user && (
+              <div className="pt-3 mt-2 border-t border-[#0B0F26]/10">
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
@@ -202,18 +194,8 @@ export function Navbar({ currentPath, onNavigate, hasDarkHero }: NavbarProps) {
                     Sign Out
                   </button>
                 </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => go('/login')}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6A3DE8] via-[#515AE4] to-[#2F84F6] hover:brightness-110 shadow-md shadow-[#5F37D7]/30 cursor-pointer"
-                >
-                  <LogIn className="w-4 h-4" />
-                  <span>Login</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       )}

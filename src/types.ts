@@ -27,6 +27,7 @@ export interface InquiryRecord {
   id: number;
   name: string;
   email: string;
+  mobile: string;
   organisation: string;
   topic: string;
   message: string;

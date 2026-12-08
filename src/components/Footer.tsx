@@ -1,38 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Mail, MapPin } from 'lucide-react';
-import { DEPARTMENTS, PRODUCTS } from '../data/mindlyftData';
+import { DEPARTMENTS } from '../data/mindlyftData';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
 }
 
-function formatIndiaTime(date: Date): { timeStr: string; period: string } {
-  const formatted = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true,
-  }).format(date);
-  const parts = formatted.split(' ');
-  return {
-    timeStr: parts[0] ?? '00:00:00',
-    period: (parts[1] ?? 'PM').toUpperCase(),
-  };
-}
-
 export function Footer({ onNavigate }: FooterProps) {
-  const [clock, setClock] = useState<{ timeStr: string; period: string }>(() =>
-    formatIndiaTime(new Date())
-  );
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setClock(formatIndiaTime(new Date()));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <footer className="relative bg-[#0E0B1D] text-white border-t border-[#3A3A52]/70 overflow-hidden">
       {/* Subtle Top Gradient Highlight & Ambient Brand Glow */}
@@ -51,7 +24,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-[#3A3A52]/70">
-          {/* Brand Summary, Official Logo & Live Digital Clock */}
+          {/* Brand Summary and Official Logo */}
           <div className="lg:col-span-4 space-y-5">
             <button
               type="button"
@@ -90,18 +63,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   <MapPin className="w-4 h-4" />
                 </span>
                 <span>Based in Pune, IN · Serving clients globally</span>
-              </div>
-            </div>
-
-            {/* Live Studio Digital Clock */}
-            <div className="pt-2">
-              <div className="inline-flex items-baseline gap-2 font-mono-tabular">
-                <span className="text-3xl sm:text-[2.45rem] font-extrabold tracking-tight text-white leading-none">
-                  {clock.timeStr}
-                </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#8B7CC7]">
-                  {clock.period}
-                </span>
               </div>
             </div>
 
@@ -154,8 +115,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          {/* Balanced 4-Column Link Directory */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+          {/* Balanced Link Directory */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/90 mb-4">
                 Company
@@ -222,29 +183,6 @@ export function Footer({ onNavigate }: FooterProps) {
                       className="hover:text-white transition-colors cursor-pointer text-left"
                     >
                       {dept.title}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/90 mb-4">
-                Products
-              </h3>
-              <ul className="space-y-3 text-sm text-white/65">
-                {PRODUCTS.map((prod) => (
-                  <li key={prod.slug}>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/products/${prod.slug}`)}
-                      className="hover:text-white transition-colors cursor-pointer text-left"
-                    >
-                      {prod.name === 'DEPARTMENT MONITORING SYSTEM'
-                        ? 'Department Monitoring'
-                        : prod.name === 'SALES TRACKER'
-                          ? 'Sales Tracker'
-                          : prod.name}
                     </button>
                   </li>
                 ))}
