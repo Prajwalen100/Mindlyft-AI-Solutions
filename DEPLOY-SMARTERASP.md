@@ -30,7 +30,21 @@ Add these under **Settings -> Secrets and variables -> Actions**:
 | `FTP_SERVER` | secret | FTP hostname from the panel, e.g. `ftp.site4now.net` (no `ftp://`) |
 | `FTP_USERNAME` | secret | FTP account username |
 | `FTP_PASSWORD` | secret | that account's password |
-| `FTP_SERVER_DIR` | variable | site root, only if it is not `/wwwroot/` |
+| `FTP_SERVER_DIR` | variable | remote site root, with a trailing slash - see below |
+
+`FTP_SERVER_DIR` depends on which FTP account the credentials belong to. The
+primary FTP account can see every site on the plan, so the site's own folder is
+part of the path; an additional FTP user created for one site is already inside
+it:
+
+| FTP account | `FTP_SERVER_DIR` |
+| --- | --- |
+| primary FTP user | `/site1/wwwroot/` (replace `site1` with this site's folder: `site2`, `site3`, ...) |
+| additional, site-scoped user | `/wwwroot/` |
+
+Set it explicitly. A wrong value uploads a perfectly good build into a folder
+nothing serves, and the workflow still reports success. To check the path, log
+in with an FTP client once and look at where you land.
 
 What the workflow uploads: `server.js`, `web.config`, `dist/`, a minimal
 `package.json`, and a `node_modules/` holding only `express` and `dotenv` (the

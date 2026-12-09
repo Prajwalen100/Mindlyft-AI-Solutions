@@ -7,8 +7,17 @@ name: Deploy to SmarterASP.NET
 #   FTP_SERVER    e.g. ftp.site4now.net   (no ftp:// prefix)
 #   FTP_USERNAME  the FTP account username from the SmarterASP panel
 #   FTP_PASSWORD  that account's password
-# Optional repository variable:
-#   FTP_SERVER_DIR  remote path to the site root, default /wwwroot/
+#
+# Required repository variable:
+#   FTP_SERVER_DIR  remote path to the site root, WITH a trailing slash.
+#     Which path depends on which FTP account you use:
+#       primary FTP user  -> /site1/wwwroot/   (the account sees every site, so
+#                            the site folder is part of the path; replace site1
+#                            with this site's folder: site2, site3, ...)
+#       site-scoped user  -> /wwwroot/         (an additional FTP user created
+#                            for one site lands in that site already)
+#     Getting this wrong uploads a working build into the wrong folder, where
+#     nothing serves it, so set it explicitly rather than trusting the default.
 
 on:
   push:
@@ -94,7 +103,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./deploy/
-          server-dir: ${{ vars.FTP_SERVER_DIR || '/wwwroot/' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/site1/wwwroot/' }}
           exclude: |
             **/.git*
             **/.git*/**
