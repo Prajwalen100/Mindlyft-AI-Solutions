@@ -4,7 +4,6 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 // Admin panel (/admin): CMS database, seed data and API routes
 import { promoteScheduledPages } from './server/cmsHelpers';
 import { seedCmsIfEmpty, syncSeededSectionsWithTheme } from './server/cmsSeed';
@@ -17,7 +16,12 @@ import { publicCmsRouter } from './server/routes/publicCmsRoutes';
 
 dotenv.config();
 
-const PORT = Number(process.env.PORT || 3000);
+// Under IIS/iisnode PORT is a named pipe (\\.\pipe\...), not a number, so it
+// must be passed through to listen() untouched.
+const RAW_PORT = process.env.PORT;
+const PORT: string | number =
+  RAW_PORT && !/^\d+$/.test(RAW_PORT) ? RAW_PORT : Number(RAW_PORT || 3000);
+const IS_PIPE = typeof PORT === 'string';
 const SESSION_SIGNING_KEY = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
@@ -431,6 +435,8 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    // Imported lazily so production never needs vite (a devDependency) installed.
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -444,9 +450,20 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`MindLyft AI server listening on http://localhost:${PORT}`);
-  });
+  // Binding a host alongside a named pipe is invalid, so only pass one for TCP.
+  const onReady = () => {
+    console.log(
+      IS_PIPE
+        ? `MindLyft AI server listening on pipe ${PORT}`
+        : `MindLyft AI server listening on http://localhost:${PORT}`
+    );
+  };
+
+  if (IS_PIPE) {
+    app.listen(PORT as string, onReady);
+  } else {
+    app.listen(PORT as number, '0.0.0.0', onReady);
+  }
 }
 
 startServer();
