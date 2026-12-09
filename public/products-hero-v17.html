@@ -13,7 +13,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 body{margin:0;height:100%;background:#03040D;color:#f2f6fb;font-family:Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .hero{position:relative;height:100%;min-height:560px;overflow:hidden;background:#03040D}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.copy{position:absolute;z-index:3;left:0;top:0;bottom:0;width:55%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:calc(108px + env(safe-area-inset-top,0px)) 20px 30px clamp(24px,6vw,96px);pointer-events:none}
+.copy{position:absolute;z-index:3;left:0;top:0;bottom:0;width:52%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:calc(108px + env(safe-area-inset-top,0px)) 20px 30px clamp(24px,6vw,96px);pointer-events:none}
+.copy>*{max-width:100%}
 .eye{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#C9C2E3}
 h1{margin:0;font-weight:600;color:#fff;font-size:clamp(28px,4vw,56px);letter-spacing:-.025em;line-height:1.12;max-width:20ch}
 .sub{margin:10px 0 0;color:#C9C2E3;font-weight:400;font-size:clamp(14px,1.3vw,17px);max-width:40ch;line-height:1.55}
@@ -43,7 +44,7 @@ h1{background:linear-gradient(180deg,#fff 35%,#C9C2E3);-webkit-background-clip:t
 .feat li{display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
 .feat li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:#447FE7;box-shadow:0 0 10px rgba(68,127,231,.9)}
 .feat.show li{opacity:1;transform:none}
-.actions{pointer-events:auto;display:flex;flex-wrap:nowrap;gap:12px;width:max-content;margin-top:18px}
+.actions{pointer-events:auto;display:flex;flex-wrap:wrap;gap:12px;width:max-content;margin-top:18px}
 .actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 22px;border-radius:999px;font-size:clamp(12px,1vw,15px);font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
 .actions svg{width:16px;height:16px;flex:none}
 .action-primary{background:linear-gradient(135deg,#284E96,#447FE7);border:1px solid rgba(68,127,231,.55);color:#fff}
