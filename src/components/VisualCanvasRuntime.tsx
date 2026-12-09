@@ -183,6 +183,14 @@ function buildHumanLabel(el: HTMLElement, type: VisualNavigatorNode['elementType
   return explicit || 'Element';
 }
 
+// Text that carries formatting tags is always treated as formatted text, so it is
+// never printed on the page as raw code, even if it was saved without the rich-text flag.
+const FORMATTING_TAG_RE = /<\/?(span|em|strong|b|i|u|s|br|a|p|div|ul|ol|li)\b[^>]*>/i;
+function isFormattedText(data?: { text?: string; isRichHtml?: boolean } | null): boolean {
+  if (!data || typeof data.text !== 'string') return false;
+  return Boolean(data.isRichHtml) || FORMATTING_TAG_RE.test(data.text);
+}
+
 export function VisualCanvasRuntime({
   route,
   isVisualEditMode,
@@ -249,6 +257,32 @@ export function VisualCanvasRuntime({
   useEffect(() => {
     injectVisualStylesheets(activeElements, activeGlobalDesign, previewViewport);
   }, [activeElements, activeGlobalDesign, previewViewport]);
+
+  // When the admin sets where a button goes, that link wins over the button's own
+  // built-in click action (for example opening the contact form), on the live site.
+  useEffect(() => {
+    if (isVisualEditMode) return;
+    const links = new Map<string, { href: string; newTab: boolean }>();
+    for (const item of activeElements) {
+      const href = typeof item.data?.href === 'string' ? sanitizeUrl(item.data.href) : '';
+      if (href) links.set(item.elementId, { href, newTab: Boolean(item.data?.openInNewTab) });
+    }
+    if (links.size === 0) return;
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const el = (e.target as HTMLElement | null)?.closest?.('[data-cms-id]') as HTMLElement | null;
+      const link = el ? links.get(el.getAttribute('data-cms-id') || '') : undefined;
+      if (!link) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const isInternal = link.href.startsWith('/') && !link.href.startsWith('//');
+      if (link.newTab) window.open(link.href, '_blank', 'noopener,noreferrer');
+      else if (isInternal) onNavigate(link.href);
+      else window.location.assign(link.href);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [activeElements, isVisualEditMode, onNavigate]);
 
   // 2. Scan DOM, assign persistent data-cms-id, clone extra items, apply text/src/href overrides, emit Navigator tree
   const syncDomAndOverrides = useCallback(() => {
@@ -328,7 +362,7 @@ export function VisualCanvasRuntime({
           if (inlineEditId !== cmsId) {
             if (payload && typeof payload.text === 'string') {
               const target = orig.isButtonTextSpan || el;
-              if (payload.isRichHtml) {
+              if (isFormattedText(payload)) {
                 const clean = sanitizeRichHtml(payload.text);
                 if (target.innerHTML !== clean) target.innerHTML = clean;
               } else {
@@ -522,10 +556,10 @@ export function VisualCanvasRuntime({
               elementType: entry.elementType,
               label: existing?.label || entry.label,
               currentText: existing?.data?.text ?? targetTextEl.textContent ?? '',
-              currentHtml: existing?.data?.isRichHtml
-                ? existing.data.text
+              currentHtml: isFormattedText(existing?.data)
+                ? existing!.data!.text
                 : targetTextEl.innerHTML,
-              isRichHtml: Boolean(existing?.data?.isRichHtml),
+              isRichHtml: isFormattedText(existing?.data),
               currentSrc:
                 existing?.data?.src ??
                 (entry.el.tagName === 'IMG' || entry.el.tagName === 'VIDEO'

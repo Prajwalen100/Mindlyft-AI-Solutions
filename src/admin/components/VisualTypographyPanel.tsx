@@ -49,6 +49,49 @@ function rgbStringToHex(rgb: string): string | null {
   return `#${toHex(Number(m[1]))}${toHex(Number(m[2]))}${toHex(Number(m[3]))}`.toUpperCase();
 }
 
+// Formatted text (bold, italic, coloured words) is stored as HTML. The admin only ever
+// sees and types plain words; the formatting is kept by putting the new words back
+// into the same formatted pieces, in order.
+const FORMATTING_TAG_RE = /<\/?(span|em|strong|b|i|u|s|br|a|p|div|ul|ol|li)\b[^>]*>/i;
+
+function isFormatted(payload: VisualElementPayload): boolean {
+  return typeof payload.text === 'string' && (Boolean(payload.isRichHtml) || FORMATTING_TAG_RE.test(payload.text));
+}
+
+function textPieces(html: string): { doc: Document; nodes: Text[] } {
+  const doc = new DOMParser().parseFromString('<div id="root">' + html + '</div>', 'text/html');
+  const root = doc.getElementById('root')!;
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n as Text);
+  return { doc, nodes };
+}
+
+function htmlToPlainText(html: string): string {
+  return textPieces(html)
+    .nodes.map((n) => n.data.trim())
+    .filter(Boolean)
+    .join(' ');
+}
+
+function plainTextIntoHtml(html: string, text: string): string {
+  const { doc, nodes } = textPieces(html);
+  const filled = nodes.filter((n) => n.data.trim());
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (filled.length === 0) return text;
+  let i = 0;
+  filled.forEach((node, idx) => {
+    const last = idx === filled.length - 1;
+    const count = last ? words.length - i : node.data.trim().split(/\s+/).length;
+    const part = words.slice(i, i + Math.max(0, count)).join(' ');
+    i += Math.max(0, count);
+    const lead = node.data.match(/^\s*/)?.[0] ?? '';
+    const trail = node.data.match(/\s*$/)?.[0] ?? '';
+    node.data = part ? lead + part + trail : '';
+  });
+  return doc.getElementById('root')!.innerHTML;
+}
+
 export function VisualTypographyPanel({
   payload,
   computed,
@@ -66,6 +109,8 @@ export function VisualTypographyPanel({
 }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [rgbDraft, setRgbDraft] = useState('');
+  // What the admin is typing in the Text box (plain words), kept while the box has focus.
+  const [plainDraft, setPlainDraft] = useState<string | null>(null);
   const typo: ElementTypography = payload.typography || {};
 
   const updateTypo = (patch: Partial<ElementTypography>) => {
@@ -107,14 +152,28 @@ export function VisualTypographyPanel({
       <div>
         <div className="flex items-center justify-between mb-1">
           <label className={labelCls}>Text</label>
-          {payload.isRichHtml && (
+          {isFormatted(payload) && (
             <span className="text-[10px] text-[#5A3B8C]">Has formatting</span>
           )}
         </div>
         <textarea
           rows={3}
-          value={payload.text ?? ''}
-          onChange={(e) => onPatch({ text: e.target.value, isRichHtml: false })}
+          value={
+            plainDraft ??
+            (isFormatted(payload) ? htmlToPlainText(payload.text ?? '') : payload.text ?? '')
+          }
+          onFocus={() =>
+            setPlainDraft(isFormatted(payload) ? htmlToPlainText(payload.text ?? '') : payload.text ?? '')
+          }
+          onBlur={() => setPlainDraft(null)}
+          onChange={(e) => {
+            setPlainDraft(e.target.value);
+            if (isFormatted(payload)) {
+              onPatch({ text: plainTextIntoHtml(payload.text ?? '', e.target.value), isRichHtml: true });
+            } else {
+              onPatch({ text: e.target.value, isRichHtml: false });
+            }
+          }}
           placeholder="Type here, or click the text on the page and type there"
           className={inputCls}
         />

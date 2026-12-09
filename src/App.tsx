@@ -5,7 +5,9 @@ import { CollaborationModal } from './components/CollaborationModal';
 import { Footer } from './components/Footer';
 import { ScrollProgressBar } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
+import { VisualCanvasRuntime } from './components/VisualCanvasRuntime';
 import { AuthProvider } from './context/AuthContext';
+import { CmsProvider, useCms } from './context/CmsContext';
 import { ClientCaseStudyPage } from './pages/ClientCaseStudyPage';
 import { DepartmentDetailPage } from './pages/DepartmentDetailPage';
 import { HomePage } from './pages/HomePage';
@@ -26,6 +28,7 @@ function getCurrentRoute(): string {
 
 function AppShell() {
   const prefersReduced = useReducedMotion();
+  const { previewMode } = useCms();
   const [route, setRoute] = useState<string>(getCurrentRoute);
   const [collabOpen, setCollabOpen] = useState(false);
   const [collabTopic, setCollabTopic] = useState('Start a Project');
@@ -60,9 +63,15 @@ function AppShell() {
   const navigate = useCallback((rawPath: string) => {
     const [pathname, hash] = rawPath.split('#');
     const targetPath = pathname || '/';
+    // Keep the admin's preview and edit flags while moving between pages inside the editor.
+    const params = new URLSearchParams(window.location.search);
+    const keepParams = new URLSearchParams();
+    if (params.get('cmsPreview') === '1') keepParams.set('cmsPreview', '1');
+    if (params.get('cmsEdit') === '1') keepParams.set('cmsEdit', '1');
+    const queryStr = keepParams.toString() ? '?' + keepParams.toString() : '';
 
     if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', rawPath);
+      window.history.pushState({}, '', targetPath + queryStr + (hash ? '#' + hash : ''));
       setRoute(targetPath);
     }
 
@@ -82,6 +91,10 @@ function AppShell() {
     setCollabTopic(topic);
     setCollabOpen(true);
   }, []);
+
+  const isVisualEditMode = Boolean(
+    previewMode && new URLSearchParams(window.location.search).get('cmsEdit') === '1'
+  );
 
   const hasDarkHero =
     route === '/' ||
@@ -174,14 +187,18 @@ function AppShell() {
         defaultTopic={collabTopic}
         onClose={() => setCollabOpen(false)}
       />
+
+      <VisualCanvasRuntime route={route} isVisualEditMode={isVisualEditMode} onNavigate={navigate} />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppShell />
-    </AuthProvider>
+    <CmsProvider>
+      <AuthProvider>
+        <AppShell />
+      </AuthProvider>
+    </CmsProvider>
   );
 }
