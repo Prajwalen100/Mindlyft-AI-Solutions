@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { FORMSPREE_ENDPOINT, submitFormspree } from '../lib/formspree';
+import PhoneInput from './PhoneInput';
 
 interface CollaborationModalProps {
   open: boolean;
@@ -259,17 +260,12 @@ export function CollaborationModal({ open, defaultTopic = 'Start a Project', onC
                 <label htmlFor="collab-mobile" className={LABEL_CLASS_NAME}>
                   Mobile Number <span className="text-[#5F37D7]">*</span>
                 </label>
-                <input
+                <PhoneInput
                   id="collab-mobile"
                   name="mobile"
-                  type="tel"
                   required
-                  maxLength={20}
-                  autoComplete="tel"
-                  inputMode="tel"
                   value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
-                  placeholder="+1 (555) 123-4567"
+                  onChange={setMobile}
                   className={FIELD_CLASS_NAME}
                 />
               </div>

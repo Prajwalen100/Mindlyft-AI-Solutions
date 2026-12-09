@@ -31,10 +31,12 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       {director && (
         <section id="team-leadership" className="scroll-mt-20 py-8 sm:py-10 bg-transparent border-b border-white/10">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
-            <Reveal>
-              <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white mb-4">
+            <DirectionalGlide from="left">
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white text-center mb-6">
                 Director
               </h2>
+            </DirectionalGlide>
+            <Reveal>
               <article className="ml-highlight-card rounded-2xl border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 {/* Director Portrait */}
                 <div className="lg:col-span-5 relative bg-[#03040D] aspect-[586/640] lg:aspect-auto lg:min-h-[360px] overflow-hidden">
@@ -91,24 +93,24 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
       )}
 
       {/* SECTION 02: CORE TEAM MEMBERS (ABHISHEK & PRAJWAL) */}
-      <section className="py-16 bg-transparent">
+      <section className="pt-8 sm:pt-10 pb-16 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <DirectionalGlide from="left">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-3 mb-8">
+            <div className="flex justify-center mb-6">
               <div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#C9C2E3]">
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white text-center">
                   Engineering Team Members
                 </h2>
               </div>
             </div>
           </DirectionalGlide>
 
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
             {engineers.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
-                <article className="ml-highlight-card group h-full rounded-3xl border transition-all duration-300 overflow-hidden flex flex-col">
+                <article className="ml-highlight-card group h-full rounded-3xl border transition-all duration-300 overflow-hidden flex flex-col sm:flex-row">
                   {/* Member Portrait Header */}
-                  <div className="relative aspect-square bg-[#0E0B1D] overflow-hidden shrink-0">
+                  <div className="relative aspect-[4/5] sm:aspect-auto sm:w-[42%] sm:min-h-[340px] bg-[#0E0B1D] overflow-hidden shrink-0">
                     {failedImages[member.id] ? (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0E1428] via-[#0B1024] to-[#090D1B] text-white font-display font-extrabold text-3xl">
                         {member.initials}
@@ -121,11 +123,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [member.id]: true }))
                         }
-                        className={`w-full h-full block ${
-                          member.id === 'prajwal'
-                            ? 'object-contain'
-                            : 'object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]'
-                        }`}
+                        className="w-full h-full block object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     )}
 
@@ -142,7 +140,7 @@ export function TeamPage({ onOpenCollab }: TeamPageProps) {
                   </div>
 
                   {/* Member Structured Information */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col">
                     <div>
                       <div className="flex items-center gap-1.5 text-xs font-medium text-[#C9C2E3]/75 mb-3">
                         <MapPin className="w-3.5 h-3.5 text-[#8B7CC7]" />

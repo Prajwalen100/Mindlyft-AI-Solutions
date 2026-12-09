@@ -4,6 +4,7 @@ import { DirectionalGlide, PerspectiveFlipCard } from '../components/EurekaAnima
 import { useAuth } from '../context/AuthContext';
 import type { AuthenticatedUser } from '../types';
 import registerStudioImg from '../assets/images/auth_register_studio_1796466820241.jpg';
+import PhoneInput from '../components/PhoneInput';
 
 interface RegisterPageProps {
   onNavigate: (path: string) => void;
@@ -212,13 +213,11 @@ export function RegisterPage({ onNavigate }: RegisterPageProps) {
                   <label htmlFor="reg-mobile" className="block text-xs font-semibold text-[#0B0F26] mb-1.5">
                     Mobile Number
                   </label>
-                  <input
+                  <PhoneInput
                     id="reg-mobile"
-                    type="tel"
                     required
                     value={mobile}
-                    onChange={(e) => setMobile(e.target.value)}
-                    placeholder="+91 98765 43210"
+                    onChange={setMobile}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B0F26]/15 text-sm focus:outline-none focus:border-[#5F37D7] focus:ring-2 focus:ring-[#5F37D7]/15"
                   />
                 </div>

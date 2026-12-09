@@ -859,6 +859,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focusHighlights: [
       'Designs EMELLOS workflow and approval systems.',
       'Integrates AI and cloud tools for business teams.',
+      'Builds secure REST APIs and backend services.',
+      'Automates deployments with CI/CD pipelines.',
     ],
     socials: {
       linkedin: 'https://www.linkedin.com/company/mindlyft-ai',
@@ -884,6 +886,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focusHighlights: [
       'Develops vision systems for robotics and inspections.',
       'Builds sensor-fusion tools and field prototypes.',
+      'Trains and optimizes models for edge devices.',
+      'Tests and deploys AI systems in real environments.',
     ],
     socials: {
       linkedin: 'https://www.linkedin.com/in/prajwalgulhane/',
