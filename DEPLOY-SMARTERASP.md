@@ -15,6 +15,38 @@ Control panel → **Hosting Manager → Node.js** → enable it and read the ver
   (`better-sqlite3` needs a native build for Windows; `sql.js` is pure WASM and
   the safer choice on shared hosting).
 
+## Automated deploys from GitHub (recommended)
+
+SmarterASP.NET has no GitHub integration of its own, so the repository cannot be
+"connected" to the host. `.github/workflows/deploy.yml` closes that gap: on every
+push to `main` a GitHub runner installs dependencies, builds `dist/` and
+`server.js`, boots the bundle once as a smoke test, and uploads the result to the
+site root over FTP. Nothing is built on the host.
+
+Add these under **Settings -> Secrets and variables -> Actions**:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `FTP_SERVER` | secret | FTP hostname from the panel, e.g. `ftp.site4now.net` (no `ftp://`) |
+| `FTP_USERNAME` | secret | FTP account username |
+| `FTP_PASSWORD` | secret | that account's password |
+| `FTP_SERVER_DIR` | variable | site root, only if it is not `/wwwroot/` |
+
+What the workflow uploads: `server.js`, `web.config`, `dist/`, a minimal
+`package.json`, and a `node_modules/` holding only `express` and `dotenv` (the
+sole runtime externals of the bundle; both are pure JavaScript, so a tree built
+on Linux runs on Windows). What it never touches: `data/` and `public/uploads/`,
+so live CMS content and admin media survive every deploy.
+
+The first run transfers the whole of `dist/` (~270 MB, mostly images and video)
+and will take a while; later runs upload only changed files.
+
+The environment variables in step 4 below are still set on the host, once. The
+Node version check above still applies - it is the one thing CI cannot do for
+you.
+
+Manual deployment, if you prefer it or need to recover:
+
 ## 1. Build locally
 
 ```bash
@@ -84,5 +116,10 @@ On shared hosting, set write permission via the control panel's file manager.
   must survive belongs in the database.
 - **Logs** are written to the `iisnode/` folder at the site root. Read these
   first when the site returns a 500.
-- `web.config` lets IIS serve `/assets`, `/uploads` and `/videos` directly and
-  blocks HTTP access to `data/`, `.env` and the `.db*` files.
+- `web.config` lets IIS serve `/assets`, `/videos`, `/src` and `/uploads`
+  directly, rewriting them into `dist/` and `public/` where those files
+  actually live, and blocks HTTP access to `data/`, `.env` and the `.db*`
+  files.
+- The repository tracks `data/mindlyft.db` as a seed and backup, but not its
+  `-wal`/`-shm` sidecars. A host with no database builds and seeds one on
+  first start, so a clean deploy needs no database upload at all.

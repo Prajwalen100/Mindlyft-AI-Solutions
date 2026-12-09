@@ -1,0 +1,102 @@
+name: Deploy to SmarterASP.NET
+
+# Builds the front end and the bundled server on a GitHub runner, then uploads
+# the result to the IIS site root over FTP. Nothing is built on the host.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER    e.g. ftp.site4now.net   (no ftp:// prefix)
+#   FTP_USERNAME  the FTP account username from the SmarterASP panel
+#   FTP_PASSWORD  that account's password
+# Optional repository variable:
+#   FTP_SERVER_DIR  remote path to the site root, default /wwwroot/
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-smarterasp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # node:sqlite (DatabaseSync) requires Node 22.5+. The host must also run
+      # 22.5 or newer; this only governs the build.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci
+
+      - name: Build front end and server bundle
+        run: npm run build:deploy
+
+      # The esbuild bundle keeps bare imports external. Only express and dotenv
+      # are actually imported at runtime (everything else is inlined, and
+      # node:* are builtins), so the deployed node_modules holds just those two.
+      # Both are pure JavaScript, so a Linux-built tree runs fine on Windows.
+      - name: Assemble deploy folder
+        run: |
+          set -euo pipefail
+          rm -rf deploy
+          mkdir -p deploy
+          cp server.js web.config deploy/
+          cp -r dist deploy/dist
+          mkdir -p deploy/public/uploads
+          node -e "
+            const pkg = require('./package.json');
+            const runtime = ['express', 'dotenv'];
+            const deps = Object.fromEntries(
+              runtime.map((name) => [name, pkg.dependencies[name]])
+            );
+            require('fs').writeFileSync(
+              'deploy/package.json',
+              JSON.stringify(
+                { name: 'mindlyft-ai', private: true, type: 'module',
+                  scripts: { start: 'node server.js' }, dependencies: deps },
+                null, 2
+              ) + '\n'
+            );
+          "
+          npm install --omit=dev --no-audit --no-fund --prefix deploy
+
+      - name: Verify the bundle boots before uploading
+        run: |
+          set -euo pipefail
+          cd deploy
+          NODE_ENV=production SESSION_SECRET=ci-smoke-test-key PORT=4321 node server.js &
+          pid=$!
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4321/; then break; fi
+            sleep 1
+          done
+          curl -fsS -o /dev/null -w 'page %{http_code}\n' http://127.0.0.1:4321/
+          curl -fsS -o /dev/null -w 'api  %{http_code}\n' http://127.0.0.1:4321/api/content
+          kill $pid
+          # The smoke test creates a throwaway database; never ship it.
+          rm -rf data
+
+      # data/ is deliberately not uploaded: the live SQLite database holds CMS
+      # edits made on the server, and the app creates and seeds the file itself
+      # on first start. public/uploads/ is left alone for the same reason.
+      - name: Upload over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./deploy/
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/wwwroot/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/data/**
+            **/public/uploads/**
