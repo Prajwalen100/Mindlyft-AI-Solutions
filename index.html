@@ -12,8 +12,113 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sora:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet" />
+    <style>
+      /* Boot splash: covers the blank first paint before React mounts.
+         Inline on purpose — Tailwind has not loaded at this point. */
+      #ml-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background:
+          radial-gradient(52rem 36rem at 0% 8%, rgba(95, 55, 215, 0.24), transparent 70%),
+          radial-gradient(48rem 32rem at 100% 42%, rgba(68, 127, 231, 0.18), transparent 68%),
+          radial-gradient(44rem 30rem at 50% 92%, rgba(119, 74, 201, 0.15), transparent 70%),
+          linear-gradient(160deg, #111126 0%, #0E0B1D 52%, #0B1020 100%);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        opacity: 1;
+        transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #ml-boot[data-leaving="1"] { opacity: 0; pointer-events: none; }
+
+      .ml-boot__ring {
+        position: relative;
+        width: 104px;
+        height: 104px;
+      }
+      .ml-boot__ring::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, rgba(95,55,215,0) 0deg, rgba(95,55,215,0.9) 140deg, #447FE7 230deg, rgba(68,127,231,0) 330deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+        animation: ml-boot-spin 1.15s linear infinite;
+      }
+      .ml-boot__core {
+        position: absolute;
+        inset: 16px;
+        border-radius: 50%;
+        background: rgba(11, 15, 38, 0.7);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ml-boot__core img { height: 40px; width: auto; display: block; object-fit: contain; }
+
+      .ml-boot__name {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
+        line-height: 1;
+      }
+      .ml-boot__tag {
+        margin-top: 6px;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: #78A6FF;
+        line-height: 1;
+      }
+      .ml-boot__text { display: flex; flex-direction: column; align-items: center; }
+
+      .ml-boot__rail {
+        width: 168px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .ml-boot__rail span {
+        display: block;
+        width: 50%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #5F37D7, #447FE7);
+        animation: ml-boot-slide 1.05s ease-in-out infinite;
+      }
+
+      @keyframes ml-boot-spin { to { transform: rotate(360deg); } }
+      @keyframes ml-boot-slide {
+        0%   { transform: translateX(-110%); }
+        100% { transform: translateX(230%); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ml-boot__ring::before,
+        .ml-boot__rail span { animation: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="ml-boot" role="status" aria-live="polite" aria-label="Loading MindLyft AI">
+      <div class="ml-boot__ring">
+        <div class="ml-boot__core"><img src="/assets/mindlyft-mark.png" alt="" /></div>
+      </div>
+      <div class="ml-boot__text">
+        <span class="ml-boot__name">MindLyft AI</span>
+        <span class="ml-boot__tag">AI &amp; IT Solution</span>
+      </div>
+      <div class="ml-boot__rail"><span></span></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

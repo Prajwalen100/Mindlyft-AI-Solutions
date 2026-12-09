@@ -12,6 +12,18 @@ const goTo = (path: string) => {
   window.location.assign(path);
 };
 
+/** Fade out and remove the boot splash once React has painted the first screen. */
+function dismissBootSplash() {
+  const boot = document.getElementById('ml-boot');
+  if (!boot) return;
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      boot.dataset.leaving = '1';
+      window.setTimeout(() => boot.remove(), 450);
+    });
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   isAdminRoute ? (
     <CmsProvider>
@@ -21,3 +33,5 @@ createRoot(document.getElementById('root')!).render(
     <App />
   )
 );
+
+dismissBootSplash();

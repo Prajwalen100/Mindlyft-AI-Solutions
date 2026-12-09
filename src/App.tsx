@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
 import { CollaborationModal } from './components/CollaborationModal';
 import { Footer } from './components/Footer';
 import { ScrollProgressBar } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
+import { RouteTransitionLoader } from './components/RouteTransitionLoader';
 import { VisualCanvasRuntime } from './components/VisualCanvasRuntime';
 import { AuthProvider } from './context/AuthContext';
 import { CmsProvider, useCms } from './context/CmsContext';
@@ -26,20 +27,37 @@ function getCurrentRoute(): string {
   return window.location.pathname || '/';
 }
 
+// The overlay stays up at least this long so quick hops still read as a
+// deliberate transition rather than a flicker.
+const MIN_LOADER_MS = 620;
+
+/** Resolves on the frame after the browser has painted the current commit. */
+function afterNextPaint(run: () => void) {
+  window.requestAnimationFrame(() => window.requestAnimationFrame(run));
+}
+
 function AppShell() {
   const prefersReduced = useReducedMotion();
   const { previewMode } = useCms();
   const [route, setRoute] = useState<string>(getCurrentRoute);
+  const [isRouting, setIsRouting] = useState(false);
+  const loaderStartedAt = useRef(0);
+  const hideTimer = useRef<number | undefined>(undefined);
   const [collabOpen, setCollabOpen] = useState(false);
   const [collabTopic, setCollabTopic] = useState('Start a Project');
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(getCurrentRoute());
+      const next = getCurrentRoute();
+      if (next === route) return;
+      // Back/forward lands on a fresh page too, so cover that mount as well.
+      setIsRouting(true);
+      loaderStartedAt.current = performance.now();
+      afterNextPaint(() => setRoute(next));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [route]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -60,6 +78,27 @@ function AppShell() {
     }
   }, [route]);
 
+  // Hide the preloader only after the new page has painted, honouring the
+  // minimum on-screen time so it never flashes.
+  useEffect(() => {
+    if (!isRouting) return;
+    let cancelled = false;
+
+    afterNextPaint(() => {
+      if (cancelled) return;
+      const elapsed = performance.now() - loaderStartedAt.current;
+      const wait = Math.max(0, MIN_LOADER_MS - elapsed);
+      hideTimer.current = window.setTimeout(() => setIsRouting(false), wait);
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(hideTimer.current);
+    };
+  }, [route, isRouting]);
+
+  useEffect(() => () => window.clearTimeout(hideTimer.current), []);
+
   const navigate = useCallback((rawPath: string) => {
     const [pathname, hash] = rawPath.split('#');
     const targetPath = pathname || '/';
@@ -70,19 +109,27 @@ function AppShell() {
     if (params.get('cmsEdit') === '1') keepParams.set('cmsEdit', '1');
     const queryStr = keepParams.toString() ? '?' + keepParams.toString() : '';
 
-    if (window.location.pathname !== targetPath) {
+    const isCrossPage = window.location.pathname !== targetPath;
+
+    if (isCrossPage) {
       window.history.pushState({}, '', targetPath + queryStr + (hash ? '#' + hash : ''));
-      setRoute(targetPath);
+      // Show the loader first and only swap the page on a later frame: the
+      // overlay is then already painted when the new page blocks the thread.
+      setIsRouting(true);
+      loaderStartedAt.current = performance.now();
+      afterNextPaint(() => setRoute(targetPath));
     }
 
     if (hash) {
+      // On a cross-page jump the target section only exists once the new page
+      // has mounted behind the loader, so wait for the overlay to clear.
       window.setTimeout(() => {
         const el = document.getElementById(hash);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 90);
-    } else {
+      }, isCrossPage ? MIN_LOADER_MS + 80 : 90);
+    } else if (!isCrossPage) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, []);
@@ -189,6 +236,8 @@ function AppShell() {
       />
 
       <VisualCanvasRuntime route={route} isVisualEditMode={isVisualEditMode} onNavigate={navigate} />
+
+      <RouteTransitionLoader active={isRouting} />
     </div>
   );
 }
