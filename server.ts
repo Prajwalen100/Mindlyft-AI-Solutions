@@ -5,6 +5,15 @@ import { DatabaseSync } from 'node:sqlite';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { createServer as createViteServer } from 'vite';
+// Admin panel (/admin): CMS database, seed data and API routes
+import { promoteScheduledPages } from './server/cmsHelpers';
+import { seedCmsIfEmpty, syncSeededSectionsWithTheme } from './server/cmsSeed';
+import { db as adminDb, initDatabase, UPLOADS_DIR } from './server/db';
+import { adminAuthRouter } from './server/routes/adminAuthRoutes';
+import { adminModulesRouter } from './server/routes/adminModulesRoutes';
+import { adminPagesRouter } from './server/routes/adminPagesRoutes';
+import { adminVisualRouter } from './server/routes/adminVisualRoutes';
+import { publicCmsRouter } from './server/routes/publicCmsRoutes';
 
 dotenv.config();
 
@@ -48,6 +57,12 @@ db.exec(`
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
   );
 `);
+
+// Admin panel database setup
+initDatabase();
+seedCmsIfEmpty();
+syncSeededSectionsWithTheme();
+promoteScheduledPages();
 
 const inquiryColumns = db
   .prepare('PRAGMA table_info(inquiries)')
@@ -192,7 +207,26 @@ const MOBILE_RE = /^[+\d][\d\s()-]{6,19}$/;
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
+  // Admin panel: larger request bodies (media uploads, page content) and uploaded files
+  app.use('/api/admin/media/upload', express.json({ limit: '36mb' }));
+  app.use('/api/admin', express.json({ limit: '512kb' }));
+  app.use('/uploads', express.static(UPLOADS_DIR));
+  setInterval(() => {
+    try {
+      adminDb.prepare('DELETE FROM admin_sessions WHERE expires_at < ?').run(Date.now());
+      promoteScheduledPages();
+    } catch {
+      // Ignore periodic task errors
+    }
+  }, 1000 * 60).unref();
   app.use(express.json({ limit: '64kb' }));
+
+  // Admin panel API routes
+  app.use(publicCmsRouter);
+  app.use(adminAuthRouter);
+  app.use('/api/admin', adminPagesRouter);
+  app.use('/api/admin', adminModulesRouter);
+  app.use('/api/admin', adminVisualRouter);
 
   // Clean up expired revoked tokens periodically
   setInterval(() => {
