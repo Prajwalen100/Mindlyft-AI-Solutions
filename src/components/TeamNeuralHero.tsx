@@ -81,10 +81,10 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     const container = mountRef.current;
     if (!hero || !container) return;
 
-    setImportantTextColor(kickerRef.current, '#63c9ec');
+    setImportantTextColor(kickerRef.current, '#C9C2E3');
     setImportantTextColor(titleRef.current, '#ffffff');
-    setImportantTextColor(titleAccentRef.current, '#63c9ec');
-    setImportantTextColor(descriptionRef.current, '#d3e2f5');
+    setImportantTextColor(titleAccentRef.current, '#C9C2E3');
+    setImportantTextColor(descriptionRef.current, '#C9C2E3');
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: THREE.WebGLRenderer;
@@ -119,22 +119,22 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
 
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
-    const cyanLine = new THREE.LineBasicMaterial({
-      color: 0x20c7f7,
+    const violetLine = new THREE.LineBasicMaterial({
+      color: 0x8b7cc7,
       transparent: true,
       opacity: 1,
     });
     const dimLine = new THREE.LineBasicMaterial({
-      color: 0x0d9ed1,
+      color: 0x5a3b8c,
       transparent: true,
       opacity: 0.7,
     });
     const pulseMaterial = new THREE.MeshBasicMaterial({
-      color: 0x39d6ff,
+      color: 0xc9c2e3,
       transparent: true,
       opacity: 0.95,
     });
-    materials.push(cyanLine, dimLine, pulseMaterial);
+    materials.push(violetLine, dimLine, pulseMaterial);
 
     const network = new THREE.Group();
     scene.add(network);
@@ -155,7 +155,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
         module.z,
         module.radius,
         module.height,
-        cyanLine,
+        violetLine,
         geometries,
       );
     });
@@ -163,7 +163,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     const boxGeometry = new THREE.BoxGeometry(1.55, 0.9, 1.45);
     const boxEdges = new THREE.EdgesGeometry(boxGeometry);
     geometries.push(boxGeometry, boxEdges);
-    const connectorBox = new THREE.LineSegments(boxEdges, cyanLine);
+    const connectorBox = new THREE.LineSegments(boxEdges, violetLine);
     connectorBox.position.set(-0.15, 0.48, 0.55);
     network.add(connectorBox);
 
@@ -320,7 +320,7 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
       className="relative h-[100dvh] min-h-[660px] w-full overflow-hidden border-b border-white/10 text-white"
       style={{
         background:
-          'radial-gradient(ellipse at 78% 48%, rgba(0, 135, 184, 0.2), transparent 52%), linear-gradient(112deg, #15112f 0%, #09192d 52%, #062b35 100%)',
+          'radial-gradient(ellipse at 78% 48%, rgba(90, 59, 140, 0.32), transparent 52%), linear-gradient(112deg, #0E0B1D 0%, #15102C 52%, #2A1E4D 100%)',
       }}
     >
       <div ref={mountRef} aria-hidden="true" className="absolute inset-0 z-0" />
@@ -329,21 +329,21 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(90deg, rgba(10, 12, 35, 0.96) 0%, rgba(10, 12, 35, 0.92) 50%, rgba(7, 18, 35, 0.48) 62%, rgba(7, 18, 35, 0.08) 76%, rgba(6, 25, 39, 0.03) 100%), linear-gradient(0deg, rgba(7, 13, 31, 0.42), transparent 45%)',
+            'linear-gradient(90deg, rgba(14, 11, 29, 0.96) 0%, rgba(14, 11, 29, 0.92) 50%, rgba(21, 16, 44, 0.48) 62%, rgba(21, 16, 44, 0.08) 76%, rgba(42, 30, 77, 0.03) 100%), linear-gradient(0deg, rgba(14, 11, 29, 0.42), transparent 45%)',
         }}
       />
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-6 pb-12 pt-28 sm:px-10 lg:px-12">
         <div ref={copyRef} className="w-full max-w-[520px] text-left">
-          <p ref={kickerRef} className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#63c9ec]">
+          <p ref={kickerRef} className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C9C2E3]">
             The people behind the work
           </p>
-          <h1 ref={titleRef} className="mb-5 text-balance font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 ref={titleRef} className="mb-5 text-balance font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
             <span className="block">Minds Engineering</span>
-            <span ref={titleAccentRef} className="block text-[#63c9ec]">Intelligent Systems</span>
+            <span ref={titleAccentRef} className="block text-[#C9C2E3]">Intelligent Systems</span>
           </h1>
 
-          <p ref={descriptionRef} className="mb-7 max-w-lg text-base leading-relaxed text-[#d3e2f5] sm:text-lg">
+          <p ref={descriptionRef} className="mb-7 max-w-lg text-sm leading-6 text-[#C9C2E3] sm:text-base sm:leading-7">
             Meet the leaders and engineers behind MindLyft AI. We bring together expertise in
             applied AI, robotics, computer vision, and software engineering to turn ambitious ideas
             into practical, dependable solutions—from early research and prototyping to deployment.
@@ -353,14 +353,14 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
             <button
               type="button"
               onClick={onScrollToTeam}
-              className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-full border border-cyan-100/70 bg-transparent px-5 py-3 text-xs font-bold text-white shadow-[0_0_34px_-4px_rgba(18,185,239,0.72)] transition-all hover:shadow-[0_0_42px_-4px_rgba(18,185,239,0.9)]"
+              className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#C9C2E3]/70 bg-transparent px-5 py-3 text-xs font-bold text-white shadow-[0_0_34px_-4px_rgba(139,124,199,0.72)] transition-all hover:shadow-[0_0_42px_-4px_rgba(139,124,199,0.9)]"
             >
               <span
                 aria-hidden="true"
                 className="absolute inset-0 z-0 transition-all group-hover:brightness-110"
                 style={{
                   background:
-                    'linear-gradient(90deg, #087ea8 0%, #0b9fce 52%, #2563eb 100%)',
+                    'linear-gradient(90deg, #5A3B8C 0%, #8B7CC7 100%)',
                 }}
               />
               <span className="relative z-10">Meet Leadership &amp; Team</span>
