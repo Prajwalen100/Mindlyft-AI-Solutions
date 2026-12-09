@@ -728,8 +728,27 @@ export function VisualCanvasRuntime({
       });
     };
 
+    // Where the mouse button went down. A click that starts on the editing toolbar, or
+    // inside the text being edited (for example while selecting words), must never end
+    // editing, even if the toolbar or text shifts before the button is released.
+    let pressStartedInside = false;
+    const onMouseDown = (e: MouseEvent) => {
+      const t = e.target instanceof Element ? e.target : null;
+      const editingEl = inlineEditId ? elementRegistryRef.current.get(inlineEditId)?.el : null;
+      pressStartedInside = Boolean(
+        t && (t.closest('[data-cms-editor-ui="1"]') || (editingEl && editingEl.contains(t)))
+      );
+    };
+
     const onClick = (e: MouseEvent) => {
-      if (e.target instanceof HTMLElement && e.target.closest('[data-cms-editor-ui="1"]')) {
+      if (e.target instanceof Element && e.target.closest('[data-cms-editor-ui="1"]')) {
+        pressStartedInside = false;
+        return;
+      }
+      if (pressStartedInside) {
+        pressStartedInside = false;
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
       const el = findTargetCmsEl(e);
@@ -765,9 +784,11 @@ export function VisualCanvasRuntime({
     };
 
     document.addEventListener('mousemove', onMouseMove, true);
+    document.addEventListener('mousedown', onMouseDown, true);
     document.addEventListener('click', onClick, true);
     return () => {
       document.removeEventListener('mousemove', onMouseMove, true);
+      document.removeEventListener('mousedown', onMouseDown, true);
       document.removeEventListener('click', onClick, true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

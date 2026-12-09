@@ -568,6 +568,45 @@ export function VisualEditorModule({
     }
   };
 
+  // Reload the editor after the server changed the saved edits (discard / reset).
+  const reloadAfterRevert = async () => {
+    setDirtyMap({});
+    setSelected(null);
+    await loadPagesAndElements(pageSlug);
+    iframeRef.current?.contentWindow?.location.reload();
+  };
+
+  const handleDiscardUnpublished = async () => {
+    if (!window.confirm('Throw away every change on this page that has not been published yet? The page will go back to what visitors see now.')) return;
+    try {
+      const res = await adminFetch<{ discarded: number }>('/api/admin/visual/discard', {
+        method: 'POST',
+        body: JSON.stringify({ pageSlug }),
+      });
+      await reloadAfterRevert();
+      notify('success', res.discarded ? 'Unpublished changes thrown away.' : 'There were no unpublished changes.');
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Could not throw away the changes.');
+    }
+  };
+
+  const handleResetToOriginal = async (elementId?: string, label?: string) => {
+    const question = elementId
+      ? `Put "${label || 'this item'}" back to how it was originally? All its changes are removed.`
+      : 'Put this whole page back to the original website? Every change on this page is removed.';
+    if (!window.confirm(question + ' Press Publish afterwards to show it to visitors. You can undo this from "Earlier versions of this page".')) return;
+    try {
+      await adminFetch('/api/admin/visual/reset', {
+        method: 'POST',
+        body: JSON.stringify({ pageSlug, elementId }),
+      });
+      await reloadAfterRevert();
+      notify('success', 'Back to the original. Press Publish to show it to visitors.');
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Could not reset to the original.');
+    }
+  };
+
   const openAddSectionModal = () => {
     const matched = pages.find((p) => p.slug === pageSlug);
     setAddTargetPageId(matched ? matched.id : pages[0]?.id ?? null);
@@ -925,6 +964,8 @@ export function VisualEditorModule({
                       { icon: Layers, label: showNavigator ? 'Hide page outline' : 'Show page outline', onClick: () => setShowNavigator((v) => !v) },
                       { icon: Sliders, label: 'Site-wide fonts & colours', onClick: () => { setSelected(null); setRightTab('global'); } },
                       { icon: History, label: 'Earlier versions of this page', onClick: openRevisionsModal },
+                      { icon: Undo2, label: 'Throw away unpublished changes', onClick: handleDiscardUnpublished },
+                      { icon: RotateCcw, label: 'Reset whole page to original', onClick: () => handleResetToOriginal() },
                       { icon: ExternalLink, label: 'Open preview in a new tab', onClick: () => window.open(`${pageSlug}?cmsPreview=1`, '_blank', 'noopener,noreferrer') },
                     ] as const
                   ).map((item) => (
@@ -1227,6 +1268,14 @@ export function VisualEditorModule({
                     <X className="w-4 h-4" />
                   </button>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => handleResetToOriginal(selected.elementId, selected.label)}
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg border border-[#DCD5F0] text-xs font-semibold text-[#5A3B8C] hover:bg-[#F2EEF9] cursor-pointer"
+                  title="Remove every change made to this item"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" /> Reset this item to original
+                </button>
                 {inspectorTabs.length > 1 && (
                   <div className="flex gap-1 p-0.5 rounded-lg bg-[#F5F3FB]">
                     {inspectorTabs.map((tab) => {

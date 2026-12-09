@@ -330,6 +330,95 @@ adminVisualRouter.post('/visual/publish', requirePermission('pages', 'publish'),
   });
 });
 
+// Throw away unpublished edits on a page: every element goes back to what visitors see now.
+adminVisualRouter.post('/visual/discard', requirePermission('pages', 'edit'), (req: AdminRequest, res: Response) => {
+  const pageSlug = normalizePageSlug((req.body ?? {}).pageSlug || '/');
+  saveVisualRevision(pageSlug, 'save_draft', req);
+  const slugs = [pageSlug, '__global__'];
+  let discarded = 0;
+  for (const slug of slugs) {
+    // Edits that were never published simply disappear.
+    discarded += Number(
+      db
+        .prepare(
+          "DELETE FROM visual_elements WHERE page_slug = ? AND has_unpublished_changes = 1 AND (published_json IS NULL OR published_json = '' OR published_json = '{}')"
+        )
+        .run(slug).changes
+    );
+    discarded += Number(
+      db
+        .prepare(
+          `UPDATE visual_elements
+           SET draft_json = published_json, has_unpublished_changes = 0, updated_by = ?, updated_at = datetime('now')
+           WHERE page_slug = ? AND has_unpublished_changes = 1`
+        )
+        .run(req.adminUser?.id ?? null, slug).changes
+    );
+  }
+  logActivity({
+    admin: req.adminUser,
+    module: 'pages',
+    action: 'visual_discard_draft',
+    entityType: 'visual_page',
+    entityLabel: pageSlug,
+    status: 'published',
+    details: `Discarded ${discarded} unpublished change(s) on ${pageSlug}`,
+  });
+  const rows = db
+    .prepare('SELECT * FROM visual_elements WHERE page_slug IN (?, ?) ORDER BY id ASC')
+    .all(pageSlug, '__global__') as Array<Record<string, unknown>>;
+  res.json({ ok: true, discarded, elements: rows.map(formatVisualRow) });
+});
+
+// Put one element, or a whole page, back to the original website. This is saved as a
+// draft, so visitors only see it after Publish, and it can be restored from earlier versions.
+adminVisualRouter.post('/visual/reset', requirePermission('pages', 'edit'), (req: AdminRequest, res: Response) => {
+  const body = (req.body ?? {}) as { pageSlug?: string; elementId?: string };
+  const pageSlug = normalizePageSlug(body.pageSlug || '/');
+  const elementId = typeof body.elementId === 'string' ? body.elementId.trim() : '';
+  saveVisualRevision(pageSlug, 'save_draft', req);
+
+  const rows = (
+    elementId
+      ? db.prepare('SELECT * FROM visual_elements WHERE element_id = ? AND page_slug IN (?, ?)').all(elementId, pageSlug, '__global__')
+      : db.prepare('SELECT * FROM visual_elements WHERE page_slug = ?').all(pageSlug)
+  ) as Array<Record<string, unknown>>;
+
+  let reset = 0;
+  for (const row of rows) {
+    const published = String(row.published_json ?? '');
+    const draft = safeJsonParse<VisualElementPayload>(row.draft_json, {});
+    if (!published || published === '{}' || draft.cloneOf) {
+      // Never published, or an added copy: removing it is the same as the original.
+      db.prepare('DELETE FROM visual_elements WHERE id = ?').run(Number(row.id));
+    } else {
+      db.prepare(
+        `UPDATE visual_elements
+         SET draft_json = '{}', has_unpublished_changes = 1, updated_by = ?, updated_at = datetime('now')
+         WHERE id = ?`
+      ).run(req.adminUser?.id ?? null, Number(row.id));
+    }
+    reset++;
+  }
+
+  logActivity({
+    admin: req.adminUser,
+    module: 'pages',
+    action: 'visual_reset',
+    entityType: 'visual_page',
+    entityLabel: pageSlug,
+    status: 'draft',
+    details: elementId
+      ? `Reset one element to the original on ${pageSlug}`
+      : `Reset ${reset} element(s) on ${pageSlug} to the original`,
+  });
+
+  const all = db
+    .prepare('SELECT * FROM visual_elements WHERE page_slug IN (?, ?) ORDER BY id ASC')
+    .all(pageSlug, '__global__') as Array<Record<string, unknown>>;
+  res.json({ ok: true, reset, elements: all.map(formatVisualRow) });
+});
+
 // Delete or revert single visual element
 adminVisualRouter.delete('/visual/elements', requirePermission('pages', 'edit'), (req: AdminRequest, res: Response) => {
   const pageSlug = normalizePageSlug(req.query.pageSlug || '/');
