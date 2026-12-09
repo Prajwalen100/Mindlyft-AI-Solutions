@@ -7,471 +7,309 @@ interface TeamNeuralHeroProps {
   onScrollToTeam: () => void;
 }
 
-const TAU = Math.PI * 2;
+function addLine(
+  parent: THREE.Object3D,
+  points: THREE.Vector3[],
+  material: THREE.LineBasicMaterial,
+  geometries: THREE.BufferGeometry[],
+  closed = false,
+) {
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  geometries.push(geometry);
+  const line = closed
+    ? new THREE.LineLoop(geometry, material)
+    : new THREE.Line(geometry, material);
+  parent.add(line);
+}
+
+function addWireCylinder(
+  parent: THREE.Object3D,
+  x: number,
+  y: number,
+  z: number,
+  radius: number,
+  height: number,
+  material: THREE.LineBasicMaterial,
+  geometries: THREE.BufferGeometry[],
+) {
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  group.userData.baseY = y;
+  group.userData.phase = x;
+  parent.add(group);
+
+  const segments = 48;
+  for (const ringY of [-height / 2, height / 2]) {
+    const ring = Array.from({ length: segments }, (_, index) => {
+      const angle = (index / segments) * Math.PI * 2;
+      return new THREE.Vector3(Math.cos(angle) * radius, ringY, Math.sin(angle) * radius);
+    });
+    addLine(group, ring, material, geometries, true);
+  }
+
+  for (const angle of [0, Math.PI / 2, Math.PI, (Math.PI * 3) / 2]) {
+    addLine(
+      group,
+      [
+        new THREE.Vector3(Math.cos(angle) * radius, -height / 2, Math.sin(angle) * radius),
+        new THREE.Vector3(Math.cos(angle) * radius, height / 2, Math.sin(angle) * radius),
+      ],
+      material,
+      geometries,
+    );
+  }
+
+  return group;
+}
+
+function setImportantTextColor(element: HTMLElement | null, color: string) {
+  element?.style.setProperty('color', color, 'important');
+  element?.style.setProperty('-webkit-text-fill-color', color, 'important');
+}
 
 export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const copyRef = useRef<HTMLDivElement | null>(null);
+  const kickerRef = useRef<HTMLParagraphElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const titleAccentRef = useRef<HTMLSpanElement | null>(null);
+  const descriptionRef = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
-    const heroEl = heroRef.current;
+    const hero = heroRef.current;
     const container = mountRef.current;
-    if (!heroEl || !container) return;
+    if (!hero || !container) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setImportantTextColor(kickerRef.current, '#63c9ec');
+    setImportantTextColor(titleRef.current, '#ffffff');
+    setImportantTextColor(titleAccentRef.current, '#63c9ec');
+    setImportantTextColor(descriptionRef.current, '#d3e2f5');
 
-    const isSoftwareGl = (() => {
-      try {
-        const probe = document.createElement('canvas').getContext('webgl2');
-        if (!probe) return true;
-        const ext = probe.getExtension('WEBGL_debug_renderer_info');
-        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
-        const gpu = String(probe.getParameter(param));
-        probe.getExtension('WEBGL_lose_context')?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-      } catch {
-        return true;
-      }
-    })();
-
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: false,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: 'low-power',
       });
-    } catch {
+    } catch (error) {
+      console.warn('Team hero animation is unavailable:', error);
       return;
     }
 
-    renderer.toneMapping = THREE.NoToneMapping;
-    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setClearColor(0x000000, 0);
 
-    const canvasEl = renderer.domElement;
-    canvasEl.style.position = 'absolute';
-    canvasEl.style.inset = '0';
-    canvasEl.style.width = '100%';
-    canvasEl.style.height = '100%';
-    canvasEl.style.display = 'block';
-    container.appendChild(canvasEl);
+    const canvas = renderer.domElement;
+    Object.assign(canvas.style, {
+      position: 'absolute',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      display: 'block',
+    });
+    container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0e0b1d, 0.042);
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+    camera.position.set(0, 3.6, 16);
+    camera.lookAt(0, 0, 0);
 
-    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
-    camera.position.set(0, 0.35, 9.4);
-
-    // Glowing radial particle sprite texture
-    const spriteCanvas = document.createElement('canvas');
-    spriteCanvas.width = 64;
-    spriteCanvas.height = 64;
-    const sCtx = spriteCanvas.getContext('2d');
-    if (sCtx) {
-      const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.28, 'rgba(201,194,227,0.82)');
-      grad.addColorStop(0.62, 'rgba(139,124,199,0.2)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      sCtx.fillStyle = grad;
-      sCtx.fillRect(0, 0, 64, 64);
-    }
-    const discTex = new THREE.CanvasTexture(spriteCanvas);
-
-    // Master Collective Intelligence Constellation Rig
-    const rig = new THREE.Group();
-    scene.add(rig);
-
-    const colPurple = new THREE.Color().setHex(0x5a3b8c, THREE.LinearSRGBColorSpace);
-    const colLavender = new THREE.Color().setHex(0x8b7cc7, THREE.LinearSRGBColorSpace);
-    const colMist = new THREE.Color().setHex(0xc9c2e3, THREE.LinearSRGBColorSpace);
-
-    // 1. Inner Leadership Geodesic Core (Wireframe Icosahedron + Glowing Core Sphere)
-    const coreIcoGeo = new THREE.IcosahedronGeometry(1.05, 1);
-    const coreIcoEdges = new THREE.EdgesGeometry(coreIcoGeo);
-    const coreWireMat = new THREE.LineBasicMaterial({
-      color: colLavender,
+    const geometries: THREE.BufferGeometry[] = [];
+    const materials: THREE.Material[] = [];
+    const cyanLine = new THREE.LineBasicMaterial({
+      color: 0x20c7f7,
       transparent: true,
-      opacity: 0.55,
-      blending: THREE.AdditiveBlending,
+      opacity: 1,
     });
-    const coreWire = new THREE.LineSegments(coreIcoEdges, coreWireMat);
-    rig.add(coreWire);
-
-    const innerSphereGeo = new THREE.SphereGeometry(0.42, 24, 24);
-    const innerSphereMat = new THREE.MeshBasicMaterial({
-      color: colPurple,
+    const dimLine = new THREE.LineBasicMaterial({
+      color: 0x0d9ed1,
       transparent: true,
-      opacity: 0.72,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.7,
     });
-    const innerSphere = new THREE.Mesh(innerSphereGeo, innerSphereMat);
-    rig.add(innerSphere);
-
-    // 2. Fibonacci Collective Intelligence Sphere (3,400 nodes)
-    const sphereCount = 3400;
-    const spherePos = new Float32Array(sphereCount * 3);
-    const sphereBase = new Float32Array(sphereCount * 3);
-    const sphereCol = new Float32Array(sphereCount * 3);
-    const tmpCol = new THREE.Color();
-
-    for (let i = 0; i < sphereCount; i++) {
-      const ix = i * 3;
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / sphereCount);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const layer = i % 5 === 0 ? 1.55 : i % 3 === 0 ? 2.15 : 2.55;
-      const r = layer + (Math.random() - 0.5) * 0.14;
-      const x = Math.sin(phi) * Math.cos(theta) * r;
-      const y = Math.cos(phi) * r;
-      const z = Math.sin(phi) * Math.sin(theta) * r;
-
-      spherePos[ix] = sphereBase[ix] = x;
-      spherePos[ix + 1] = sphereBase[ix + 1] = y;
-      spherePos[ix + 2] = sphereBase[ix + 2] = z;
-
-      if (i % 19 === 0) tmpCol.copy(colMist);
-      else if (i % 3 === 0) tmpCol.copy(colLavender).lerp(colPurple, 0.4);
-      else tmpCol.copy(colPurple).lerp(colLavender, (phi / Math.PI) * 0.65);
-
-      sphereCol[ix] = tmpCol.r;
-      sphereCol[ix + 1] = tmpCol.g;
-      sphereCol[ix + 2] = tmpCol.b;
-    }
-
-    const sphereGeo = new THREE.BufferGeometry();
-    const spherePosAttr = new THREE.BufferAttribute(spherePos, 3);
-    spherePosAttr.setUsage(THREE.DynamicDrawUsage);
-    sphereGeo.setAttribute('position', spherePosAttr);
-    sphereGeo.setAttribute('color', new THREE.BufferAttribute(sphereCol, 3));
-
-    const sphereMat = new THREE.PointsMaterial({
-      map: discTex,
-      size: 0.088,
-      sizeAttenuation: true,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.92,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const spherePoints = new THREE.Points(sphereGeo, sphereMat);
-    rig.add(spherePoints);
-
-    // 3. Collaborative Engineering Hub Nodes + Neural Pathways + Live Signal Pulses
-    const hubCoords: THREE.Vector3[] = [
-      new THREE.Vector3(0, 0, 0), // Director / Strategy Center
-      new THREE.Vector3(2.35, 1.15, 0.9), // Applied AI
-      new THREE.Vector3(-2.35, 0.95, 1.05), // Robotics & Mechatronics
-      new THREE.Vector3(1.9, -1.35, -1.2), // Full-Stack & Cloud
-      new THREE.Vector3(-1.85, -1.25, -1.1), // Aerial & Computer Vision
-      new THREE.Vector3(0.25, 2.4, -0.75), // Rapid R&D Prototyping
-      new THREE.Vector3(-0.3, -2.35, 0.65), // Enterprise Delivery
-    ];
-
-    const hubNodeGeo = new THREE.SphereGeometry(0.11, 16, 16);
-    const hubHaloGeo = new THREE.TorusGeometry(0.24, 0.012, 8, 40);
-    const hubNodeMat = new THREE.MeshBasicMaterial({
-      color: colMist,
+    const pulseMaterial = new THREE.MeshBasicMaterial({
+      color: 0x39d6ff,
       transparent: true,
       opacity: 0.95,
-      blending: THREE.AdditiveBlending,
     });
-    const hubHaloMat = new THREE.MeshBasicMaterial({
-      color: colLavender,
-      transparent: true,
-      opacity: 0.65,
-      blending: THREE.AdditiveBlending,
-    });
+    materials.push(cyanLine, dimLine, pulseMaterial);
 
-    const hubHalos: THREE.Mesh[] = [];
-    hubCoords.slice(1).forEach((pos) => {
-      const node = new THREE.Mesh(hubNodeGeo, hubNodeMat);
-      node.position.copy(pos);
-      rig.add(node);
+    const network = new THREE.Group();
+    scene.add(network);
 
-      const halo = new THREE.Mesh(hubHaloGeo, hubHaloMat);
-      halo.position.copy(pos);
-      halo.lookAt(0, 0, 0);
-      rig.add(halo);
-      hubHalos.push(halo);
-    });
-
-    // Curved 3D Bezier neural pathways between hubs
-    const curves: THREE.QuadraticBezierCurve3[] = [];
-    const arcVertices: THREE.Vector3[] = [];
-    const pairs: Array<[number, number]> = [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-      [0, 4],
-      [0, 5],
-      [0, 6],
-      [1, 5],
-      [2, 5],
-      [1, 3],
-      [2, 4],
-      [3, 6],
-      [4, 6],
+    const modules = [
+      { x: -1.45, y: 0.1, z: 0.2, radius: 1.08, height: 1.12 },
+      { x: 0.35, y: 1.55, z: -0.55, radius: 0.95, height: 1.2 },
+      { x: 2.45, y: 0.25, z: 0.35, radius: 1.08, height: 1.1 },
+      { x: 0.45, y: -1.55, z: 0.5, radius: 1.15, height: 1.05 },
+      { x: 4.12, y: -0.78, z: -0.25, radius: 0.82, height: 0.95 },
     ];
 
-    pairs.forEach(([aIdx, bIdx], idx) => {
-      const a = hubCoords[aIdx];
-      const b = hubCoords[bIdx];
-      const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
-      const lift = idx % 2 === 0 ? 0.55 : -0.55;
-      mid.add(new THREE.Vector3(lift * 0.45, 0.45, -lift * 0.35));
-
-      const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-      curves.push(curve);
-      const sampled = curve.getPoints(32);
-      for (let s = 0; s < sampled.length - 1; s++) {
-        arcVertices.push(sampled[s], sampled[s + 1]);
-      }
+    modules.forEach((module) => {
+      addWireCylinder(
+        network,
+        module.x,
+        module.y,
+        module.z,
+        module.radius,
+        module.height,
+        cyanLine,
+        geometries,
+      );
     });
 
-    const arcGeo = new THREE.BufferGeometry().setFromPoints(arcVertices);
-    const arcMat = new THREE.LineBasicMaterial({
-      color: colPurple,
-      transparent: true,
-      opacity: 0.42,
-      blending: THREE.AdditiveBlending,
-    });
-    const arcLines = new THREE.LineSegments(arcGeo, arcMat);
-    rig.add(arcLines);
+    const boxGeometry = new THREE.BoxGeometry(1.55, 0.9, 1.45);
+    const boxEdges = new THREE.EdgesGeometry(boxGeometry);
+    geometries.push(boxGeometry, boxEdges);
+    const connectorBox = new THREE.LineSegments(boxEdges, cyanLine);
+    connectorBox.position.set(-0.15, 0.48, 0.55);
+    network.add(connectorBox);
 
-    // Traveling neural pulse packets along curves
-    const packetCount = curves.length * 2;
-    const packetPos = new Float32Array(packetCount * 3);
-    const packetGeo = new THREE.BufferGeometry();
-    const packetPosAttr = new THREE.BufferAttribute(packetPos, 3);
-    packetPosAttr.setUsage(THREE.DynamicDrawUsage);
-    packetGeo.setAttribute('position', packetPosAttr);
-    const packetMat = new THREE.PointsMaterial({
-      map: discTex,
-      size: 0.24,
-      color: colMist,
-      transparent: true,
-      opacity: 0.98,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const packetPoints = new THREE.Points(packetGeo, packetMat);
-    rig.add(packetPoints);
+    const pairs: Array<[number, number]> = [
+      [0, 1],
+      [1, 2],
+      [0, 3],
+      [3, 2],
+      [2, 4],
+      [1, 4],
+    ];
+    const paths: THREE.CatmullRomCurve3[] = [];
 
-    // 4. Twin Inclined Orbital Synergy Rings
-    const orbitGeo1 = new THREE.TorusGeometry(3.25, 0.012, 10, 128);
-    const orbitMat1 = new THREE.MeshBasicMaterial({
-      color: colPurple,
-      transparent: true,
-      opacity: 0.38,
-      blending: THREE.AdditiveBlending,
+    pairs.forEach(([fromIndex, toIndex], index) => {
+      const from = modules[fromIndex];
+      const to = modules[toIndex];
+      const start = new THREE.Vector3(from.x + from.radius * 0.7, from.y, from.z + 0.2);
+      const end = new THREE.Vector3(to.x - to.radius * 0.7, to.y, to.z + 0.2);
+      const lift = index % 2 === 0 ? 0.4 : -0.35;
+      const curve = new THREE.CatmullRomCurve3([
+        start,
+        new THREE.Vector3(start.x + 0.32, start.y + lift, start.z + 0.12),
+        new THREE.Vector3(end.x - 0.32, end.y + lift, end.z + 0.12),
+        end,
+      ]);
+      paths.push(curve);
+      addLine(network, curve.getPoints(40), dimLine, geometries);
     });
-    const orbit1 = new THREE.Mesh(orbitGeo1, orbitMat1);
-    orbit1.rotation.set(1.12, 0.35, 0.2);
-    rig.add(orbit1);
 
-    const orbitGeo2 = new THREE.TorusGeometry(3.55, 0.01, 10, 128);
-    const orbitMat2 = new THREE.MeshBasicMaterial({
-      color: colLavender,
-      transparent: true,
-      opacity: 0.3,
-      blending: THREE.AdditiveBlending,
+    const pulseGeometry = new THREE.SphereGeometry(0.055, 10, 10);
+    geometries.push(pulseGeometry);
+    const pulses = paths.map((path, index) => {
+      const pulse = new THREE.Mesh(pulseGeometry, pulseMaterial);
+      network.add(pulse);
+      return { mesh: pulse, path, offset: index / paths.length };
     });
-    const orbit2 = new THREE.Mesh(orbitGeo2, orbitMat2);
-    orbit2.rotation.set(-0.92, -0.4, 0.55);
-    rig.add(orbit2);
 
-    // 5. Perspective Depth Floor Grid
-    const floorGrid = new THREE.GridHelper(32, 34, 0x5a3b8c, 0x2a1e4d);
-    floorGrid.position.set(0, -3.25, 0);
-    const gridMats = Array.isArray(floorGrid.material) ? floorGrid.material : [floorGrid.material];
-    gridMats.forEach((m) => {
-      m.transparent = true;
-      m.opacity = 0.22;
-    });
-    scene.add(floorGrid);
-
-    let pointerX = 0;
-    let pointerY = 0;
-    let smoothX = 0;
-    let smoothY = 0;
-    let lastW = 0;
-    let lastH = 0;
-    let disposed = false;
+    const reducedMotion = prefersReducedMotion;
+    const pointer = { x: 0, y: 0 };
     let frameId = 0;
+    let disposed = false;
     let elapsed = 0;
+    let previousTime = 0;
+    let lastWidth = 0;
+    let lastHeight = 0;
 
     const updateSize = () => {
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
-      if (w <= 0 || h <= 0) return;
-      if (w === lastW && h === lastH) return;
-      lastW = w;
-      lastH = h;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+      if (width <= 0 || height <= 0 || (width === lastWidth && height === lastHeight)) return;
+      lastWidth = width;
+      lastHeight = height;
+      renderer.setSize(width, height, false);
+
+      const viewHeight = 8.5;
+      const aspect = width / height;
+      const maskStart = aspect > 1.35 ? 44 : aspect < 1 ? 64 : 48;
+      const maskEnd = aspect > 1.35 ? 52 : aspect < 1 ? 68 : 54;
+      const animationMask =
+        aspect >= 0.85
+          ? `linear-gradient(90deg, transparent ${maskStart}%, #000 ${maskEnd}%)`
+          : 'linear-gradient(180deg, transparent 42%, #000 72%)';
+      canvas.style.maskImage = animationMask;
+      canvas.style.setProperty('-webkit-mask-image', animationMask);
+      canvas.style.clipPath =
+        aspect >= 1
+          ? 'inset(0 0 0 48%)'
+          : aspect >= 0.85
+            ? 'inset(0 0 0 64%)'
+            : 'inset(62% 0 0 0)';
+      copyRef.current?.style.setProperty(
+        'max-width',
+        width <= 700 ? '340px' : '520px',
+        'important',
+      );
+      copyRef.current?.style.setProperty(
+        'transform',
+        width <= 700 ? 'translateY(-40px)' : 'none',
+        'important',
+      );
+      camera.left = (-viewHeight * aspect) / 2;
+      camera.right = (viewHeight * aspect) / 2;
+      camera.top = viewHeight / 2;
+      camera.bottom = -viewHeight / 2;
       camera.updateProjectionMatrix();
 
-      const wide = camera.aspect > 1.08;
-      rig.position.set(wide ? 2.35 : 0, wide ? 0.1 : 1.05, 0);
-      rig.scale.setScalar(wide ? Math.min(1.0, camera.aspect * 0.54) : 0.65);
+      if (aspect >= 1) {
+        network.position.set(aspect > 1.35 ? 3.2 : 3.6, 0.2, 0);
+        network.scale.setScalar(aspect > 1.35 ? 1.3 : 1.15);
+      } else if (aspect >= 0.85) {
+        network.position.set(2.5, 0.2, 0);
+        network.scale.setScalar(0.72);
+      } else {
+        network.position.set(0, -1.3, 0);
+        network.scale.setScalar(0.68);
+      }
+
+      renderer.render(scene, camera);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      pointerX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-      pointerY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    const onPointerMove = (event: PointerEvent) => {
+      pointer.x = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      pointer.y = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    };
+
+    const animate = (time: number) => {
+      if (disposed) return;
+      const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
+      previousTime = time;
+      elapsed += delta;
+
+      if (!reducedMotion) {
+        network.rotation.y = Math.sin(elapsed * 0.28) * 0.07 + pointer.x * 0.035;
+        network.rotation.x = pointer.y * 0.025;
+        network.children.forEach((child, index) => {
+          if (child instanceof THREE.Group && typeof child.userData.baseY === 'number') {
+            const phase = typeof child.userData.phase === 'number' ? child.userData.phase : index;
+            child.position.y = child.userData.baseY + Math.sin(elapsed * 0.7 + phase) * 0.045;
+          }
+        });
+        pulses.forEach(({ mesh, path, offset }) => {
+          mesh.position.copy(path.getPointAt((elapsed * 0.14 + offset) % 1));
+        });
+      }
+
+      renderer.render(scene, camera);
+      if (!reducedMotion) frameId = window.requestAnimationFrame(animate);
     };
 
     updateSize();
-    if (!isSoftwareGl) {
-      renderer.compile(scene, camera);
-    }
-
-    const resizeObserver = new ResizeObserver(updateSize);
-    resizeObserver.observe(container);
     window.addEventListener('resize', updateSize);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-
-    const clock = new THREE.Clock();
-    const tmpPt = new THREE.Vector3();
-
-    function afterDraw(cb: () => void) {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
-      if (!gl || typeof gl.fenceSync !== 'function') {
-        frameId = window.setTimeout(cb, 80);
-        return;
-      }
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      let polls = 0;
-      const poll = () => {
-        if (disposed) return;
-        polls += 1;
-        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (state === gl.UNSIGNALED && polls < 30) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
-    }
-
-    const stepFrame = () => {
-      if (disposed) return;
-      const dt = Math.min(clock.getDelta(), 0.033);
-      const rect = heroEl.getBoundingClientRect();
-      const inView =
-        !document.hidden &&
-        rect.width > 0 &&
-        rect.height > 0 &&
-        rect.bottom > 0 &&
-        rect.top < window.innerHeight;
-
-      if (inView) {
-        updateSize();
-        elapsed += dt * (prefersReduced ? 0 : 1);
-
-        const sK = 1 - Math.exp(-dt * 4.5);
-        smoothX += (pointerX - smoothX) * sK;
-        smoothY += (pointerY - smoothY) * sK;
-
-        // Subtle organic breathing & ripple wave across constellation particles
-        if (!prefersReduced) {
-          for (let i = 0; i < sphereCount; i++) {
-            const ix = i * 3;
-            const bx = sphereBase[ix];
-            const by = sphereBase[ix + 1];
-            const bz = sphereBase[ix + 2];
-            const wave = 1 + Math.sin(elapsed * 1.4 + by * 1.6 + bx * 1.1) * 0.025;
-            spherePos[ix] = bx * wave;
-            spherePos[ix + 1] = by * wave;
-            spherePos[ix + 2] = bz * wave;
-          }
-          spherePosAttr.needsUpdate = true;
-        }
-
-        // Move high-speed data packets along neural arcs
-        for (let c = 0; c < curves.length; c++) {
-          const t1 = (elapsed * 0.42 + c * 0.13) % 1;
-          const t2 = 1 - ((elapsed * 0.35 + c * 0.21) % 1);
-          curves[c].getPoint(t1, tmpPt);
-          const ix1 = c * 6;
-          packetPos[ix1] = tmpPt.x;
-          packetPos[ix1 + 1] = tmpPt.y;
-          packetPos[ix1 + 2] = tmpPt.z;
-
-          curves[c].getPoint(t2, tmpPt);
-          const ix2 = ix1 + 3;
-          packetPos[ix2] = tmpPt.x;
-          packetPos[ix2 + 1] = tmpPt.y;
-          packetPos[ix2 + 2] = tmpPt.z;
-        }
-        packetPosAttr.needsUpdate = true;
-
-        rig.rotation.y = elapsed * 0.18 + smoothX * 0.45;
-        rig.rotation.x = 0.06 - smoothY * 0.24;
-
-        coreWire.rotation.y = -elapsed * 0.38;
-        coreWire.rotation.x = elapsed * 0.24;
-        const corePulse = 1 + Math.sin(elapsed * 2.2) * 0.08;
-        innerSphere.scale.setScalar(corePulse);
-
-        orbit1.rotation.z = elapsed * 0.28;
-        orbit2.rotation.z = -elapsed * 0.22;
-        hubHalos.forEach((h, idx) => {
-          h.rotation.z = elapsed * (idx % 2 === 0 ? 0.9 : -0.9);
-        });
-
-        camera.position.set(smoothX * 0.7, 0.45 - smoothY * 0.4, 9.4);
-        camera.lookAt(rig.position.x * 0.32, rig.position.y * 0.32 - 0.1, 0);
-        renderer.render(scene, camera);
-      }
-
-      if (isSoftwareGl) {
-        afterDraw(stepFrame);
-      } else {
-        frameId = window.requestAnimationFrame(stepFrame);
-      }
-    };
-
-    stepFrame();
+    const resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(container);
+    frameId = window.requestAnimationFrame(animate);
 
     return () => {
       disposed = true;
       window.cancelAnimationFrame(frameId);
-      window.clearTimeout(frameId);
       resizeObserver.disconnect();
       window.removeEventListener('resize', updateSize);
       window.removeEventListener('pointermove', onPointerMove);
-
-      coreIcoGeo.dispose();
-      coreIcoEdges.dispose();
-      coreWireMat.dispose();
-      innerSphereGeo.dispose();
-      innerSphereMat.dispose();
-      sphereGeo.dispose();
-      sphereMat.dispose();
-      hubNodeGeo.dispose();
-      hubNodeMat.dispose();
-      hubHaloGeo.dispose();
-      hubHaloMat.dispose();
-      arcGeo.dispose();
-      arcMat.dispose();
-      packetGeo.dispose();
-      packetMat.dispose();
-      orbitGeo1.dispose();
-      orbitMat1.dispose();
-      orbitGeo2.dispose();
-      orbitMat2.dispose();
-      discTex.dispose();
+      geometries.forEach((geometry) => geometry.dispose());
+      materials.forEach((material) => material.dispose());
       renderer.dispose();
-      if (canvasEl.parentNode === container) {
-        container.removeChild(canvasEl);
-      }
+      if (canvas.parentNode === container) container.removeChild(canvas);
     };
   }, []);
 
@@ -479,70 +317,62 @@ export function TeamNeuralHero({ onOpenCollab, onScrollToTeam }: TeamNeuralHeroP
     <section
       ref={heroRef}
       aria-label="Leadership and Engineering Constellation"
-      className="relative w-full min-h-[660px] h-[100dvh] bg-[#03040D] text-white overflow-hidden border-b border-white/10"
+      className="relative h-[100dvh] min-h-[660px] w-full overflow-hidden border-b border-white/10 text-white"
       style={{
         background:
-          'radial-gradient(64% 58% at 72% 48%, rgba(68, 127, 231, 0.14), transparent 72%), radial-gradient(48% 44% at 18% 82%, rgba(28, 48, 96, 0.3), transparent 72%), #03040D',
+          'radial-gradient(ellipse at 78% 48%, rgba(0, 135, 184, 0.2), transparent 52%), linear-gradient(112deg, #15112f 0%, #09192d 52%, #062b35 100%)',
       }}
     >
-      {/* Interactive 3D Neural Constellation Canvas */}
-      <div ref={mountRef} aria-hidden="true" className="absolute inset-0 w-full h-full z-0" />
-
-      <div aria-hidden="true" className="team-starfield pointer-events-none absolute inset-0 z-[1]" />
-      <div aria-hidden="true" className="team-ambient-glow pointer-events-none absolute -inset-[12%] z-[1]" />
+      <div ref={mountRef} aria-hidden="true" className="absolute inset-0 z-0" />
       <div
         aria-hidden="true"
-        className="team-orbit-lines pointer-events-none absolute inset-[12%] z-[1]"
-      />
-      {/* Readability Gradient Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2]"
+        className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(to right, rgba(3, 4, 13, 0.92) 0%, rgba(3, 4, 13, 0.72) 42%, rgba(3, 4, 13, 0.14) 76%, transparent 100%), linear-gradient(to top, rgba(3, 4, 13, 0.9) 0%, transparent 32%)',
+            'linear-gradient(90deg, rgba(10, 12, 35, 0.96) 0%, rgba(10, 12, 35, 0.92) 50%, rgba(7, 18, 35, 0.48) 62%, rgba(7, 18, 35, 0.08) 76%, rgba(6, 25, 39, 0.03) 100%), linear-gradient(0deg, rgba(7, 13, 31, 0.42), transparent 45%)',
         }}
       />
 
-      <div
-        aria-hidden="true"
-        className="team-horizon-glow pointer-events-none absolute z-[3]"
-      />
-      <div
-        aria-hidden="true"
-        className="team-floor-grid pointer-events-none absolute inset-x-[-20%] top-[58%] z-[3]"
-      />
-
-      {/* Editorial Foreground */}
-      <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 pt-24 pb-12 flex flex-col items-center justify-end lg:justify-center text-center">
-        <div className="max-w-2xl mx-auto">
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-tight text-white text-balance mb-4">
-            Minds Engineering{' '}
-            <span className="bg-gradient-to-r from-[#447FE7] via-[#C9C2E3] to-[#284E96] bg-clip-text text-transparent">
-              Intelligent Systems
-            </span>
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-6 pb-12 pt-28 sm:px-10 lg:px-12">
+        <div ref={copyRef} className="w-full max-w-[520px] text-left">
+          <p ref={kickerRef} className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#63c9ec]">
+            The people behind the work
+          </p>
+          <h1 ref={titleRef} className="mb-5 text-balance font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span className="block">Minds Engineering</span>
+            <span ref={titleAccentRef} className="block text-[#63c9ec]">Intelligent Systems</span>
           </h1>
 
-          <p className="max-w-lg mx-auto text-sm sm:text-base text-[#C9C2E3] leading-relaxed mb-5">
-            Meet the people turning AI, robotics, and software into practical solutions.
+          <p ref={descriptionRef} className="mb-7 max-w-lg text-base leading-relaxed text-[#d3e2f5] sm:text-lg">
+            Meet the leaders and engineers behind MindLyft AI. We bring together expertise in
+            applied AI, robotics, computer vision, and software engineering to turn ambitious ideas
+            into practical, dependable solutions—from early research and prototyping to deployment.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-3.5">
+          <div className="flex flex-wrap justify-start gap-3">
             <button
               type="button"
               onClick={onScrollToTeam}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#284E96] to-[#447FE7] hover:brightness-110 shadow-[0_0_28px_-4px_rgba(68,127,231,0.42)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-full border border-cyan-100/70 bg-transparent px-5 py-3 text-xs font-bold text-white shadow-[0_0_34px_-4px_rgba(18,185,239,0.72)] transition-all hover:shadow-[0_0_42px_-4px_rgba(18,185,239,0.9)]"
             >
-              <span>Meet Leadership &amp; Team</span>
-              <ArrowDown className="w-4 h-4" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 z-0 transition-all group-hover:brightness-110"
+                style={{
+                  background:
+                    'linear-gradient(90deg, #087ea8 0%, #0b9fce 52%, #2563eb 100%)',
+                }}
+              />
+              <span className="relative z-10">Meet Leadership &amp; Team</span>
+              <ArrowDown className="relative z-10 h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => onOpenCollab('Team & Careers Inquiry')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white border border-white/20 bg-white/[0.06] hover:bg-white/12 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-100/25 bg-white/[0.06] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-white/12"
             >
               <span>Connect With Our Team</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
